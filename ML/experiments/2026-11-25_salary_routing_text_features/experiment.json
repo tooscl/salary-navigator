@@ -1,6 +1,8 @@
 {
   "version": 2,
   "experiment_id": "2026-11-25_salary_routing_text_features",
+  "change_summary": "Добавили TF-IDF + SVD из текста вакансий",
+  "author_comment": "Проверили, помогает ли текст сверх структурированных полей. На Gold pinball снизился с 0,316 до 0,304. На общем тесте он вырос с 0,810 до 0,821.",
   "change": {
     "parameter": "text_features",
     "before": false,
