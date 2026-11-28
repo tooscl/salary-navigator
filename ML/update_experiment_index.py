@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from html import escape
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -38,12 +39,21 @@ def training_time(runs, metric):
     return " / ".join(cells) if any(cell != "—" for cell in cells) else "—"
 
 
+def text_cell(value):
+    text = " ".join(value.split()) if isinstance(value, str) else ""
+    return re.sub(r"([\\`*_\[\]~|])", r"\\\1", escape(text, quote=False)) if text else "—"
+
+
 def row(record):
     name = record["experiment_id"]
     runs = record["runs"]
     measured = [runs[key] for key in ("baseline", "hypothesis") if key in runs]
     change = record["change"]
-    description = f"`{change['parameter']}` → `{change['after']}`" if change else "База"
+    summary = record.get("change_summary")
+    if isinstance(summary, str) and summary.strip():
+        description = text_cell(summary)
+    else:
+        description = f"`{change['parameter']}` → `{change['after']}`" if change else "База"
     if record["replayed_from"]:
         description = f"Проверка весов · {description}"
     coverage = []
@@ -63,7 +73,8 @@ def row(record):
     anchor = f'<a name="run-{name}"></a>'
     return "| " + " | ".join([
         f"{anchor}[`{name}`]({name}/experiment.json)",
-        description, paired_pinball(record, "all"), paired_pinball(record, "gold"), " → ".join(coverage),
+        description, text_cell(record.get("author_comment")),
+        paired_pinball(record, "all"), paired_pinball(record, "gold"), " → ".join(coverage),
         training_time(measured, "wall_seconds"), training_time(measured, "process_cpu_seconds"), weights,
         f"[Архивная база]({repository_link(baseline['path'])})",
     ]) + " |"
@@ -83,12 +94,13 @@ def render_index(directory):
 
     lines = [
         "# Журнал ML-экспериментов", "",
-        "Одна строка соответствует одному запуску ноутбука. ID ведёт к паспорту прогона. Pinball указан на общих ID при сравнении двух вариантов, охват — по всем тестовым строкам. Время обучения суммировано по фолдам в порядке база / вариант.", "",
-        "[Пайплайн экспериментов](../salary_experiment_pipeline.ipynb) · [Хранение пакетов](../models/README.md)", "",
+        "Одна строка соответствует одному запуску ноутбука. ID ведёт к паспорту прогона. Pinball для сравнения рассчитан на общих размеченных ID с прогнозом обеих моделей. Число прогнозов в таблице относится к размеченному общему тесту. Охват по всем тестовым ID есть в паспорте. Время обучения суммировано по фолдам в порядке база / вариант.", "",
+        "[Пайплайн экспериментов](../salary_experiment_pipeline.ipynb) · [Инструкция для участников и ИИ-агентов](GUIDE.md) · [Хранение пакетов](../models/README.md)", "",
         "Пересобрать таблицу из JSON можно из корня проекта командой `python ML/update_experiment_index.py`.", "",
+        "Поле «Изменение» описывает, что поменялось. В «Комментарии автора» можно объяснить, зачем это сделали, или записать наблюдение по результатам. Оба текста берутся из паспорта.", "",
         "## Сопоставимые прогоны", "",
-        "| ID и паспорт | Изменение | Pinball, общий тест ↓ | Pinball, gold ↓ | Прогнозы на общем тесте | Время по часам, с | Время CPU, с | Пакеты прогона | Архивный бейзлайн |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |",
+        "| ID и паспорт | Изменение | Комментарий автора | Pinball, общий тест ↓ | Pinball, gold ↓ | Прогнозы на размеченном общем тесте | Время по часам, с | Время CPU, с | Пакеты прогона | Архивный бейзлайн |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |",
         *rows, "", "## Архивные исследования", "",
         *historical, "",
     ]
