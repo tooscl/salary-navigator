@@ -34,8 +34,11 @@ RULES = ("native_exact_or_range_v1", "native_exact_only_v1")
 JOURNAL_VERSION = 3
 JOURNAL_SOURCE = "ML/salary_routing_experiment.py"
 PREVIOUS_JOURNAL_SHA256 = {
-    2: "bc06a34d4313683aa8b4ade333a1f1bbdcafb65e4655417cbc8bbe06770768e6",
-    3: "91489737487c36a39f9d0fb10a25a55ad4003894aa7d1a276e2ffadc8aa869c8",
+    2: {"bc06a34d4313683aa8b4ade333a1f1bbdcafb65e4655417cbc8bbe06770768e6"},
+    3: {
+        "91489737487c36a39f9d0fb10a25a55ad4003894aa7d1a276e2ffadc8aa869c8",
+        "c8c6e717a226a71b5803e34fb31c8dd3336ecf2ccba4806d45d914121ce8bd51",
+    },
 }
 SOURCES = [
     JOURNAL_SOURCE, "ML/run_salary_routing.py",
@@ -73,8 +76,9 @@ def compatible_replay_code(record, current):
     if record["version"] == JOURNAL_VERSION and prior == current:
         return True
     # These journal revisions used the same model and evaluation code.
-    previous = PREVIOUS_JOURNAL_SHA256.get(record["version"])
-    return previous is not None and prior == {**current, JOURNAL_SOURCE: previous}
+    previous = prior.get(JOURNAL_SOURCE)
+    return (previous in PREVIOUS_JOURNAL_SHA256.get(record["version"], ())
+            and prior == {**current, JOURNAL_SOURCE: previous})
 
 
 def machine_details():
@@ -341,10 +345,16 @@ def run_case(name, config, folds, policy, weight_stage, weight_destination, *, r
 
 
 def run_experiment(name, baseline, *, change=None, replay_path=None, dataset=None, save_weights=True, table_row_url=None,
-                   output_root=OUTPUT, weights_root=WEIGHTS_ROOT):
+                   change_summary=None, author_comment=None, output_root=OUTPUT, weights_root=WEIGHTS_ROOT):
     """Execute the notebook cases on one pinned snapshot and publish one JSON record."""
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
         raise ValueError("Use an experiment ID consisting of letters, digits, dashes and underscores.")
+    notes = {"change_summary": change_summary, "author_comment": author_comment}
+    for field, value in notes.items():
+        if value is not None:
+            if not isinstance(value, str):
+                raise ValueError(f"{field} must be text or None.")
+            notes[field] = value.strip() or None
     if table_row_url is not None:
         url = urlsplit(table_row_url)
         if url.scheme not in {"http", "https"} or not url.hostname:
@@ -406,6 +416,7 @@ def run_experiment(name, baseline, *, change=None, replay_path=None, dataset=Non
                             runs["baseline"]["metrics"]) if delta is not None else None
         report = {
             "version": JOURNAL_VERSION, "experiment_id": name, "change": delta, "code": code,
+            **notes,
             "libraries": {**libraries, "python": platform.python_version()},
             "machine": machine,
             "training_time_scope": "Feature encoding, model fitting and calibration, measured around fit_routes. "
