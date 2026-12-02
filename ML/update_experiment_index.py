@@ -75,7 +75,7 @@ def row(record):
     else:
         weights = "Локально" if any(ref for run in measured for ref in package_refs(run)) else "—"
     baseline = record.get("reference_baseline", {}).get("package")
-    if not baseline:
+    if not baseline and "archived_global" in runs:
         baseline = next(package_refs(runs["archived_global"]))
     anchor = f'<a name="run-{name}"></a>'
     return "| " + " | ".join([
@@ -83,7 +83,7 @@ def row(record):
         description, text_cell(record.get("author_comment")),
         paired_pinball(record, "all"), paired_pinball(record, "gold"), " → ".join(coverage),
         training_time(measured, "wall_seconds"), training_time(measured, "process_cpu_seconds"), weights,
-        f"[Архивная база]({repository_link(baseline['path'])})",
+        f"[Архивная база]({repository_link(baseline['path'])})" if baseline else "—",
     ]) + " |"
 
 

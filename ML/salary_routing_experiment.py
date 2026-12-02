@@ -36,6 +36,7 @@ JOURNAL_SOURCE = "ML/salary_routing_experiment.py"
 PREVIOUS_JOURNAL_SHA256 = {
     2: {"bc06a34d4313683aa8b4ade333a1f1bbdcafb65e4655417cbc8bbe06770768e6"},
     3: {
+        "2ce1c331088488b93e0640e201740fc6756415076e5d3f7afa9f365bb5de070a",
         "91489737487c36a39f9d0fb10a25a55ad4003894aa7d1a276e2ffadc8aa869c8",
         "c8c6e717a226a71b5803e34fb31c8dd3336ecf2ccba4806d45d914121ce8bd51",
     },
@@ -367,6 +368,21 @@ def run_experiment(name, baseline, *, change=None, replay_path=None, dataset=Non
     code = code_version()
     machine = machine_details()
     libraries = {p: version(p) for p in ("catboost", "joblib", "numpy", "pandas", "scikit-learn", "statsmodels")}
+    if isinstance(change, dict) and "exclude_assumed_month_from_training" in change:
+        import salary_v1_period_experiment as v1_period
+
+        if change != v1_period.CHANGE or type(change["exclude_assumed_month_from_training"]) is not bool:
+            raise ValueError("Set only exclude_assumed_month_from_training=True for the V1 ablation.")
+        if replay_path is not None or save_weights:
+            raise ValueError("This V1 comparison requires WEIGHTS_FROM=None and SAVE_WEIGHTS=False.")
+        code["files_sha256_lf"].update({path: file_ref(ROOT / path)["sha256"] for path in v1_period.V1_CODE})
+        if code["commit"] and subprocess.check_output(
+            ["git", "-C", str(ROOT), "status", "--porcelain", "--", *v1_period.V1_CODE], text=True
+        ).strip():
+            code["commit"] = None
+        return v1_period.run(name, load_pinned_snapshot(baseline, dataset), baseline, destination=destination,
+                             code=code, libraries={**libraries, "python": platform.python_version()},
+                             machine=machine, notes=notes, table_row_url=table_row_url)
     replay = None
     if replay_path is not None:
         replay = json.loads(Path(replay_path).read_text(encoding="utf-8"))
