@@ -1,0 +1,100 @@
+{
+  "version": "salary_expanded_v2",
+  "input": "Data/dataset/vacancies.csv",
+  "input_rows": 17691,
+  "numeric_offers": 17246,
+  "numeric_coverage": 0.9748459668758126,
+  "dispositions": {
+    "included_numeric": 17246,
+    "salary_missing": 432,
+    "review_required": 8,
+    "salary_invalid_bounds": 5
+  },
+  "target_kinds": {
+    "point": 9464,
+    "lower_endpoint": 5595,
+    "upper_endpoint": 2187
+  },
+  "point_units": {
+    "unknown": 6950,
+    "shift": 2303,
+    "piece": 123,
+    "hour": 59,
+    "week": 29
+  },
+  "features": [
+    "city",
+    "profession",
+    "График",
+    "Занятость",
+    "Опыт работы",
+    "Количество рабочих часов в день",
+    "Количество рабочих дней в неделю",
+    "Формат работы",
+    "tax_basis",
+    "Сфера деятельности компании",
+    "Тип предприятия",
+    "Тип работ",
+    "Ассортимент",
+    "Способ доставки",
+    "Автомобиль"
+  ],
+  "selected_by_validation_mean_pinball": {
+    "lower_endpoint__hour": "all_log",
+    "lower_endpoint__piece": "all_log",
+    "lower_endpoint__shift": "all_log",
+    "lower_endpoint__unknown": "all_raw",
+    "point__hour": "bounded_raw",
+    "point__piece": "all_raw",
+    "point__shift": "all_log",
+    "point__unknown": "all_raw",
+    "upper_endpoint__shift": "all_log",
+    "upper_endpoint__unknown": "all_log"
+  },
+  "recommended_estimator_by_validation": {
+    "lower_endpoint__hour": "model",
+    "lower_endpoint__piece": "model",
+    "lower_endpoint__shift": "baseline",
+    "lower_endpoint__unknown": "model",
+    "point__hour": "model",
+    "point__piece": "baseline",
+    "point__shift": "model",
+    "point__unknown": "model",
+    "upper_endpoint__shift": "model",
+    "upper_endpoint__unknown": "model"
+  },
+  "primary_seed": 42,
+  "robustness_seeds": [
+    17,
+    73
+  ],
+  "fitted_task_rows": 17183,
+  "split_policy": "full-source employer/duplicate groups before target/policy filters; generic anonymous names ignored",
+  "selection": "validation mean of pinball@.25,.5,.75 on the SAME broad holdout within each task",
+  "support": {
+    "min_train": 30,
+    "min_holdout_each": 5,
+    "min_train_groups": 3
+  },
+  "model": {
+    "regressor": "GradientBoostingRegressor quantile",
+    "n_estimators": 80,
+    "max_depth": 2,
+    "min_samples_leaf": 20,
+    "seed": 42
+  },
+  "versions": {
+    "python": "3.10.0",
+    "pandas": "2.0.1",
+    "numpy": "1.26.4",
+    "sklearn": "1.5.2"
+  },
+  "warnings": [
+    "Unknown period is NOT month; targets are published numeric offers, not actual pay.",
+    "Lower/upper endpoints are distinct tasks, never imputed exact salaries.",
+    "Wide midpoints, unknown tax/geography, and rotation remain flagged.",
+    "Reference classes are experimental and may use broad fallback; not external market truth.",
+    "Groups approximate employers; common names can merge unrelated employers.",
+    "Three group seeds are sensitivity checks, not independent temporal validation."
+  ]
+}

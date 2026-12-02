@@ -1,0 +1,87 @@
+{
+  "version": "salary_start_v1",
+  "policy": {
+    "min_train": 20,
+    "min_reference": 15,
+    "max_range_ratio": 2,
+    "seed": 42
+  },
+  "input_rows": 17691,
+  "regression_rows": 643,
+  "three_class_rows": 643,
+  "regression_splits": {
+    "train": 462,
+    "test": 106,
+    "validation": 75
+  },
+  "classification_splits": {
+    "train": 462,
+    "test": 106,
+    "validation": 75
+  },
+  "class_counts": {
+    "above_market": {
+      "test": 19,
+      "train": 139,
+      "validation": 13
+    },
+    "below_market": {
+      "test": 45,
+      "train": 105,
+      "validation": 24
+    },
+    "in_market": {
+      "test": 42,
+      "train": 218,
+      "validation": 38
+    }
+  },
+  "exclusions": {
+    "not_explicit_shift": 12188,
+    "one_sided_offer": 1881,
+    "not_explicit_net": 1311,
+    "included": 643,
+    "salary_missing": 432,
+    "missing_city": 364,
+    "wide_range": 274,
+    "missing_profession": 270,
+    "insufficient_training_support": 139,
+    "rotation_schedule": 136,
+    "salary_unparsed": 39,
+    "eligibility_review": 8,
+    "salary_invalid_bounds": 5,
+    "multiple_professions": 1
+  },
+  "features_regression": [
+    "city",
+    "profession",
+    "График",
+    "Занятость",
+    "Опыт работы",
+    "Количество рабочих часов в день",
+    "Количество рабочих дней в неделю",
+    "Формат работы"
+  ],
+  "features_classification": [
+    "city",
+    "profession",
+    "График",
+    "Занятость",
+    "Опыт работы",
+    "Количество рабочих часов в день",
+    "Количество рабочих дней в неделю",
+    "Формат работы",
+    "offer_salary"
+  ],
+  "quantiles_required": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "quantiles_optional": [
+    0.1,
+    0.9
+  ],
+  "warning": "Published shift/net offers; midpoint proxy; experimental market definition; employer holdout, not temporal validation.",
+  "input_path": "Data/dataset/vacancies.csv"
+}

@@ -1,0 +1,684 @@
+{
+  "version": "salary_expanded_v2",
+  "input": "Data/dataset/vacancies.csv",
+  "input_rows": 17691,
+  "numeric_offers": 17246,
+  "numeric_coverage": 0.9748459668758126,
+  "dispositions": {
+    "included_numeric": 17246,
+    "salary_missing": 432,
+    "review_required": 8,
+    "salary_invalid_bounds": 5
+  },
+  "target_kinds": {
+    "point": 9464,
+    "lower_endpoint": 5595,
+    "upper_endpoint": 2187
+  },
+  "point_units": {
+    "unknown": 6950,
+    "shift": 2303,
+    "piece": 123,
+    "hour": 59,
+    "week": 29
+  },
+  "features": [
+    "city",
+    "profession",
+    "График",
+    "Занятость",
+    "Опыт работы",
+    "Количество рабочих часов в день",
+    "Количество рабочих дней в неделю",
+    "Формат работы",
+    "tax_basis",
+    "Сфера деятельности компании",
+    "Тип предприятия",
+    "Тип работ",
+    "Ассортимент",
+    "Способ доставки",
+    "Автомобиль"
+  ],
+  "selected_by_validation_mean_pinball": {
+    "lower_endpoint__hour": "all_log",
+    "lower_endpoint__piece": "all_log",
+    "lower_endpoint__shift": "all_log",
+    "lower_endpoint__unknown": "all_raw",
+    "point__hour": "bounded_raw",
+    "point__piece": "all_raw",
+    "point__shift": "all_log",
+    "point__unknown": "all_raw",
+    "upper_endpoint__shift": "all_log",
+    "upper_endpoint__unknown": "all_log"
+  },
+  "recommended_estimator_by_validation": {
+    "lower_endpoint__hour": "model",
+    "lower_endpoint__piece": "model",
+    "lower_endpoint__shift": "baseline",
+    "lower_endpoint__unknown": "model",
+    "point__hour": "model",
+    "point__piece": "baseline",
+    "point__shift": "model",
+    "point__unknown": "model",
+    "upper_endpoint__shift": "model",
+    "upper_endpoint__unknown": "model"
+  },
+  "primary_seed": 42,
+  "robustness_seeds": [
+    17,
+    73
+  ],
+  "fitted_task_rows": 17183,
+  "split_policy": "full-source employer/duplicate groups before target/policy filters; generic anonymous names ignored",
+  "selection": "validation mean of pinball@.25,.5,.75 on the SAME broad holdout within each task",
+  "support": {
+    "min_train": 30,
+    "min_holdout_each": 5,
+    "min_train_groups": 3
+  },
+  "model": {
+    "regressor": "GradientBoostingRegressor quantile",
+    "n_estimators": 80,
+    "max_depth": 2,
+    "min_samples_leaf": 20,
+    "seed": 42
+  },
+  "classifier_results": [
+    {
+      "task": "point__piece",
+      "split": "validation",
+      "model": "random_forest",
+      "n": 18,
+      "accuracy": 0.3888888888888889,
+      "macro_f1": 0.47368421052631576,
+      "balanced_accuracy_fixed_labels": 0.5555555555555555,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          2
+        ],
+        [
+          0,
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "point__piece",
+      "split": "validation",
+      "model": "majority",
+      "n": 18,
+      "accuracy": 0.3333333333333333,
+      "macro_f1": 0.16666666666666666,
+      "balanced_accuracy_fixed_labels": 0.3333333333333333,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "point__piece",
+      "split": "validation",
+      "model": "predicted_quantile_rule",
+      "n_abstained": 0,
+      "n": 18,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "balanced_accuracy_fixed_labels": 1.0,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "task": "point__piece",
+      "split": "test",
+      "model": "random_forest",
+      "n": 17,
+      "accuracy": 0.7058823529411765,
+      "macro_f1": 0.6900584795321637,
+      "balanced_accuracy_fixed_labels": 0.7954545454545454,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          7,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "task": "point__piece",
+      "split": "test",
+      "model": "majority",
+      "n": 17,
+      "accuracy": 0.6470588235294118,
+      "macro_f1": 0.2619047619047619,
+      "balanced_accuracy_fixed_labels": 0.3333333333333333,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "point__piece",
+      "split": "test",
+      "model": "predicted_quantile_rule",
+      "n_abstained": 0,
+      "n": 17,
+      "accuracy": 0.9411764705882353,
+      "macro_f1": 0.9174603174603174,
+      "balanced_accuracy_fixed_labels": 0.9696969696969697,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "task": "point__shift",
+      "split": "validation",
+      "model": "random_forest",
+      "n": 288,
+      "accuracy": 0.6979166666666666,
+      "macro_f1": 0.6971267605165732,
+      "balanced_accuracy_fixed_labels": 0.7190440958863569,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          82,
+          19,
+          8
+        ],
+        [
+          28,
+          75,
+          21
+        ],
+        [
+          0,
+          11,
+          44
+        ]
+      ]
+    },
+    {
+      "task": "point__shift",
+      "split": "validation",
+      "model": "majority",
+      "n": 288,
+      "accuracy": 0.4305555555555556,
+      "macro_f1": 0.2006472491909385,
+      "balanced_accuracy_fixed_labels": 0.3333333333333333,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          109,
+          0
+        ],
+        [
+          0,
+          124,
+          0
+        ],
+        [
+          0,
+          55,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "point__shift",
+      "split": "validation",
+      "model": "predicted_quantile_rule",
+      "n_abstained": 0,
+      "n": 288,
+      "accuracy": 0.7222222222222222,
+      "macro_f1": 0.7329357671390461,
+      "balanced_accuracy_fixed_labels": 0.7405369169648542,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          71,
+          38,
+          0
+        ],
+        [
+          16,
+          91,
+          17
+        ],
+        [
+          0,
+          9,
+          46
+        ]
+      ]
+    },
+    {
+      "task": "point__shift",
+      "split": "test",
+      "model": "random_forest",
+      "n": 340,
+      "accuracy": 0.6,
+      "macro_f1": 0.6042592796698384,
+      "balanced_accuracy_fixed_labels": 0.610597787055286,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          63,
+          34,
+          10
+        ],
+        [
+          33,
+          70,
+          32
+        ],
+        [
+          8,
+          19,
+          71
+        ]
+      ]
+    },
+    {
+      "task": "point__shift",
+      "split": "test",
+      "model": "majority",
+      "n": 340,
+      "accuracy": 0.39705882352941174,
+      "macro_f1": 0.18947368421052632,
+      "balanced_accuracy_fixed_labels": 0.3333333333333333,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          107,
+          0
+        ],
+        [
+          0,
+          135,
+          0
+        ],
+        [
+          0,
+          98,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "point__shift",
+      "split": "test",
+      "model": "predicted_quantile_rule",
+      "n_abstained": 0,
+      "n": 340,
+      "accuracy": 0.7617647058823529,
+      "macro_f1": 0.7709515226442054,
+      "balanced_accuracy_fixed_labels": 0.7635499890506566,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          78,
+          29,
+          0
+        ],
+        [
+          26,
+          102,
+          7
+        ],
+        [
+          1,
+          18,
+          79
+        ]
+      ]
+    },
+    {
+      "task": "point__unknown",
+      "split": "validation",
+      "model": "random_forest",
+      "n": 1155,
+      "accuracy": 0.5904761904761905,
+      "macro_f1": 0.5935003283216874,
+      "balanced_accuracy_fixed_labels": 0.6225050702473188,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          224,
+          71,
+          61
+        ],
+        [
+          132,
+          245,
+          145
+        ],
+        [
+          16,
+          48,
+          213
+        ]
+      ]
+    },
+    {
+      "task": "point__unknown",
+      "split": "validation",
+      "model": "majority",
+      "n": 1155,
+      "accuracy": 0.45194805194805193,
+      "macro_f1": 0.2075134168157424,
+      "balanced_accuracy_fixed_labels": 0.3333333333333333,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          356,
+          0
+        ],
+        [
+          0,
+          522,
+          0
+        ],
+        [
+          0,
+          277,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "point__unknown",
+      "split": "validation",
+      "model": "predicted_quantile_rule",
+      "n_abstained": 3,
+      "n": 1152,
+      "accuracy": 0.7447916666666666,
+      "macro_f1": 0.7481064775778753,
+      "balanced_accuracy_fixed_labels": 0.7482671515409699,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          273,
+          80,
+          0
+        ],
+        [
+          60,
+          378,
+          84
+        ],
+        [
+          1,
+          69,
+          207
+        ]
+      ]
+    },
+    {
+      "task": "point__unknown",
+      "split": "test",
+      "model": "random_forest",
+      "n": 962,
+      "accuracy": 0.5956340956340956,
+      "macro_f1": 0.5906173952397168,
+      "balanced_accuracy_fixed_labels": 0.6113092372831765,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          159,
+          71,
+          44
+        ],
+        [
+          128,
+          272,
+          82
+        ],
+        [
+          23,
+          41,
+          142
+        ]
+      ]
+    },
+    {
+      "task": "point__unknown",
+      "split": "test",
+      "model": "majority",
+      "n": 962,
+      "accuracy": 0.501039501039501,
+      "macro_f1": 0.22253000923361033,
+      "balanced_accuracy_fixed_labels": 0.3333333333333333,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          274,
+          0
+        ],
+        [
+          0,
+          482,
+          0
+        ],
+        [
+          0,
+          206,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "point__unknown",
+      "split": "test",
+      "model": "predicted_quantile_rule",
+      "n_abstained": 0,
+      "n": 962,
+      "accuracy": 0.7079002079002079,
+      "macro_f1": 0.6990253232904724,
+      "balanced_accuracy_fixed_labels": 0.6932536862200928,
+      "all_classes_present": true,
+      "labels": [
+        "below_reference",
+        "within_reference",
+        "above_reference"
+      ],
+      "confusion_matrix": [
+        [
+          194,
+          80,
+          0
+        ],
+        [
+          33,
+          357,
+          92
+        ],
+        [
+          3,
+          73,
+          130
+        ]
+      ]
+    }
+  ],
+  "versions": {
+    "python": "3.10.0",
+    "pandas": "2.0.1",
+    "numpy": "1.26.4",
+    "sklearn": "1.5.2"
+  },
+  "warnings": [
+    "Unknown period is NOT month; targets are published numeric offers, not actual pay.",
+    "Lower/upper endpoints are distinct tasks, never imputed exact salaries.",
+    "Wide midpoints, unknown tax/geography, and rotation remain flagged.",
+    "Reference classes are experimental and may use broad fallback; not external market truth.",
+    "Groups approximate employers; common names can merge unrelated employers.",
+    "Three group seeds are sensitivity checks, not independent temporal validation."
+  ]
+}

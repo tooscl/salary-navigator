@@ -5,6 +5,9 @@
 
 | Утилита | Что делает |
 |---|---|
+| [salary_expanded.py](salary_expanded.py) | Расширенные задачи по единице оплаты и типу таргета, сравнение политик на общих holdout, выбор по validation и проверка seeds |
+| [prepare_salary_experiments.py](prepare_salary_experiments.py) | Готовит локальные shift/net таргеты, train-only разметку, split и audit; [постановки](../ML/02_salary_experiments.md) |
+| [run_salary_experiments.py](run_salary_experiments.py) | Запускает P50, P25/P75, три категории; дополнительные задачи включаются отдельно |
 | [flatten_export.py](flatten_export.py) | Превращает подробный CSV сборщика в таблицу с отдельными колонками характеристик; не перезаписывает существующий результат |
 | [load_dataset.py](load_dataset.py) | Загружает подробный экспорт по описанию набора и проверяет контрольные суммы, колонки, ID и срезы |
 | [build_dataset_splits.py](build_dataset_splits.py) | Строит проверяемые аналитические принадлежности общего датасета без копирования или изменения исходного CSV |

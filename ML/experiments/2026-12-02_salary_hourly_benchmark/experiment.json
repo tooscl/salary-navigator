@@ -1,0 +1,91 @@
+{
+  "experiment_id": "2026-12-02_salary_hourly_benchmark",
+  "experiment_kind": "expanded_salary",
+  "experiment_table": "experiment_table.csv",
+  "change_summary": "Почасовые сценарии, CatBoost с текстом, AutoGluon и парное сравнение с пересчётом",
+  "dataset_revision": "2d9a65561f61f892dc6e5b05ece290d71bb95671",
+  "dataset_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "input_sha256": {
+    "prepare_hourly_salary_study.py": "36ee6cd3a55dfbc88aefe2c3593a7fbdb5644982bde8f4e8a7fb3af0ef822321",
+    "benchmark_hourly_salary.py": "e6b3a951711bb5d936e446b7e42f478c89382b1b788a489f80fe037c032d0079",
+    "salary_leakage.py": "4f55f5c49b88209787c585baddfcbbbf860cfa4b2864ba0eb39b75f8c23e5179",
+    "embeddings.py": "b6778d1dbb26bd8bc1b24a40e938d691d15d3056c1c23fd820c5946f282abc45"
+  },
+  "code_git_commit": null,
+  "uncommitted_changes": true,
+  "code_features": {
+    "categorical": [
+      "profession_resolved",
+      "city_resolved",
+      "График",
+      "Занятость",
+      "Опыт работы",
+      "Формат работы",
+      "Сфера деятельности компании",
+      "Тип предприятия",
+      "Тип работ",
+      "Ассортимент",
+      "Способ доставки",
+      "Автомобиль",
+      "work_mode"
+    ],
+    "text": "No raw salaries, numeric workload or pay flags"
+  },
+  "selection": "Minimum weighted hourly pinball on employer-isolated tuning groups",
+  "group_split": "Three outer folds with merged historic employer and exact raw/sanitized digitless templates",
+  "amount_unit": "RUB per working hour, quoted net basis",
+  "scenario_policy": "Explicit native/linked evidence and single known card duration or range. Range midpoint is conditional.",
+  "portfolio": {
+    "GBM": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 15,
+      "learning_rate": 0.05,
+      "num_boost_round": 320
+    },
+    "RF": {
+      "n_estimators": 250,
+      "min_samples_leaf": 5
+    },
+    "XT": {
+      "n_estimators": 250,
+      "min_samples_leaf": 5
+    }
+  },
+  "encoders": {
+    "rubert": [
+      "cointegrated/rubert-tiny2",
+      "dad72b8f77c5eef6995dd3e4691b758ba56b90c3",
+      "",
+      "cls"
+    ],
+    "e5": [
+      "intfloat/multilingual-e5-small",
+      "fd1525a9fd15316a2d503bf26ab031a61d056e98",
+      "passage: ",
+      "mean"
+    ]
+  },
+  "config": {
+    "point_trials": 22,
+    "endpoint_trials": 10,
+    "paired_trials": 12
+  },
+  "versions": {
+    "catboost": "1.2.10",
+    "optuna": "4.8.0",
+    "autogluon.tabular": "1.6.3",
+    "xgboost": "3.2.0",
+    "pandas": "2.3.3"
+  },
+  "totals": {
+    "vacancies": 1734,
+    "scenarios": 1745,
+    "catboost_trials": 984,
+    "table_rows": 1151,
+    "model_runs": 304
+  },
+  "supplementary": {
+    "wide_shift": "wide_shift_manifest.json",
+    "matched_native": "native_hour_matched.csv"
+  }
+}

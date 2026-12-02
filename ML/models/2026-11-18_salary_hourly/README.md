@@ -23,11 +23,11 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, "ML")
-from run_salary_hourly import predict_hourly
+from run_salary_hourly import MODELS, predict_hourly
 
 vacancies = pd.read_csv("ML/experiments/2026-11-18_salary_routing/example_vacancies.csv",
                         dtype=str, keep_default_na=False)
-result = predict_hourly(vacancies, hours_policy="single_range")
+result = predict_hourly(vacancies, hours_policy="single_range", folder=MODELS)
 ~~~
 
 Передайте mode (ordinary, watch, remote), unit (shift), tax (net) и поле

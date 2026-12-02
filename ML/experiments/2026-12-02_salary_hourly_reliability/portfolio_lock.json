@@ -1,0 +1,269 @@
+{
+  "main_lock_sha256": "78007372ae88ba70432531bc3a488dcf8e5536edbe741477dc286b304bc40da9",
+  "pairwise_lock_sha256": "d540ab728fb57d583ed93cc21799d2c67028ed6fb7540ef1001011bca372c726",
+  "decisions": [
+    {
+      "fold": 0,
+      "selected_portfolio": "main",
+      "main_validation_pinball": 40.498679074056916,
+      "pairwise_validation_pinball": 43.319055155257026,
+      "choice": {
+        "name": "independent_hours_route_0.5",
+        "family": "Shift route",
+        "parameters": {
+          "shift_weight": 0.5,
+          "shift": {
+            "name": "cat_shift_conditions",
+            "family": "CatBoost",
+            "parameters": {
+              "mode": "shift",
+              "block": "conditions",
+              "catboost": {
+                "target": "raw",
+                "grow_policy": "Depthwise",
+                "depth": 4,
+                "learning_rate": 0.23773119742430363,
+                "l2_leaf_reg": 9.031252030132944,
+                "random_strength": 0.0844285873106203,
+                "rsm": 0.6654205234311866,
+                "border_count": 64,
+                "one_hot_max_size": 24,
+                "bootstrap_type": "Bernoulli",
+                "min_data_in_leaf": 23,
+                "subsample": 0.6618497858186252,
+                "iterations": 200
+              }
+            },
+            "validation_pinball": 34.53660805440167
+          },
+          "fallback": {
+            "name": "cat_direct_conditions",
+            "family": "CatBoost",
+            "parameters": {
+              "mode": "direct",
+              "block": "conditions",
+              "catboost": {
+                "target": "raw",
+                "grow_policy": "Depthwise",
+                "depth": 3,
+                "learning_rate": 0.07653517482973794,
+                "l2_leaf_reg": 1.116436544140833,
+                "random_strength": 0.9226123485317544,
+                "rsm": 0.6253857666229609,
+                "border_count": 64,
+                "one_hot_max_size": 24,
+                "bootstrap_type": "Bernoulli",
+                "min_data_in_leaf": 7,
+                "subsample": 0.8549424671962206,
+                "iterations": 200
+              }
+            },
+            "validation_pinball": 42.83733065566838
+          },
+          "routing_field": "independent_hours"
+        },
+        "validation_pinball": 40.498679074056916
+      },
+      "calibration": {
+        "n_vacancies": 98,
+        "n_groups": 31,
+        "status": "fit_on_separate_groups",
+        "offsets": [
+          9.925263939889646,
+          18.049626121416082,
+          17.332209597283196
+        ]
+      }
+    },
+    {
+      "fold": 1,
+      "selected_portfolio": "main",
+      "main_validation_pinball": 46.82779016156112,
+      "pairwise_validation_pinball": 53.53094728383304,
+      "choice": {
+        "name": "blend_2_0.75",
+        "family": "Blend",
+        "parameters": {
+          "members": [
+            {
+              "name": "independent_hours_route_0.75",
+              "family": "Shift route",
+              "parameters": {
+                "shift_weight": 0.75,
+                "shift": {
+                  "name": "cat_shift_weighted_conditions",
+                  "family": "CatBoost",
+                  "parameters": {
+                    "mode": "shift_weighted",
+                    "block": "conditions",
+                    "catboost": {
+                      "target": "raw",
+                      "grow_policy": "Depthwise",
+                      "depth": 4,
+                      "learning_rate": 0.1319708869484608,
+                      "l2_leaf_reg": 9.055919963854329,
+                      "random_strength": 0.08785026217403943,
+                      "rsm": 0.5927715876017542,
+                      "border_count": 64,
+                      "one_hot_max_size": 24,
+                      "bootstrap_type": "Bernoulli",
+                      "min_data_in_leaf": 30,
+                      "subsample": 0.682548551880089,
+                      "iterations": 200
+                    }
+                  },
+                  "validation_pinball": 45.425758116864934
+                },
+                "fallback": {
+                  "name": "cat_direct_hybrid",
+                  "family": "CatBoost",
+                  "parameters": {
+                    "mode": "direct",
+                    "block": "hybrid",
+                    "catboost": {
+                      "target": "raw",
+                      "grow_policy": "SymmetricTree",
+                      "depth": 4,
+                      "learning_rate": 0.075,
+                      "l2_leaf_reg": 3.0,
+                      "random_strength": 0.5,
+                      "rsm": 0.85,
+                      "border_count": 64,
+                      "one_hot_max_size": 8,
+                      "bootstrap_type": "No",
+                      "iterations": 120
+                    }
+                  },
+                  "validation_pinball": 53.04643110716593
+                },
+                "routing_field": "independent_hours"
+              },
+              "validation_pinball": 46.85846869455238
+            },
+            {
+              "name": "auto_direct_raw_WeightedEnsemble",
+              "family": "AutoGluon",
+              "parameters": {
+                "block": "conditions",
+                "mode": "direct",
+                "target": "raw",
+                "validation": "external_employer_groups",
+                "models": {
+                  "GBM": {
+                    "num_leaves": 15,
+                    "min_data_in_leaf": 15,
+                    "learning_rate": 0.05,
+                    "num_boost_round": 320
+                  },
+                  "RF": {
+                    "n_estimators": 250,
+                    "min_samples_leaf": 5
+                  },
+                  "XT": {
+                    "n_estimators": 250,
+                    "min_samples_leaf": 5
+                  }
+                },
+                "time_limit": 55,
+                "bag_folds": 0,
+                "autogluon_model": "WeightedEnsemble_L2",
+                "collapse_scenarios": true,
+                "ensemble_weights": {
+                  "LightGBM": 0.3333333333333333,
+                  "RandomForest": 0.6666666666666666
+                }
+              },
+              "validation_pinball": 54.42242229175995
+            }
+          ],
+          "weights": [
+            0.75,
+            0.25
+          ]
+        },
+        "validation_pinball": 46.82779016156112
+      },
+      "calibration": {
+        "n_vacancies": 100,
+        "n_groups": 32,
+        "status": "fit_on_separate_groups",
+        "offsets": [
+          -9.227653214527521,
+          -21.37181243165,
+          -26.695277712325208
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "selected_portfolio": "main",
+      "main_validation_pinball": 34.909978238527685,
+      "pairwise_validation_pinball": 43.27889346633797,
+      "choice": {
+        "name": "independent_hours_route_0.75",
+        "family": "Shift route",
+        "parameters": {
+          "shift_weight": 0.75,
+          "shift": {
+            "name": "cat_shift_weighted_conditions",
+            "family": "CatBoost",
+            "parameters": {
+              "mode": "shift_weighted",
+              "block": "conditions",
+              "catboost": {
+                "target": "raw",
+                "grow_policy": "Depthwise",
+                "depth": 4,
+                "learning_rate": 0.23773119742430363,
+                "l2_leaf_reg": 9.031252030132944,
+                "random_strength": 0.0844285873106203,
+                "rsm": 0.6654205234311866,
+                "border_count": 64,
+                "one_hot_max_size": 24,
+                "bootstrap_type": "Bernoulli",
+                "min_data_in_leaf": 23,
+                "subsample": 0.6618497858186252,
+                "iterations": 200
+              }
+            },
+            "validation_pinball": 28.3394388395364
+          },
+          "fallback": {
+            "name": "cat_direct_conditions",
+            "family": "CatBoost",
+            "parameters": {
+              "mode": "direct",
+              "block": "conditions",
+              "catboost": {
+                "target": "log",
+                "grow_policy": "SymmetricTree",
+                "depth": 4,
+                "learning_rate": 0.075,
+                "l2_leaf_reg": 3.0,
+                "random_strength": 0.5,
+                "rsm": 0.85,
+                "border_count": 64,
+                "one_hot_max_size": 8,
+                "bootstrap_type": "No",
+                "iterations": 120
+              }
+            },
+            "validation_pinball": 38.9773362865683
+          },
+          "routing_field": "independent_hours"
+        },
+        "validation_pinball": 34.909978238527685
+      },
+      "calibration": {
+        "n_vacancies": 100,
+        "n_groups": 32,
+        "status": "fit_on_separate_groups",
+        "offsets": [
+          10.256087617417222,
+          5.605698421359278,
+          -0.32500491086543093
+        ]
+      }
+    }
+  ]
+}

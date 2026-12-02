@@ -1,0 +1,364 @@
+{
+  "experiment_id": "2026-12-02_salary_specialists_automl",
+  "experiment_kind": "expanded_salary",
+  "experiment_table": "experiment_table.csv",
+  "change_summary": "Модели по режиму и профессии, LightGBM, XGBoost и AutoGluon",
+  "dataset": {
+    "file_path": "work/salary_tuning_source.csv",
+    "file_sha256": "3c4da5e2aa2fdb7848e5eb6168df4217a1536db78381b7312b94e8554bc36f23"
+  },
+  "input_sha256": {
+    "salary_tuning_source.csv": "3c4da5e2aa2fdb7848e5eb6168df4217a1536db78381b7312b94e8554bc36f23",
+    "numeric_offers.csv": "4f44e22b827238372614ecc2a61fb765d9b2eaa50473f43a48e7509ba7dad794",
+    "predictions.csv": "9d7233121b8cbc22c67fb6ad096240f0969d0e1b0a24097d778a77aaae06a8e3",
+    "compare_salary_specialists.py": "63b3786da8ae6e84386be5ac7f6cc14d0bd2daea83f0257c63a3e679564a5421",
+    "test_predictions.csv": "23f8c676593380def7665e2f83b765a4269b155c771e59af87a91e6aff842fc6"
+  },
+  "code_git_commit": null,
+  "uncommitted_changes": true,
+  "baseline": "ML/experiments/2026-12-02_salary_catboost_text",
+  "split": {
+    "ids_file": "Data/derived/salary_expanded_v2/numeric_offers.csv",
+    "seed": 42,
+    "rule": "Frozen v2 employer groups and exact duplicate clusters"
+  },
+  "selection_metric": "Unscaled mean pinball over P25/P50/P75 on validation within each task",
+  "routing_minimum": {
+    "n_train": 90,
+    "train_groups": 24,
+    "n_validation": 18,
+    "validation_groups": 8
+  },
+  "routing_weight_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "routing_min_relative_validation_gain": 0.01,
+  "mode_priority": [
+    "rotation",
+    "remote",
+    "part_time",
+    "other"
+  ],
+  "profession_groups": {
+    "Водитель грузового транспорта": "truck_driver",
+    "Курьер": "courier",
+    "Продавец": "retail",
+    "Кассир": "retail",
+    "Продавец; Кассир": "retail",
+    "Комплектовщик": "warehouse",
+    "Грузчик": "warehouse"
+  },
+  "features": [
+    "city",
+    "profession",
+    "График",
+    "Занятость",
+    "Опыт работы",
+    "Количество рабочих часов в день",
+    "Количество рабочих дней в неделю",
+    "Формат работы",
+    "tax_basis",
+    "Сфера деятельности компании",
+    "Тип предприятия",
+    "Тип работ",
+    "Ассортимент",
+    "Способ доставки",
+    "Автомобиль",
+    "work_mode",
+    "profession_group",
+    "cond_pay_daily",
+    "cond_pay_weekly",
+    "cond_pay_twice_month",
+    "cond_pay_advance",
+    "cond_pay_bonus",
+    "cond_pay_kpi_percent",
+    "cond_pay_piecework",
+    "cond_pay_tips",
+    "cond_pay_overtime",
+    "cond_pay_fixed",
+    "cond_pay_no_delay",
+    "cond_pay_card_or_cash",
+    "cond_pay_referral",
+    "cond_pay_welcome_bonus",
+    "cond_pay_indexation",
+    "cond_emp_official",
+    "cond_emp_selfemployed",
+    "cond_emp_gph",
+    "cond_emp_agency",
+    "cond_emp_probation",
+    "cond_emp_fast_hiring",
+    "cond_emp_urgent",
+    "cond_emp_medbook_paid",
+    "cond_emp_medbook_required",
+    "cond_sch_2_2",
+    "cond_sch_5_2",
+    "cond_sch_6_1",
+    "cond_sch_3_3",
+    "cond_sch_1_3_or_1_2",
+    "cond_sch_vahta",
+    "cond_sch_night",
+    "cond_sch_day_night",
+    "cond_sch_flexible",
+    "cond_sch_part_time",
+    "cond_sch_weekends",
+    "cond_sch_no_days_off",
+    "cond_perk_housing",
+    "cond_perk_housing_compensation",
+    "cond_perk_food",
+    "cond_perk_transport",
+    "cond_perk_fuel",
+    "cond_perk_uniform",
+    "cond_perk_dms",
+    "cond_perk_discount",
+    "cond_perk_training_paid",
+    "cond_perk_training",
+    "cond_perk_career",
+    "cond_perk_rest_room",
+    "cond_perk_sport",
+    "cond_perk_corporate",
+    "cond_perk_relocation_help",
+    "cond_req_no_experience",
+    "cond_req_experience",
+    "cond_req_students",
+    "cond_req_pensioners",
+    "cond_req_foreigners",
+    "cond_req_citizens_only",
+    "cond_req_men",
+    "cond_req_women",
+    "cond_req_record_ok",
+    "cond_req_physical",
+    "cond_req_pc",
+    "cond_eq_scanner",
+    "cond_eq_forklift",
+    "cond_place_marketplace",
+    "cond_place_dc",
+    "cond_place_cold",
+    "cond_place_store",
+    "cond_place_cafe",
+    "cond_place_outside_city",
+    "cond_task_cash",
+    "cond_task_display",
+    "cond_task_receiving",
+    "cond_task_picking",
+    "cond_task_packing",
+    "cond_task_inventory",
+    "cond_task_senior",
+    "cond_veh_own_car",
+    "cond_veh_company_car",
+    "cond_veh_gazelle",
+    "cond_veh_truck_heavy",
+    "cond_veh_reefer",
+    "cond_veh_bicycle",
+    "cond_veh_on_foot",
+    "cond_lic_b",
+    "cond_lic_c",
+    "cond_lic_ce",
+    "cond_lic_d",
+    "cond_lic_tachograph",
+    "cond_lic_adr",
+    "cond_route_intercity",
+    "cond_route_city",
+    "cond_route_international",
+    "cond_courier_thermo_bag",
+    "cond_courier_near_home",
+    "cond_perk_list_count",
+    "num_shift_hours",
+    "num_vahta_days",
+    "num_age_min",
+    "num_age_max",
+    "num_experience_years",
+    "num_tonnage",
+    "num_weight_kg"
+  ],
+  "mode_conflicts": 0,
+  "lightgbm_configs": {
+    "lightgbm_shallow": {
+      "num_leaves": 9,
+      "min_child_samples": 22,
+      "n_estimators": 220,
+      "log": false
+    },
+    "lightgbm_deep": {
+      "num_leaves": 23,
+      "min_child_samples": 15,
+      "n_estimators": 340,
+      "log": false
+    },
+    "lightgbm_log": {
+      "num_leaves": 15,
+      "min_child_samples": 14,
+      "n_estimators": 280,
+      "log": true
+    }
+  },
+  "xgboost_config": {
+    "max_depth": 5,
+    "min_child_weight": 4,
+    "n_estimators": 320,
+    "learning_rate": 0.05
+  },
+  "autogluon": {
+    "enabled": true,
+    "hyperparameters": {
+      "GBM": [
+        {
+          "num_leaves": 12,
+          "min_data_in_leaf": 15,
+          "learning_rate": 0.05,
+          "num_boost_round": 450
+        },
+        {
+          "num_leaves": 32,
+          "min_data_in_leaf": 20,
+          "learning_rate": 0.04,
+          "num_boost_round": 600
+        }
+      ],
+      "CAT": {
+        "depth": 5,
+        "iterations": 400,
+        "learning_rate": 0.055
+      },
+      "RF": {
+        "n_estimators": 250,
+        "min_samples_leaf": 5
+      },
+      "XT": {
+        "n_estimators": 250,
+        "min_samples_leaf": 5
+      }
+    },
+    "num_bag_folds": 0,
+    "stack_levels": 0
+  },
+  "compute": {
+    "autogluon_seconds_per_task": 110,
+    "threads": 2
+  },
+  "versions": {
+    "python": "3.10.20",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "autogluon.tabular": "1.6.3"
+  },
+  "skipped": [
+    {
+      "task": "point__week",
+      "n_train": 15,
+      "n_validation": 8,
+      "n_test": 6
+    },
+    {
+      "task": "upper_endpoint__hour",
+      "n_train": 13,
+      "n_validation": 2,
+      "n_test": 0
+    },
+    {
+      "task": "upper_endpoint__piece",
+      "n_train": 5,
+      "n_validation": 3,
+      "n_test": 1
+    },
+    {
+      "task": "lower_endpoint__week",
+      "n_train": 4,
+      "n_validation": 1,
+      "n_test": 1
+    },
+    {
+      "task": "upper_endpoint__week",
+      "n_train": 2,
+      "n_validation": 0,
+      "n_test": 2
+    }
+  ],
+  "tasks": {
+    "point__unknown": {
+      "global": "previous_tuned_catboost",
+      "selected": "combined_routes",
+      "paired_group_pinball_gain_95pct": [
+        -0.011067748857883896,
+        0.026114060465418972
+      ]
+    },
+    "lower_endpoint__unknown": {
+      "global": "autogluon_WeightedEnsemble_L2",
+      "selected": "profession_blend",
+      "paired_group_pinball_gain_95pct": [
+        -0.01502264459450986,
+        0.0511908115865099
+      ]
+    },
+    "point__shift": {
+      "global": "autogluon_RandomForest",
+      "selected": "combined_routes",
+      "paired_group_pinball_gain_95pct": [
+        -0.006483733696653631,
+        0.16522687850885914
+      ]
+    },
+    "lower_endpoint__shift": {
+      "global": "previous_tuned_catboost",
+      "selected": "combined_routes",
+      "paired_group_pinball_gain_95pct": [
+        -0.0044975244610948205,
+        0.22351758186064993
+      ]
+    },
+    "upper_endpoint__unknown": {
+      "global": "previous_tuned_catboost",
+      "selected": "profession_blend",
+      "paired_group_pinball_gain_95pct": [
+        -0.04202772201237816,
+        0.01092663902725589
+      ]
+    },
+    "upper_endpoint__shift": {
+      "global": "previous_tuned_catboost",
+      "selected": "mode_blend",
+      "paired_group_pinball_gain_95pct": [
+        -0.043151832759649324,
+        0.004287107206643672
+      ]
+    },
+    "point__piece": {
+      "global": "blend_previous_and_new",
+      "selected": "global_selected",
+      "paired_group_pinball_gain_95pct": [
+        -0.15187066543807162,
+        0.36451535477120306
+      ]
+    },
+    "point__hour": {
+      "global": "previous_tuned_catboost",
+      "selected": "mode_blend",
+      "paired_group_pinball_gain_95pct": [
+        0.0,
+        0.0
+      ]
+    },
+    "lower_endpoint__piece": {
+      "global": "previous_tuned_catboost",
+      "selected": "global_selected",
+      "paired_group_pinball_gain_95pct": [
+        0.0,
+        0.0
+      ]
+    },
+    "lower_endpoint__hour": {
+      "global": "previous_tuned_catboost",
+      "selected": "global_selected",
+      "paired_group_pinball_gain_95pct": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

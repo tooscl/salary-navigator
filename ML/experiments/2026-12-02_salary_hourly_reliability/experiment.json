@@ -1,0 +1,73 @@
+{
+  "experiment_id": "2026-12-02_salary_hourly_reliability",
+  "experiment_kind": "expanded_salary",
+  "experiment_table": "experiment_table.csv",
+  "change_summary": "Почасовые квантили на удержанных группах работодателей, взвешивание по качеству часов и проверка инвариантности. Pinball 49.23 ₽/ч",
+  "dataset_revision": "2d9a65561f61f892dc6e5b05ece290d71bb95671",
+  "dataset_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "code_git_commit": null,
+  "uncommitted_changes": true,
+  "primary": {
+    "track": "hourly",
+    "kind": "point",
+    "scope": "identified",
+    "candidate": "selected",
+    "pinball": 49.22618972165254,
+    "comparator_pinball": 53.19943825756076,
+    "delta_ci": [
+      -6.766622995845826,
+      -0.9076654441661456
+    ],
+    "vacancies": 793,
+    "employers": 498,
+    "groups": 472
+  },
+  "historical_reference": {
+    "n_vacancies": 770,
+    "cat_shift": 103.08,
+    "cat_direct": 114.76,
+    "table": "../2026-12-02_salary_hourly_benchmark/paired_comparison.csv"
+  },
+  "fresh_snapshot": {
+    "status": "unavailable",
+    "last_canonical_observation": "2026-11-17T01:00:29.638Z",
+    "data_manifest_git_blob": "fc79ee90139b97a193553fc2dc9f73a9a88828c0",
+    "later_archived_new_ids": 234,
+    "later_archived_with_hours": 7,
+    "later_archived_published_after_snapshot": 0,
+    "remaining_point_employers_after_name_deduplication": 2,
+    "historical_cohort_already_seen_oof": true
+  },
+  "optuna_trials": 741,
+  "run_status_counts": {
+    "complete": 1277,
+    "excluded": 452,
+    "skipped": 23
+  },
+  "invariance_checks": 2352,
+  "invariance_max_delta": 0.0,
+  "artifacts_sha256": {
+    "experiment_table.csv": "3f26628c82183a18b47743b17286c0349a24591ea859a0dab41ea10ea09a9215",
+    "paired_comparison.csv": "739d92a4de72cc46a58b15824bdd471f5aeaf34bc52f760d95a4d7ed6dc3d5fb",
+    "selection.csv": "39a7f6f3f87fc560da7bb16079e820a065ec7fc16c9d199cfd1a90d510eb9ae4",
+    "availability.csv": "e1d4e2f41b50ccaba9d255e32ea1dfcc37c96256332c5633ce14561ceec8f993",
+    "range_hours_sensitivity.csv": "2b68230a24520f6c4c01ade8ca77f5fb11c4e7dcc5221a40562bb38495814fe9",
+    "model_trials.csv": "e56a077bae40efe80537d28b94337724d626edc1d1011da97907f7bbb1f381d1",
+    "held_fold_metrics.csv": "0dbcc2fd1b44463cdd7d1dfcb9d92a309b6d75e46affe5a81d924e959d4a881d",
+    "predictions_oof.csv.gz": "6218e097ab56ae7ff1ef9292018f632c24279fe9c94e4090b4d68ab1d7434028",
+    "invariance.csv": "8ed1d800b5eb2fe734b1d74b0f346a6b6422fb0e49724585b9a9ae4edd6e89ad",
+    "selection_lock.json": "78007372ae88ba70432531bc3a488dcf8e5536edbe741477dc286b304bc40da9",
+    "protocol.json": "195e0acc4108cc1e3a379980ea7189aa650d8980e4a509176defd659f938b59d",
+    "split_ids.csv": "fdb31cd515d94f2b60dadc4aa55477c6722dc626119f8345c6ed3e5e935b0186",
+    "hourly_scenarios.csv": "f9dc63c74098f9baa16e5d93a07ce3bdeefb03aa83a938206a062080c4f226ed",
+    "normalization_audit.csv": "b0416592936b6dc4c76de89a2bdafec625109a1e1cb726e6d9616dc2df06cc1a",
+    "group_audit.json": "dadb87e0b623147fffddfad568b250422ba9dbfabc863479dc0fba9e0105607c",
+    "label_recheck.csv": "35f83bbe75f552b52b91a4ab74d6cf81b63c2299b491d2f2bd85869b93090b48",
+    "preliminary_protocol.json": "87f465ec4379aaa8fa14849ecef53e40109a5deec029de785c71bb181782d103",
+    "preliminary_trials.csv": "70b7844dd434a036b5e13c59f0599ce8e070e25494189ae95c002098dd2986c9",
+    "combinations_protocol.json": "690afdfb587e47709ed2c394bb8c83e6b1b9f49e475bf25dfc4cbbb819ee0020",
+    "combinations_lock.json": "d540ab728fb57d583ed93cc21799d2c67028ed6fb7540ef1001011bca372c726",
+    "portfolio_lock.json": "f62cf6be37a1a4a3163e89437d549d131cab36feeb95293ab27561d56482ea09",
+    "combinations_invariance.csv": "a0d3f6885af177f0e87c6a3cb873d81af5d0d7c6e96998ecb0dda9f99a00192d"
+  }
+}
