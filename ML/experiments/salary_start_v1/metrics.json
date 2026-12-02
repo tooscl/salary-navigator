@@ -1,0 +1,526 @@
+{
+  "mandatory": {
+    "validation": {
+      "quantile_model": {
+        "n": 75,
+        "p50_mae": 2580.367937495625,
+        "pinball": {
+          "0.25": 794.61595452011,
+          "0.5": 1290.1839687478125,
+          "0.75": 1602.0610440491732
+        },
+        "p25_p75_coverage": 0.4,
+        "p25_p75_mean_signed_width": 1584.6790795871652,
+        "quantile_crossing_rate": 0.12
+      },
+      "train_segment_quantiles": {
+        "n": 75,
+        "p50_mae": 2598.12,
+        "pinball": {
+          "0.25": 851.0833333333334,
+          "0.5": 1299.06,
+          "0.75": 1577.0766666666666
+        },
+        "p25_p75_coverage": 0.5066666666666667,
+        "p25_p75_mean_signed_width": 1618.9333333333334,
+        "quantile_crossing_rate": 0.0
+      },
+      "by_segment": [
+        {
+          "cohort": "[\"Екатеринбург\", \"Кассир\"]",
+          "n": 2,
+          "mae": 858.3122237520015,
+          "coverage": 0.5,
+          "insufficient_holdout_support": true
+        },
+        {
+          "cohort": "[\"Екатеринбург\", \"Курьер\"]",
+          "n": 21,
+          "mae": 1421.7291659433617,
+          "coverage": 0.5238095238095238,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Екатеринбург\", \"Продавец\"]",
+          "n": 1,
+          "mae": 445.42389919720654,
+          "coverage": 1.0,
+          "insufficient_holdout_support": true
+        },
+        {
+          "cohort": "[\"Москва\", \"Грузчик\"]",
+          "n": 7,
+          "mae": 604.0535968613216,
+          "coverage": 0.5714285714285714,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Москва\", \"Комплектовщик\"]",
+          "n": 4,
+          "mae": 1253.7464633920845,
+          "coverage": 0.25,
+          "insufficient_holdout_support": true
+        },
+        {
+          "cohort": "[\"Москва\", \"Курьер\"]",
+          "n": 7,
+          "mae": 1761.8183927654097,
+          "coverage": 0.2857142857142857,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Санкт-Петербург\", \"Грузчик\"]",
+          "n": 5,
+          "mae": 387.8093537420993,
+          "coverage": 0.6,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Санкт-Петербург\", \"Кассир\"]",
+          "n": 7,
+          "mae": 562.7253507537323,
+          "coverage": 0.2857142857142857,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Санкт-Петербург\", \"Комплектовщик\"]",
+          "n": 6,
+          "mae": 18315.45865153016,
+          "coverage": 0.16666666666666666,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Санкт-Петербург\", \"Курьер\"]",
+          "n": 7,
+          "mae": 2269.0618588050593,
+          "coverage": 0.2857142857142857,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Санкт-Петербург\", \"Продавец\"]",
+          "n": 8,
+          "mae": 1034.8544443627025,
+          "coverage": 0.25,
+          "insufficient_holdout_support": false
+        }
+      ],
+      "three_class": {
+        "learned_model": {
+          "n": 75,
+          "accuracy": 0.68,
+          "macro_f1": 0.6741345701418296,
+          "balanced_accuracy_fixed_labels": 0.6876968061178587,
+          "all_classes_present": true,
+          "labels": [
+            "below_market",
+            "in_market",
+            "above_market"
+          ],
+          "confusion_matrix": [
+            [
+              14,
+              9,
+              1
+            ],
+            [
+              6,
+              27,
+              5
+            ],
+            [
+              1,
+              2,
+              10
+            ]
+          ]
+        },
+        "train_majority": {
+          "n": 75,
+          "accuracy": 0.5066666666666667,
+          "macro_f1": 0.224188790560472,
+          "balanced_accuracy_fixed_labels": 0.3333333333333333,
+          "all_classes_present": true,
+          "labels": [
+            "below_market",
+            "in_market",
+            "above_market"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              24,
+              0
+            ],
+            [
+              0,
+              38,
+              0
+            ],
+            [
+              0,
+              13,
+              0
+            ]
+          ]
+        },
+        "reference_rule_sanity_only": {
+          "n": 75,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "balanced_accuracy_fixed_labels": 1.0,
+          "all_classes_present": true,
+          "labels": [
+            "below_market",
+            "in_market",
+            "above_market"
+          ],
+          "confusion_matrix": [
+            [
+              24,
+              0,
+              0
+            ],
+            [
+              0,
+              38,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        "reference_rule_note": "Perfect by construction: validates pseudo-label reproduction, not real market accuracy.",
+        "predicted_quantile_rule": {
+          "n": 66,
+          "accuracy": 0.7878787878787878,
+          "macro_f1": 0.7840478638178062,
+          "balanced_accuracy_fixed_labels": 0.7921245421245421,
+          "all_classes_present": true,
+          "labels": [
+            "below_market",
+            "in_market",
+            "above_market"
+          ],
+          "confusion_matrix": [
+            [
+              18,
+              3,
+              0
+            ],
+            [
+              4,
+              24,
+              4
+            ],
+            [
+              0,
+              3,
+              10
+            ]
+          ],
+          "n_abstained_crossing": 9
+        }
+      }
+    },
+    "test": {
+      "quantile_model": {
+        "n": 106,
+        "p50_mae": 1494.0252180857408,
+        "pinball": {
+          "0.25": 473.15525301410366,
+          "0.5": 747.0126090428704,
+          "0.75": 845.1365793059952
+        },
+        "p25_p75_coverage": 0.41509433962264153,
+        "p25_p75_mean_signed_width": 1630.0533824196254,
+        "quantile_crossing_rate": 0.009433962264150943
+      },
+      "train_segment_quantiles": {
+        "n": 106,
+        "p50_mae": 1599.0801886792453,
+        "pinball": {
+          "0.25": 644.316037735849,
+          "0.5": 799.5400943396227,
+          "0.75": 806.7629716981132
+        },
+        "p25_p75_coverage": 0.39622641509433965,
+        "p25_p75_mean_signed_width": 1330.9198113207547,
+        "quantile_crossing_rate": 0.0
+      },
+      "by_segment": [
+        {
+          "cohort": "[\"Екатеринбург\", \"Кассир\"]",
+          "n": 2,
+          "mae": 222.6877762479985,
+          "coverage": 1.0,
+          "insufficient_holdout_support": true
+        },
+        {
+          "cohort": "[\"Екатеринбург\", \"Курьер\"]",
+          "n": 16,
+          "mae": 1168.7646649201306,
+          "coverage": 0.5625,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Екатеринбург\", \"Продавец\"]",
+          "n": 2,
+          "mae": 639.7108456345402,
+          "coverage": 0.5,
+          "insufficient_holdout_support": true
+        },
+        {
+          "cohort": "[\"Москва\", \"Грузчик\"]",
+          "n": 8,
+          "mae": 762.8158800342355,
+          "coverage": 0.5,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Москва\", \"Комплектовщик\"]",
+          "n": 8,
+          "mae": 1491.588235912884,
+          "coverage": 0.25,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Москва\", \"Курьер\"]",
+          "n": 25,
+          "mae": 1228.4079823692837,
+          "coverage": 0.28,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Санкт-Петербург\", \"Грузчик\"]",
+          "n": 17,
+          "mae": 629.0444675652413,
+          "coverage": 0.47058823529411764,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Санкт-Петербург\", \"Кассир\"]",
+          "n": 4,
+          "mae": 14180.170189198203,
+          "coverage": 0.25,
+          "insufficient_holdout_support": true
+        },
+        {
+          "cohort": "[\"Санкт-Петербург\", \"Комплектовщик\"]",
+          "n": 6,
+          "mae": 1187.8707884899368,
+          "coverage": 0.3333333333333333,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Санкт-Петербург\", \"Курьер\"]",
+          "n": 10,
+          "mae": 819.2910306625836,
+          "coverage": 0.5,
+          "insufficient_holdout_support": false
+        },
+        {
+          "cohort": "[\"Санкт-Петербург\", \"Продавец\"]",
+          "n": 8,
+          "mae": 807.7046256031203,
+          "coverage": 0.375,
+          "insufficient_holdout_support": false
+        }
+      ],
+      "three_class": {
+        "learned_model": {
+          "n": 106,
+          "accuracy": 0.6415094339622641,
+          "macro_f1": 0.6291229703863009,
+          "balanced_accuracy_fixed_labels": 0.634864940128098,
+          "all_classes_present": true,
+          "labels": [
+            "below_market",
+            "in_market",
+            "above_market"
+          ],
+          "confusion_matrix": [
+            [
+              38,
+              6,
+              1
+            ],
+            [
+              19,
+              18,
+              5
+            ],
+            [
+              4,
+              3,
+              12
+            ]
+          ]
+        },
+        "train_majority": {
+          "n": 106,
+          "accuracy": 0.39622641509433965,
+          "macro_f1": 0.18918918918918917,
+          "balanced_accuracy_fixed_labels": 0.3333333333333333,
+          "all_classes_present": true,
+          "labels": [
+            "below_market",
+            "in_market",
+            "above_market"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              45,
+              0
+            ],
+            [
+              0,
+              42,
+              0
+            ],
+            [
+              0,
+              19,
+              0
+            ]
+          ]
+        },
+        "reference_rule_sanity_only": {
+          "n": 106,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "balanced_accuracy_fixed_labels": 1.0,
+          "all_classes_present": true,
+          "labels": [
+            "below_market",
+            "in_market",
+            "above_market"
+          ],
+          "confusion_matrix": [
+            [
+              45,
+              0,
+              0
+            ],
+            [
+              0,
+              42,
+              0
+            ],
+            [
+              0,
+              0,
+              19
+            ]
+          ]
+        },
+        "reference_rule_note": "Perfect by construction: validates pseudo-label reproduction, not real market accuracy.",
+        "predicted_quantile_rule": {
+          "n": 106,
+          "accuracy": 0.7924528301886793,
+          "macro_f1": 0.7877445551864156,
+          "balanced_accuracy_fixed_labels": 0.8013366750208855,
+          "all_classes_present": true,
+          "labels": [
+            "below_market",
+            "in_market",
+            "above_market"
+          ],
+          "confusion_matrix": [
+            [
+              36,
+              9,
+              0
+            ],
+            [
+              3,
+              32,
+              7
+            ],
+            [
+              0,
+              3,
+              16
+            ]
+          ],
+          "n_abstained_crossing": 0
+        }
+      }
+    }
+  },
+  "optional": {
+    "validation": {
+      "extended_quantiles": {
+        "0.1": 384.81519945649933,
+        "0.9": 1587.9881551482154
+      },
+      "p10_p90_coverage": 0.72,
+      "p10_p90_crossing_rate": 0.0,
+      "below_p25_binary": {
+        "n": 75,
+        "accuracy": 0.7733333333333333,
+        "macro_f1": 0.7301587301587302,
+        "balanced_accuracy_fixed_labels": 0.7230392156862746,
+        "all_classes_present": true,
+        "labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            44,
+            7
+          ],
+          [
+            10,
+            14
+          ]
+        ]
+      }
+    },
+    "test": {
+      "extended_quantiles": {
+        "0.1": 218.24338775886596,
+        "0.9": 765.0143819882709
+      },
+      "p10_p90_coverage": 0.7830188679245284,
+      "p10_p90_crossing_rate": 0.0,
+      "below_p25_binary": {
+        "n": 106,
+        "accuracy": 0.7452830188679245,
+        "macro_f1": 0.7450788278257772,
+        "balanced_accuracy_fixed_labels": 0.758287795992714,
+        "all_classes_present": true,
+        "labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            41,
+            20
+          ],
+          [
+            7,
+            38
+          ]
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "seed": 42,
+    "regressor": "GradientBoostingRegressor(quantile, 60 trees, depth 2, leaf 10)",
+    "classifier": "RandomForestClassifier(100 trees, depth 6, leaf 5, balanced)",
+    "quantile_intervals": "raw predictions; no silent crossing correction",
+    "versions": {
+      "python": "3.10.0",
+      "numpy": "1.26.4",
+      "pandas": "2.0.1",
+      "sklearn": "1.5.2"
+    }
+  }
+}

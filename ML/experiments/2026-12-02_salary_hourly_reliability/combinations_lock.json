@@ -1,0 +1,418 @@
+{
+  "protocol_sha256": "690afdfb587e47709ed2c394bb8c83e6b1b9f49e475bf25dfc4cbbb819ee0020",
+  "folds": [
+    {
+      "fold": 0,
+      "choices": {
+        "selected_raw": {
+          "name": "cat_direct_rubert_e5",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "rubert_e5",
+            "catboost": {
+              "target": "raw",
+              "grow_policy": "Lossguide",
+              "depth": 2,
+              "learning_rate": 0.11321101475613048,
+              "l2_leaf_reg": 0.5003041364715236,
+              "random_strength": 5.744037883012172,
+              "rsm": 0.991216723778872,
+              "border_count": 32,
+              "one_hot_max_size": 2,
+              "bootstrap_type": "Bernoulli",
+              "min_data_in_leaf": 3,
+              "max_leaves": 15,
+              "subsample": 0.9440074770908272,
+              "iterations": 200
+            }
+          },
+          "validation_pinball": 43.319055155257026
+        },
+        "selected": {
+          "name": "cat_direct_rubert_e5",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "rubert_e5",
+            "catboost": {
+              "target": "raw",
+              "grow_policy": "Lossguide",
+              "depth": 2,
+              "learning_rate": 0.11321101475613048,
+              "l2_leaf_reg": 0.5003041364715236,
+              "random_strength": 5.744037883012172,
+              "rsm": 0.991216723778872,
+              "border_count": 32,
+              "one_hot_max_size": 2,
+              "bootstrap_type": "Bernoulli",
+              "min_data_in_leaf": 3,
+              "max_leaves": 15,
+              "subsample": 0.9440074770908272,
+              "iterations": 200
+            }
+          },
+          "validation_pinball": 43.319055155257026
+        }
+      },
+      "candidates": {
+        "cat_direct_tfidf_rubert": {
+          "name": "cat_direct_tfidf_rubert",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "tfidf_rubert",
+            "catboost": {
+              "target": "raw",
+              "grow_policy": "Depthwise",
+              "depth": 4,
+              "learning_rate": 0.23773119742430363,
+              "l2_leaf_reg": 9.031252030132944,
+              "random_strength": 0.0844285873106203,
+              "rsm": 0.6654205234311866,
+              "border_count": 64,
+              "one_hot_max_size": 24,
+              "bootstrap_type": "Bernoulli",
+              "min_data_in_leaf": 23,
+              "subsample": 0.6618497858186252,
+              "iterations": 200
+            }
+          },
+          "validation_pinball": 45.55538305257575
+        },
+        "cat_direct_tfidf_e5": {
+          "name": "cat_direct_tfidf_e5",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "tfidf_e5",
+            "catboost": {
+              "target": "raw",
+              "grow_policy": "Depthwise",
+              "depth": 4,
+              "learning_rate": 0.23773119742430363,
+              "l2_leaf_reg": 9.031252030132944,
+              "random_strength": 0.0844285873106203,
+              "rsm": 0.6654205234311866,
+              "border_count": 64,
+              "one_hot_max_size": 24,
+              "bootstrap_type": "Bernoulli",
+              "min_data_in_leaf": 23,
+              "subsample": 0.6618497858186252,
+              "iterations": 200
+            }
+          },
+          "validation_pinball": 46.1045149439935
+        },
+        "cat_direct_rubert_e5": {
+          "name": "cat_direct_rubert_e5",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "rubert_e5",
+            "catboost": {
+              "target": "raw",
+              "grow_policy": "Lossguide",
+              "depth": 2,
+              "learning_rate": 0.11321101475613048,
+              "l2_leaf_reg": 0.5003041364715236,
+              "random_strength": 5.744037883012172,
+              "rsm": 0.991216723778872,
+              "border_count": 32,
+              "one_hot_max_size": 2,
+              "bootstrap_type": "Bernoulli",
+              "min_data_in_leaf": 3,
+              "max_leaves": 15,
+              "subsample": 0.9440074770908272,
+              "iterations": 200
+            }
+          },
+          "validation_pinball": 43.319055155257026
+        }
+      },
+      "calibration": {
+        "n_vacancies": 98,
+        "n_groups": 31,
+        "status": "fit_on_separate_groups",
+        "offsets": [
+          -0.3203822372344689,
+          4.144154377795189,
+          17.432424536021273
+        ]
+      }
+    },
+    {
+      "fold": 1,
+      "choices": {
+        "selected_raw": {
+          "name": "cat_direct_tfidf_e5",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "tfidf_e5",
+            "catboost": {
+              "target": "raw",
+              "grow_policy": "Lossguide",
+              "depth": 3,
+              "learning_rate": 0.09765261708152209,
+              "l2_leaf_reg": 1.0491701850897155,
+              "random_strength": 2.942664338939086,
+              "rsm": 0.9154276132962492,
+              "border_count": 32,
+              "one_hot_max_size": 24,
+              "bootstrap_type": "Bernoulli",
+              "min_data_in_leaf": 4,
+              "max_leaves": 31,
+              "subsample": 0.8815486172765415,
+              "iterations": 200
+            }
+          },
+          "validation_pinball": 53.53094728383304
+        },
+        "selected": {
+          "name": "cat_direct_tfidf_e5",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "tfidf_e5",
+            "catboost": {
+              "target": "raw",
+              "grow_policy": "Lossguide",
+              "depth": 3,
+              "learning_rate": 0.09765261708152209,
+              "l2_leaf_reg": 1.0491701850897155,
+              "random_strength": 2.942664338939086,
+              "rsm": 0.9154276132962492,
+              "border_count": 32,
+              "one_hot_max_size": 24,
+              "bootstrap_type": "Bernoulli",
+              "min_data_in_leaf": 4,
+              "max_leaves": 31,
+              "subsample": 0.8815486172765415,
+              "iterations": 200
+            }
+          },
+          "validation_pinball": 53.53094728383304
+        }
+      },
+      "candidates": {
+        "cat_direct_tfidf_rubert": {
+          "name": "cat_direct_tfidf_rubert",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "tfidf_rubert",
+            "catboost": {
+              "target": "raw",
+              "grow_policy": "SymmetricTree",
+              "depth": 4,
+              "learning_rate": 0.075,
+              "l2_leaf_reg": 3.0,
+              "random_strength": 0.5,
+              "rsm": 0.85,
+              "border_count": 64,
+              "one_hot_max_size": 8,
+              "bootstrap_type": "No",
+              "iterations": 120
+            }
+          },
+          "validation_pinball": 55.08315535093748
+        },
+        "cat_direct_tfidf_e5": {
+          "name": "cat_direct_tfidf_e5",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "tfidf_e5",
+            "catboost": {
+              "target": "raw",
+              "grow_policy": "Lossguide",
+              "depth": 3,
+              "learning_rate": 0.09765261708152209,
+              "l2_leaf_reg": 1.0491701850897155,
+              "random_strength": 2.942664338939086,
+              "rsm": 0.9154276132962492,
+              "border_count": 32,
+              "one_hot_max_size": 24,
+              "bootstrap_type": "Bernoulli",
+              "min_data_in_leaf": 4,
+              "max_leaves": 31,
+              "subsample": 0.8815486172765415,
+              "iterations": 200
+            }
+          },
+          "validation_pinball": 53.53094728383304
+        },
+        "cat_direct_rubert_e5": {
+          "name": "cat_direct_rubert_e5",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "rubert_e5",
+            "catboost": {
+              "target": "log",
+              "grow_policy": "SymmetricTree",
+              "depth": 4,
+              "learning_rate": 0.075,
+              "l2_leaf_reg": 3.0,
+              "random_strength": 0.5,
+              "rsm": 0.85,
+              "border_count": 64,
+              "one_hot_max_size": 8,
+              "bootstrap_type": "No",
+              "iterations": 120
+            }
+          },
+          "validation_pinball": 55.69455264953326
+        }
+      },
+      "calibration": {
+        "n_vacancies": 100,
+        "n_groups": 32,
+        "status": "fit_on_separate_groups",
+        "offsets": [
+          -11.344009019301325,
+          -17.010921321721526,
+          -13.743355105946563
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "choices": {
+        "selected_raw": {
+          "name": "cat_direct_tfidf_rubert",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "tfidf_rubert",
+            "catboost": {
+              "target": "log",
+              "grow_policy": "Lossguide",
+              "depth": 5,
+              "learning_rate": 0.06030135119736555,
+              "l2_leaf_reg": 13.546729188339242,
+              "random_strength": 4.302747648424074,
+              "rsm": 0.9931741956159837,
+              "border_count": 64,
+              "one_hot_max_size": 8,
+              "bootstrap_type": "No",
+              "min_data_in_leaf": 3,
+              "max_leaves": 15,
+              "iterations": 120
+            }
+          },
+          "validation_pinball": 43.27889346633797
+        },
+        "selected": {
+          "name": "cat_direct_tfidf_rubert",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "tfidf_rubert",
+            "catboost": {
+              "target": "log",
+              "grow_policy": "Lossguide",
+              "depth": 5,
+              "learning_rate": 0.06030135119736555,
+              "l2_leaf_reg": 13.546729188339242,
+              "random_strength": 4.302747648424074,
+              "rsm": 0.9931741956159837,
+              "border_count": 64,
+              "one_hot_max_size": 8,
+              "bootstrap_type": "No",
+              "min_data_in_leaf": 3,
+              "max_leaves": 15,
+              "iterations": 120
+            }
+          },
+          "validation_pinball": 43.27889346633797
+        }
+      },
+      "candidates": {
+        "cat_direct_tfidf_rubert": {
+          "name": "cat_direct_tfidf_rubert",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "tfidf_rubert",
+            "catboost": {
+              "target": "log",
+              "grow_policy": "Lossguide",
+              "depth": 5,
+              "learning_rate": 0.06030135119736555,
+              "l2_leaf_reg": 13.546729188339242,
+              "random_strength": 4.302747648424074,
+              "rsm": 0.9931741956159837,
+              "border_count": 64,
+              "one_hot_max_size": 8,
+              "bootstrap_type": "No",
+              "min_data_in_leaf": 3,
+              "max_leaves": 15,
+              "iterations": 120
+            }
+          },
+          "validation_pinball": 43.27889346633797
+        },
+        "cat_direct_tfidf_e5": {
+          "name": "cat_direct_tfidf_e5",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "tfidf_e5",
+            "catboost": {
+              "target": "log",
+              "grow_policy": "Lossguide",
+              "depth": 5,
+              "learning_rate": 0.06030135119736555,
+              "l2_leaf_reg": 13.546729188339242,
+              "random_strength": 4.302747648424074,
+              "rsm": 0.9931741956159837,
+              "border_count": 64,
+              "one_hot_max_size": 8,
+              "bootstrap_type": "No",
+              "min_data_in_leaf": 3,
+              "max_leaves": 15,
+              "iterations": 120
+            }
+          },
+          "validation_pinball": 45.74501708260458
+        },
+        "cat_direct_rubert_e5": {
+          "name": "cat_direct_rubert_e5",
+          "family": "CatBoost",
+          "parameters": {
+            "mode": "direct",
+            "block": "rubert_e5",
+            "catboost": {
+              "target": "raw",
+              "grow_policy": "Lossguide",
+              "depth": 5,
+              "learning_rate": 0.06030135119736555,
+              "l2_leaf_reg": 13.546729188339242,
+              "random_strength": 4.302747648424074,
+              "rsm": 0.9931741956159837,
+              "border_count": 64,
+              "one_hot_max_size": 8,
+              "bootstrap_type": "No",
+              "min_data_in_leaf": 3,
+              "max_leaves": 15,
+              "iterations": 120
+            }
+          },
+          "validation_pinball": 43.851987280839275
+        }
+      },
+      "calibration": {
+        "n_vacancies": 100,
+        "n_groups": 32,
+        "status": "fit_on_separate_groups",
+        "offsets": [
+          6.125650653098006,
+          -2.89540037107912,
+          -2.141071547034528
+        ]
+      }
+    }
+  ]
+}

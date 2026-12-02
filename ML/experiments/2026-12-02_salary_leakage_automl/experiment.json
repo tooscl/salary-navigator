@@ -1,0 +1,336 @@
+{
+  "experiment_id": "2026-12-02_salary_leakage_automl",
+  "experiment_kind": "expanded_salary",
+  "experiment_table": "experiment_table.csv",
+  "change_summary": "Аудит утечки, AutoGluon без зарплатных полей, групповой бэггинг и калибровка",
+  "input_sha256": {
+    "work/salary_tuning_source.csv": "3c4da5e2aa2fdb7848e5eb6168df4217a1536db78381b7312b94e8554bc36f23",
+    "Data/derived/salary_expanded_v2/numeric_offers.csv": "4f44e22b827238372614ecc2a61fb765d9b2eaa50473f43a48e7509ba7dad794",
+    "ML/text_features/salary_leakage.py": "4f55f5c49b88209787c585baddfcbbbf860cfa4b2864ba0eb39b75f8c23e5179",
+    "ML/text_features/salary_tuning.py": "ffd79b573a7547df87cb2649586aecdbbe7a07e5e83f1ab904daad2b2749faaa",
+    "utils/evaluate_salary_leakage.py": "6f5db16a0b683195688973b03aee80b8dbfd5d7c8a9ef79f0ad7bcfb5a10f00d",
+    "ML/experiments/2026-12-02_salary_specialists_automl/test_predictions.csv": "cd02c6c3bac9d646785cdf1e73747035f72f5c2cdbacdcd1db12f982588e2962",
+    "ML/experiments/2026-12-02_salary_specialists_automl/experiment_table.csv": "39726007befcaca6c98f13a44e8a0ce3185229036bcad14992f6a800d09f0e28"
+  },
+  "code_git_commit": null,
+  "uncommitted_changes": true,
+  "data": {
+    "input": "work/salary_tuning_source.csv",
+    "frozen_split": "Data/derived/salary_expanded_v2/numeric_offers.csv",
+    "previous_test": "ML/experiments/2026-12-02_salary_specialists_automl"
+  },
+  "prior_risks": [
+    "Raw jobs with detectable salary amounts were not excluded from train",
+    "tax_basis was parsed from the structured salary field",
+    "Post-redaction exact templates are shared across original splits"
+  ],
+  "new_features": {
+    "card": [
+      "city",
+      "profession",
+      "График",
+      "Занятость",
+      "Опыт работы",
+      "Количество рабочих часов в день",
+      "Количество рабочих дней в неделю",
+      "Формат работы",
+      "Сфера деятельности компании",
+      "Тип предприятия",
+      "Тип работ",
+      "Ассортимент",
+      "Способ доставки",
+      "Автомобиль",
+      "work_mode",
+      "profession_group"
+    ],
+    "strict": [
+      "city",
+      "profession",
+      "График",
+      "Занятость",
+      "Опыт работы",
+      "Количество рабочих часов в день",
+      "Количество рабочих дней в неделю",
+      "Формат работы",
+      "Сфера деятельности компании",
+      "Тип предприятия",
+      "Тип работ",
+      "Ассортимент",
+      "Способ доставки",
+      "Автомобиль",
+      "work_mode",
+      "profession_group",
+      "cond_emp_official",
+      "cond_emp_selfemployed",
+      "cond_emp_gph",
+      "cond_emp_agency",
+      "cond_emp_probation",
+      "cond_emp_fast_hiring",
+      "cond_emp_urgent",
+      "cond_emp_medbook_paid",
+      "cond_emp_medbook_required",
+      "cond_sch_2_2",
+      "cond_sch_5_2",
+      "cond_sch_6_1",
+      "cond_sch_3_3",
+      "cond_sch_1_3_or_1_2",
+      "cond_sch_vahta",
+      "cond_sch_night",
+      "cond_sch_day_night",
+      "cond_sch_flexible",
+      "cond_sch_part_time",
+      "cond_sch_weekends",
+      "cond_sch_no_days_off",
+      "cond_perk_housing",
+      "cond_perk_housing_compensation",
+      "cond_perk_food",
+      "cond_perk_transport",
+      "cond_perk_fuel",
+      "cond_perk_uniform",
+      "cond_perk_dms",
+      "cond_perk_discount",
+      "cond_perk_training_paid",
+      "cond_perk_training",
+      "cond_perk_career",
+      "cond_perk_rest_room",
+      "cond_perk_sport",
+      "cond_perk_corporate",
+      "cond_perk_relocation_help",
+      "cond_req_no_experience",
+      "cond_req_experience",
+      "cond_req_students",
+      "cond_req_pensioners",
+      "cond_req_foreigners",
+      "cond_req_citizens_only",
+      "cond_req_men",
+      "cond_req_women",
+      "cond_req_record_ok",
+      "cond_req_physical",
+      "cond_req_pc",
+      "cond_eq_scanner",
+      "cond_eq_forklift",
+      "cond_place_marketplace",
+      "cond_place_dc",
+      "cond_place_cold",
+      "cond_place_store",
+      "cond_place_cafe",
+      "cond_place_outside_city",
+      "cond_task_cash",
+      "cond_task_display",
+      "cond_task_receiving",
+      "cond_task_picking",
+      "cond_task_packing",
+      "cond_task_inventory",
+      "cond_task_senior",
+      "cond_veh_own_car",
+      "cond_veh_company_car",
+      "cond_veh_gazelle",
+      "cond_veh_truck_heavy",
+      "cond_veh_reefer",
+      "cond_veh_bicycle",
+      "cond_veh_on_foot",
+      "cond_lic_b",
+      "cond_lic_c",
+      "cond_lic_ce",
+      "cond_lic_d",
+      "cond_lic_tachograph",
+      "cond_lic_adr",
+      "cond_route_intercity",
+      "cond_route_city",
+      "cond_route_international",
+      "cond_courier_thermo_bag",
+      "cond_courier_near_home"
+    ]
+  },
+  "filter": "Raw title and description detector using local currency/amount context without targets",
+  "audit_match": "1% match to observed target or bound, with monetary context or amount >= 1000",
+  "template": "SHA-256 of casefolded word sequence of old-redacted title/body, with all digits discarded",
+  "studies": {
+    "card_only": {
+      "features": "card",
+      "train": "all",
+      "target": "raw",
+      "bags": 0
+    },
+    "strict_conditions": {
+      "features": "strict",
+      "train": "all",
+      "target": "raw",
+      "bags": 0
+    },
+    "exclude_amounts": {
+      "features": "strict",
+      "train": "no_amounts",
+      "target": "raw",
+      "bags": 0
+    },
+    "matched_train_size": {
+      "features": "strict",
+      "train": "matched_size",
+      "target": "raw",
+      "bags": 0
+    },
+    "weight_no_amounts": {
+      "features": "strict",
+      "train": "weight_no_amounts",
+      "target": "raw",
+      "bags": 0
+    },
+    "replicate_no_amounts": {
+      "features": "strict",
+      "train": "replicate_no_amounts",
+      "target": "raw",
+      "bags": 0
+    },
+    "block_templates": {
+      "features": "strict",
+      "train": "unique_templates",
+      "target": "raw",
+      "bags": 0
+    },
+    "strict_log_target": {
+      "features": "strict",
+      "train": "all",
+      "target": "log",
+      "bags": 0
+    },
+    "employer_group_bagging": {
+      "features": "strict",
+      "train": "all",
+      "target": "raw",
+      "bags": 3
+    }
+  },
+  "portfolio": {
+    "GBM": {
+      "num_leaves": 16,
+      "min_data_in_leaf": 15,
+      "learning_rate": 0.05,
+      "num_boost_round": 400
+    },
+    "RF": {
+      "n_estimators": 250,
+      "min_samples_leaf": 5
+    },
+    "XT": {
+      "n_estimators": 250,
+      "min_samples_leaf": 5
+    }
+  },
+  "calibration": {
+    "group_parts_from": "frozen validation",
+    "test_fraction": 0.36,
+    "seed": 91,
+    "methods": [
+      "per-quantile residual shift",
+      "split conformalized quantile expansion"
+    ]
+  },
+  "compute": {
+    "threads_per_fit": 2,
+    "time_limit_per_fit": 65,
+    "autogluon": "1.6.3"
+  },
+  "tasks": {
+    "point__unknown": {
+      "selected_autogluon": "strict_log_target",
+      "n_tuning": 592,
+      "n_calibration": 563,
+      "calibration_group_count": 180,
+      "paired_relative_test_pinball_gain_95pct": [
+        -0.016376037424999164,
+        0.07675517003100209
+      ]
+    },
+    "lower_endpoint__unknown": {
+      "selected_autogluon": "strict_conditions",
+      "n_tuning": 436,
+      "n_calibration": 183,
+      "calibration_group_count": 100,
+      "paired_relative_test_pinball_gain_95pct": [
+        -0.038474664886327656,
+        0.028986982664311614
+      ]
+    },
+    "point__shift": {
+      "selected_autogluon": "strict_conditions",
+      "n_tuning": 185,
+      "n_calibration": 103,
+      "calibration_group_count": 57,
+      "paired_relative_test_pinball_gain_95pct": [
+        -0.017987434215808795,
+        0.12974630375070065
+      ]
+    },
+    "lower_endpoint__shift": {
+      "selected_autogluon": "card_only",
+      "n_tuning": 162,
+      "n_calibration": 212,
+      "calibration_group_count": 39,
+      "paired_relative_test_pinball_gain_95pct": [
+        -0.2148857432259719,
+        0.23367591802591084
+      ]
+    },
+    "upper_endpoint__unknown": {
+      "selected_autogluon": "strict_conditions",
+      "n_tuning": 97,
+      "n_calibration": 99,
+      "calibration_group_count": 29,
+      "paired_relative_test_pinball_gain_95pct": [
+        -0.2103475341641269,
+        0.07890793118413088
+      ]
+    },
+    "upper_endpoint__shift": {
+      "selected_autogluon": "strict_conditions",
+      "n_tuning": 65,
+      "n_calibration": 30,
+      "calibration_group_count": 14,
+      "paired_relative_test_pinball_gain_95pct": [
+        -0.1976958504365763,
+        -0.010719454417202809
+      ]
+    },
+    "point__piece": {
+      "selected_autogluon": "exclude_amounts",
+      "n_tuning": 19,
+      "n_calibration": 0,
+      "calibration_group_count": 0,
+      "paired_relative_test_pinball_gain_95pct": [
+        -0.3975299197317961,
+        0.21175848999244845
+      ]
+    },
+    "point__hour": {
+      "selected_autogluon": "card_only",
+      "n_tuning": 13,
+      "n_calibration": 0,
+      "calibration_group_count": 0,
+      "paired_relative_test_pinball_gain_95pct": [
+        -0.4411075956620136,
+        0.24773588754356782
+      ]
+    },
+    "lower_endpoint__piece": {
+      "selected_autogluon": "card_only",
+      "n_tuning": 14,
+      "n_calibration": 0,
+      "calibration_group_count": 0,
+      "paired_relative_test_pinball_gain_95pct": [
+        -0.05548232230059396,
+        0.16241944844224154
+      ]
+    },
+    "lower_endpoint__hour": {
+      "selected_autogluon": "card_only",
+      "n_tuning": 11,
+      "n_calibration": 0,
+      "calibration_group_count": 0,
+      "paired_relative_test_pinball_gain_95pct": [
+        -4.900361892164449,
+        -0.06563633617878617
+      ]
+    }
+  }
+}

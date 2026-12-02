@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "model_id": "2026-12-02_salary_hourly_baseline",
+  "target": "Published point salary, net RUB per hour",
+  "calibration": "none",
+  "inference": "Equal average of the three validation-selected folds",
+  "shift_denominator": "Independent card working hours or the midpoint of a single closed card range",
+  "dataset_revision": "2d9a65561f61f892dc6e5b05ece290d71bb95671",
+  "dataset_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "frozen_study": "2026-12-02_salary_hourly_reliability",
+  "study_sha256": {
+    "portfolio_lock.json": "f62cf6be37a1a4a3163e89437d549d131cab36feeb95293ab27561d56482ea09",
+    "protocol.json": "195e0acc4108cc1e3a379980ea7189aa650d8980e4a509176defd659f938b59d",
+    "hourly_scenarios.csv": "f9dc63c74098f9baa16e5d93a07ce3bdeefb03aa83a938206a062080c4f226ed",
+    "split_ids.csv": "fdb31cd515d94f2b60dadc4aa55477c6722dc626119f8345c6ed3e5e935b0186",
+    "predictions_oof.csv.gz": "6218e097ab56ae7ff1ef9292018f632c24279fe9c94e4090b4d68ab1d7434028",
+    "paired_comparison.csv": "739d92a4de72cc46a58b15824bdd471f5aeaf34bc52f760d95a4d7ed6dc3d5fb"
+  },
+  "folds": {
+    "0": "fold_0.joblib",
+    "1": "fold_1.joblib",
+    "2": "fold_2.joblib"
+  },
+  "training_support": {
+    "0": {
+      "vacancies": 332,
+      "employer_groups": 256
+    },
+    "1": {
+      "vacancies": 330,
+      "employer_groups": 256
+    },
+    "2": {
+      "vacancies": 329,
+      "employer_groups": 251
+    }
+  },
+  "versions": {
+    "catboost": "1.2.10",
+    "optuna": "4.8.0",
+    "autogluon.tabular": "1.6.3",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "scikit-learn": "1.7.2",
+    "torch": "2.5.1+cu121",
+    "transformers": "5.17.0",
+    "numpy": "2.2.5",
+    "pandas": "2.3.3"
+  },
+  "artifacts_sha256": {
+    "autogluon_fold_1/learner.pkl": "111ff028141d08c87cf20daff7fe9692119cdd59ca7a1d0b88cc8f03c9e8c806",
+    "autogluon_fold_1/metadata.json": "d9059c943c9723316f00f4e5f6a95df00afe050c188148ab2e0f0b5efc9f19e6",
+    "autogluon_fold_1/models/LightGBM/model.pkl": "f8d3c5c41594aab1f9aa78cc4b29d782c27f1f702f9a6f182fa9cfc1b034b067",
+    "autogluon_fold_1/models/RandomForest/model.pkl": "f63fbf1d9965e29cced3eacb58111ec80797f9acb42db5d3d1ce910ab42a6d74",
+    "autogluon_fold_1/models/trainer.pkl": "66123c7efbf9e00b70c925e581dd82f7bf548e5cdbfe1198b10529f278a3962f",
+    "autogluon_fold_1/models/WeightedEnsemble_L2/model.pkl": "a855343c428d635365df283ad6b81ec2778470ec741d3038033dbcc56da90c38",
+    "autogluon_fold_1/predictor.pkl": "12e47996a600793e2c0fd5bedcebc75c50fbf8b3c5d9686f36319c4422354838",
+    "autogluon_fold_1/version.txt": "f267ab0a5247499879a39c4b98d7d2ac4c72119b3345699d39ccb168dfa154f1",
+    "fold_0.joblib": "e8406045514e5e5f624ffdd9c8ae061747d91f80b54f5b4dc35cbd1474b6996e",
+    "fold_1.joblib": "feae5cdba188ab30c64bae2d0422b8dacd5d0ef384849310568d4c2e96b1ac97",
+    "fold_2.joblib": "162a06230bb3dd54971640f57c371bd4004d73d20cffaa2d4d5eef21efaa793b"
+  },
+  "held_fold_replay": {
+    "pinball": 48.90904151196137,
+    "baseline_pinball": 53.199438,
+    "vacancies": 793,
+    "employers": 498,
+    "groups": 472,
+    "difference_ci_95": [
+      -7.0068143,
+      -1.2914217
+    ]
+  }
+}

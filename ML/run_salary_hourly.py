@@ -162,8 +162,40 @@ def fit_native_extension(shift_train, shift_val, test_shift, full, fold, out):
         model="global", fold=fold)
 
 
-def predict_hourly(frame, hours_policy="exact", policy=None, folder=MODELS):
-    """Load fitted scenario packages and return hourly forecasts for observed shift inputs."""
+def predict_hourly(frame, hours_policy=None, policy=None, folder=None):
+    """Predict net hourly quantiles using the current baseline or an explicit archival policy."""
+    if policy is not None or (folder is not None and not (Path(folder) / "manifest.json").is_file()):
+        return predict_hourly_legacy(frame, hours_policy or "exact", policy, MODELS if folder is None else folder)
+
+    from ML.hourly_baseline import COLUMNS, PACKAGE, VERSION, HourlyBaseline, workload
+
+    hours_policy = hours_policy or "single_range"
+    data = r.normalize_input(frame)
+    duration = workload(frame.reset_index(drop=True), hours_policy)
+    supported = data.unit.isin(("hour", "shift")) & data.tax.eq("net")
+    valid_mode = data["mode"].isin(r.MODES) & ~data.mode_conflict
+    ready = supported & valid_mode
+    with_hours = ready & duration.hours.notna()
+    result = data.reindex(columns=r.CORE_COLUMNS).join(duration[["hours_status", "hours"]])
+    result["rule"] = VERSION
+    result["approach"] = np.select([with_hours, ready], ["direct_and_shift", "direct_hour"], default="abstain")
+    result[COLUMNS] = np.nan
+    if ready.any():
+        baseline = HourlyBaseline(PACKAGE if folder is None else folder)
+        prediction = baseline.predict(frame.reset_index(drop=True).loc[ready], hours_policy=hours_policy)
+        result.loc[ready, COLUMNS] = prediction[COLUMNS].to_numpy()
+    result["reason"] = np.select([~supported, ~valid_mode], ["hour_or_shift_net_required", "unknown_or_conflicting_mode"],
+                                 default="")
+    result["hour_target"] = np.select(
+        [with_hours & duration.hours_status.eq("closed_range"), with_hours, ready],
+        ["range_midpoint_scenario", "exact_hours", "direct_hour"], default="unavailable",
+    )
+    result["limit"] = np.where(data["mode"].eq("watch"), "verify_shift_vs_rotation", "published_offers")
+    return result
+
+
+def predict_hourly_legacy(frame, hours_policy="exact", policy=None, folder=MODELS):
+    """Return hourly forecasts using the archived 2026-11-18 packages."""
     if hours_policy not in POLICIES:
         raise ValueError(f"Unsupported hours policy: {hours_policy}")
     prefix = f"{hours_policy}_route_"

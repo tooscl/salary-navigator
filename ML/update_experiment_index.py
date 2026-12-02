@@ -81,7 +81,7 @@ def row(record):
 
 
 def render_index(directory):
-    rows, historical = [], []
+    rows, expanded, historical = [], [], []
     for path in sorted(directory.glob("*/experiment.json"), reverse=True):
         record = json.loads(path.read_text(encoding="utf-8-sig"))
         name = path.parent.name
@@ -89,6 +89,14 @@ def render_index(directory):
             if record["experiment_id"] != name or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
                 raise ValueError(f"Invalid experiment ID in {path}")
             rows.append(row(record))
+        elif record.get("experiment_kind") == "expanded_salary":
+            table = PurePosixPath(record["experiment_table"]).name
+            expanded.append(f"| [`{name}`]({name}/experiment.json) | {text_cell(record['change_summary'])} "
+                            f"| [Таблица экспериментов]({name}/{table}) · [Модели]({name}/model_trials.csv) |")
+        elif isinstance(record.get("metrics"), dict) and "validation_ablation" in record["metrics"]:
+            expanded.append(f"| [`{name}`]({name}/experiment.json) | Подбор CatBoost и сравнение TF-IDF, RuBERT и E5 "
+                            f"| [Метрики]({name}/metrics.csv) · [Варианты]({name}/validation_ablation.csv) "
+                            f"· [Конфигурации]({name}/trials.jsonl) |")
         else:
             historical.append(f"- [{name}]({name}/experiment.json)")
 
@@ -101,9 +109,12 @@ def render_index(directory):
         "## Сопоставимые прогоны", "",
         "| ID и паспорт | Изменение | Комментарий автора | Pinball, общий тест ↓ | Pinball, gold ↓ | Прогнозы на размеченном общем тесте | Время по часам, с | Время CPU, с | Пакеты прогона | Архивный бейзлайн |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |",
-        *rows, "", "## Архивные исследования", "",
-        *historical, "",
+        *rows, "",
     ]
+    if expanded:
+        lines.extend(["## Расширенные задачи опубликованной суммы", "",
+                      "| Эксперимент | Что проверили | Таблицы |", "| --- | --- | --- |", *expanded, ""])
+    lines.extend(["## Архивные исследования", "", *historical, ""])
     return "\n".join(lines)
 
 

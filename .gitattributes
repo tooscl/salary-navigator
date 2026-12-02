@@ -4,3 +4,19 @@ Data/avito_runs/** -text -diff
 Data/avito_sweeps/**/demo_vacancies.csv -text -diff
 # Raw text cells and CSV record endings are preserved, including whitespace.
 Data/first_export_2026-10-21.csv -text -whitespace
+
+# The hourly study and model package verify SHA-256 against the serialized bytes.
+ML/experiments/2026-12-02_salary_hourly_reliability/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+ML/models/2026-12-02_salary_hourly_baseline/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+
+# Preserve the checkout line endings of the source files in the frozen protocol.
+ML/text_features/conditions.py text eol=crlf
+ML/text_features/embeddings.py text eol=crlf
+ML/text_features/redaction.py text eol=crlf
+ML/text_features/salary_leakage.py text eol=lf
+utils/audit_hourly_quote_units.py text eol=lf
+utils/benchmark_hourly_reliability.py text eol=lf
+utils/benchmark_hourly_salary.py text eol=lf
+utils/prepare_hourly_reliability.py text eol=lf
+utils/prepare_hourly_salary_study.py text eol=lf
+utils/tune_salary_expanded.py text eol=lf

@@ -1,0 +1,157 @@
+{
+  "snapshot_revision": "2d9a65561f61f892dc6e5b05ece290d71bb95671",
+  "snapshot_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "split_sha256": "fdb31cd515d94f2b60dadc4aa55477c6722dc626119f8345c6ed3e5e935b0186",
+  "scenario_sha256": "f9dc63c74098f9baa16e5d93a07ce3bdeefb03aa83a938206a062080c4f226ed",
+  "input_sha256": {
+    "utils/benchmark_hourly_reliability.py": "29faeae8a180b86e6d560e0ef3e709471849c7bdc4af12a23c1ae9ad17c78cde",
+    "utils/prepare_hourly_reliability.py": "282249af8cfe99e56df7aa0bf5a1c1c8d13cf5df8451ec2ccd040c3a2d9597dc",
+    "utils/prepare_hourly_salary_study.py": "36ee6cd3a55dfbc88aefe2c3593a7fbdb5644982bde8f4e8a7fb3af0ef822321",
+    "utils/audit_hourly_quote_units.py": "6f05bcfb08875a5b7e2f086ff166ba1ad9a111e42f1da5d1f5315ff1cb6f92af",
+    "utils/benchmark_hourly_salary.py": "61c7892a03462ca5c8adc8be29ea9237db0e66cd6549e583c0ad2282f3ae06ba",
+    "utils/tune_salary_expanded.py": "d82193ceacdadfb49d394e8ba846904657873cddd3217f13e5d452ca5ded3cc5",
+    "ML/text_features/embeddings.py": "b6778d1dbb26bd8bc1b24a40e938d691d15d3056c1c23fd820c5946f282abc45",
+    "ML/text_features/conditions.py": "a3f25c21a19b1a26433545d6854e87847a877ceaabec05c277168b3033315d89",
+    "ML/text_features/redaction.py": "978c4e9d55eed30380d0ffd6623b0b0f1d0181c9188f800de0801bf268902f45",
+    "ML/text_features/salary_leakage.py": "4f55f5c49b88209787c585baddfcbbbf860cfa4b2864ba0eb39b75f8c23e5179"
+  },
+  "validation_design": "Three outer folds with disjoint employer/template components. Development groups: 62% fit, 19% tune, 19% calibration, balanced on counts and label origin. The primary metric uses identified employers throughout. Outcomes from the known historical snapshot are exploratory for future time periods.",
+  "fresh_snapshot": {
+    "status": "unavailable",
+    "last_canonical_observation": "2026-11-17T01:00:29.638Z",
+    "data_manifest_git_blob": "fc79ee90139b97a193553fc2dc9f73a9a88828c0",
+    "later_archived_new_ids": 234,
+    "later_archived_with_hours": 7,
+    "later_archived_published_after_snapshot": 0,
+    "remaining_point_employers_after_name_deduplication": 2,
+    "historical_cohort_already_seen_oof": true
+  },
+  "target": "Published net RUB per hour. Native only when explicit. Shift or period amount divided by compatible documented hours. Point = exact amount or explicit closed offer midpoint with both endpoints preserved. One-sided quoted lower and upper amounts modeled as separate labels. Unknown period stays in the existing published-sum task. Each vacancy contributes total weight one over its scenarios.",
+  "quote_recheck": {
+    "rule": "Reject explicit inconsistent amounts or conflicting periods. One shift >= 20000 RUB or a headline endpoint ratio >= 10 requires independent textual confirmation for that period.",
+    "label_audit_sha256": "35f83bbe75f552b52b91a4ab74d6cf81b63c2299b491d2f2bd85869b93090b48",
+    "decision_time": "After raw label inspection and before any outer test score",
+    "replaces": "Draft study with case-sensitive text period interpretation and conflicting quotes"
+  },
+  "criteria": "Equal-weight mean pinball for P25/P50/P75 in RUB/h, scenario-weighted. Compare matching vacancy/scenario keys with availability separately. Report weighted P50 MAE and MedAE, interval coverage, width, employer support and optional card workload endpoints.",
+  "baseline": "Pick strongest validation member of empirical global, empirical segmented and fixed direct CatBoost on structured/card+conditions features. Paired track also includes fixed shift/divide and inverse-hours shift CatBoost.",
+  "selection": "Minimize validation pinball within each fold and track. Broaden feature/model families, continue Optuna for leading CatBoost branches, tune mixture weights, then lock every scored candidate, routing and calibration before generating blind test forecasts. Training ablations are exploratory and excluded from the winning selection. No choice from test.",
+  "calibration": "Conservative per-quantile offset on the separate calibration part, half weighted residual quantile clipped to 15% of calibration median. Zero offset if fewer than 8 vacancies or 6 groups.",
+  "inference": "Salary, period, taxes and workload excluded from model features. Independently stated card hours used only to divide a shift forecast or decide whether that calculation is available. Pay-fragment-only hours never used for inference. Exact hours and range midpoint are assessed separately.",
+  "auto_validation": "Fixed external grouped tuning data, no random split, bags or stacking. Mean label per vacancy for this family because the quantile tree variants do not all support scenario weights. Selection and evaluation use all scenarios with explicit vacancy weights.",
+  "paired_ci": "3,000 paired bootstrap repeats by held employer/template component, seed 261202; pinball difference reported as candidate minus comparator on common keys. No cross-fold re-training.",
+  "feature_blocks": [
+    "structured",
+    "conditions",
+    "tfidf",
+    "rubert",
+    "e5",
+    "hybrid"
+  ],
+  "encoders": {
+    "rubert": [
+      "cointegrated/rubert-tiny2",
+      "dad72b8f77c5eef6995dd3e4691b758ba56b90c3",
+      "",
+      "cls"
+    ],
+    "e5": [
+      "intfloat/multilingual-e5-small",
+      "fd1525a9fd15316a2d503bf26ab031a61d056e98",
+      "passage: ",
+      "mean"
+    ]
+  },
+  "historical_reference": {
+    "n_vacancies": 770,
+    "cat_shift": 103.08,
+    "cat_direct": 114.76,
+    "table": "../2026-12-02_salary_hourly_benchmark/paired_comparison.csv"
+  },
+  "reliability_grid_exact_range": [
+    [
+      1.0,
+      0.65
+    ],
+    [
+      0.85,
+      0.55
+    ],
+    [
+      0.7,
+      0.35
+    ],
+    [
+      1.0,
+      0.25
+    ],
+    [
+      0.55,
+      0.15
+    ],
+    [
+      1.0,
+      0.05
+    ]
+  ],
+  "default_catboost": {
+    "target": "raw",
+    "grow_policy": "SymmetricTree",
+    "depth": 4,
+    "learning_rate": 0.075,
+    "l2_leaf_reg": 3.0,
+    "random_strength": 0.5,
+    "rsm": 0.85,
+    "border_count": 64,
+    "one_hot_max_size": 8,
+    "bootstrap_type": "No",
+    "iterations": 150
+  },
+  "models_autogluon": {
+    "GBM": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 15,
+      "learning_rate": 0.05,
+      "num_boost_round": 320
+    },
+    "RF": {
+      "n_estimators": 250,
+      "min_samples_leaf": 5
+    },
+    "XT": {
+      "n_estimators": 250,
+      "min_samples_leaf": 5
+    }
+  },
+  "experiment": {
+    "point": {
+      "screen": 9,
+      "deep": 12,
+      "leaders": 2
+    },
+    "endpoint": {
+      "screen": 5,
+      "deep": 6,
+      "leaders": 1
+    },
+    "pair": {
+      "screen": 7,
+      "deep": 8,
+      "leaders": 1
+    },
+    "run_auto": true,
+    "seed": 261202
+  },
+  "versions": {
+    "catboost": "1.2.10",
+    "optuna": "4.8.0",
+    "autogluon.tabular": "1.6.3",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "scikit-learn": "1.7.2",
+    "torch": "2.5.1+cu121",
+    "transformers": "5.17.0",
+    "numpy": "2.2.5",
+    "pandas": "2.3.3"
+  }
+}
