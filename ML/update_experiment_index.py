@@ -1,4 +1,4 @@
-"""Generate the experiment table from the checked-in JSON passports."""
+"""Generate the journal from the checked-in experiment passports and results."""
 
 from __future__ import annotations
 
@@ -7,6 +7,11 @@ from html import escape
 import json
 from pathlib import Path, PurePosixPath
 import re
+
+if __package__:
+    from .experiment_results import SERIES, collect_sources, render_csv, render_sections
+else:
+    from experiment_results import SERIES, collect_sources, render_csv, render_sections
 
 
 EXPERIMENTS = Path(__file__).resolve().parent / "experiments"
@@ -80,7 +85,8 @@ def row(record):
     ]) + " |"
 
 
-def render_index(directory):
+def render_index(directory, sources=None):
+    sources = collect_sources(directory) if sources is None else sources
     rows, expanded, historical = [], [], []
     for path in sorted(directory.glob("*/experiment.json"), reverse=True):
         record = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -89,6 +95,8 @@ def render_index(directory):
             if record["experiment_id"] != name or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
                 raise ValueError(f"Invalid experiment ID in {path}")
             rows.append(row(record))
+        elif name in SERIES:
+            continue
         elif record.get("experiment_kind") == "expanded_salary":
             table = PurePosixPath(record["experiment_table"]).name
             expanded.append(f"| [`{name}`]({name}/experiment.json) | {text_cell(record['change_summary'])} "
@@ -102,9 +110,9 @@ def render_index(directory):
 
     lines = [
         "# Журнал ML-экспериментов", "",
-        "Одна строка соответствует одному запуску ноутбука. ID ведёт к паспорту прогона. Pinball для сравнения рассчитан на общих размеченных ID с прогнозом обеих моделей. Число прогнозов в таблице относится к размеченному общему тесту. Охват по всем тестовым ID есть в паспорте. Время обучения суммировано по фолдам в порядке база / вариант.", "",
+        "У каждого запуска есть паспорт. В таблице сопоставимых прогонов pinball рассчитан на общих размеченных ID. Число прогнозов относится к размеченному общему тесту. Охват по всем тестовым ID указан в паспорте. Время обучения суммировано по фолдам в порядке база / вариант.", "",
         "[Пайплайн экспериментов](../salary_experiment_pipeline.ipynb) · [Инструкция для участников и ИИ-агентов](GUIDE.md) · [Хранение пакетов](../models/README.md)", "",
-        "Пересобрать таблицу из JSON можно из корня проекта командой `python ML/update_experiment_index.py`.", "",
+        "Пересобрать журнал и полный реестр из сохранённых результатов можно из корня проекта командой `python ML/update_experiment_index.py`.", "",
         "Поле «Изменение» описывает, что поменялось. В «Комментарии автора» можно объяснить, зачем это сделали, или записать наблюдение по результатам. Оба текста берутся из паспорта.", "",
         "## Сопоставимые прогоны", "",
         "| ID и паспорт | Изменение | Комментарий автора | Pinball, общий тест ↓ | Pinball, gold ↓ | Прогнозы на размеченном общем тесте | Время по часам, с | Время CPU, с | Пакеты прогона | Архивный бейзлайн |",
@@ -114,21 +122,25 @@ def render_index(directory):
     if expanded:
         lines.extend(["## Расширенные задачи опубликованной суммы", "",
                       "| Эксперимент | Что проверили | Таблицы |", "| --- | --- | --- |", *expanded, ""])
+    if sources:
+        lines.extend(render_sections(sources, text_cell))
     lines.extend(["## Архивные исследования", "", *historical, ""])
     return "\n".join(lines)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Check that the Git table matches the passports.")
+    parser.add_argument("--check", action="store_true", help="Check that the Git journal matches the saved results.")
     args = parser.parse_args()
-    index = EXPERIMENTS / "README.md"
-    expected = render_index(EXPERIMENTS)
-    if args.check:
-        if not index.is_file() or index.read_text(encoding="utf-8") != expected:
-            parser.exit(1, "Refresh with python ML/update_experiment_index.py\n")
-    else:
-        index.write_text(expected, encoding="utf-8", newline="\n")
+    sources = collect_sources(EXPERIMENTS)
+    outputs = {"README.md": render_index(EXPERIMENTS, sources), "results.csv": render_csv(sources)}
+    for name, expected in outputs.items():
+        path = EXPERIMENTS / name
+        if args.check:
+            if not path.is_file() or path.read_text(encoding="utf-8") != expected:
+                parser.exit(1, f"{name}: refresh with python ML/update_experiment_index.py\n")
+        else:
+            path.write_text(expected, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
