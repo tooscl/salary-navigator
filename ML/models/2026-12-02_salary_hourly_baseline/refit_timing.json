@@ -1,0 +1,83 @@
+{
+  "experiment_id": "2026-12-02_salary_hourly_baseline",
+  "kind": "frozen_refit",
+  "dataset_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "study_sha256": {
+    "portfolio_lock.json": "f62cf6be37a1a4a3163e89437d549d131cab36feeb95293ab27561d56482ea09",
+    "protocol.json": "195e0acc4108cc1e3a379980ea7189aa650d8980e4a509176defd659f938b59d",
+    "hourly_scenarios.csv": "f9dc63c74098f9baa16e5d93a07ce3bdeefb03aa83a938206a062080c4f226ed",
+    "split_ids.csv": "fdb31cd515d94f2b60dadc4aa55477c6722dc626119f8345c6ed3e5e935b0186",
+    "predictions_oof.csv.gz": "6218e097ab56ae7ff1ef9292018f632c24279fe9c94e4090b4d68ab1d7434028",
+    "paired_comparison.csv": "739d92a4de72cc46a58b15824bdd471f5aeaf34bc52f760d95a4d7ed6dc3d5fb",
+    "selection.csv": "39a7f6f3f87fc560da7bb16079e820a065ec7fc16c9d199cfd1a90d510eb9ae4"
+  },
+  "threads": 2,
+  "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "versions": {
+    "catboost": "1.2.10",
+    "optuna": "4.8.0",
+    "autogluon.tabular": "1.6.3",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "scikit-learn": "1.7.2",
+    "torch": "2.5.1+cu121",
+    "transformers": "5.17.0",
+    "numpy": "2.2.5",
+    "pandas": "2.3.3"
+  },
+  "folds": {
+    "0": {
+      "reference": {
+        "model": "fixed_direct_conditions",
+        "wall_seconds": 1.8334967999999208,
+        "process_cpu_seconds": 2.625,
+        "max_replay_delta": 1.1368683772161603e-13
+      },
+      "candidate": {
+        "model": "independent_hours_route_0.5",
+        "wall_seconds": 3.824718699999721,
+        "process_cpu_seconds": 5.3125,
+        "max_replay_delta": 2.2737367544323206e-13
+      }
+    },
+    "1": {
+      "reference": {
+        "model": "fixed_direct_structured",
+        "wall_seconds": 1.7041686000011396,
+        "process_cpu_seconds": 2.5,
+        "max_replay_delta": 2.2737367544323206e-13
+      },
+      "candidate": {
+        "model": "blend_2_0.75",
+        "wall_seconds": 11.846675500000856,
+        "process_cpu_seconds": 13.59375,
+        "max_replay_delta": 1.1368683772161603e-13
+      }
+    },
+    "2": {
+      "reference": {
+        "model": "fixed_direct_conditions",
+        "wall_seconds": 1.872207400001571,
+        "process_cpu_seconds": 2.671875,
+        "max_replay_delta": 1.1368683772161603e-13
+      },
+      "candidate": {
+        "model": "independent_hours_route_0.75",
+        "wall_seconds": 3.503924900000129,
+        "process_cpu_seconds": 5.140625,
+        "max_replay_delta": 2.2737367544323206e-13
+      }
+    }
+  },
+  "totals": {
+    "reference": {
+      "wall_seconds": 5.409872800002631,
+      "process_cpu_seconds": 7.796875
+    },
+    "candidate": {
+      "wall_seconds": 19.175319100000706,
+      "process_cpu_seconds": 24.046875
+    }
+  },
+  "scope": "Sequential sum of fitting and learned feature transforms over the three frozen folds. AutoGluon was refit. Frozen encoder extraction, input loading, test replay and export are excluded."
+}
