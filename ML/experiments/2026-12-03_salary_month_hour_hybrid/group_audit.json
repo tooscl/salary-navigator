@@ -1,0 +1,282 @@
+{
+  "raw_vacancies": 32097,
+  "identified_vacancies": 31687,
+  "employer_groups": 10582,
+  "merges": {
+    "employer": 20834,
+    "saved_offer": 183,
+    "cleaned_body": 427,
+    "near_body": 71
+  },
+  "largest_raw_group": 2012,
+  "near_template": "5-word shingle Jaccard >= .88, matching city/profession, candidate hashes",
+  "after_prior_constraints": 10582,
+  "split_checks": [
+    {
+      "fold": 0,
+      "split": "train",
+      "vacancies": 9591,
+      "groups": 4805,
+      "employers": 4923,
+      "tasks": {
+        "net_point": 3080,
+        "net_lower": 2029,
+        "unknown_point": 1699,
+        "unknown_lower": 1028,
+        "net_upper": 361,
+        "hour_point": 333,
+        "unknown_upper": 332,
+        "gross_point": 325,
+        "hour_lower": 312,
+        "gross_upper": 58,
+        "hour_upper": 30,
+        "gross_lower": 4
+      },
+      "paired_vacancies": 540
+    },
+    {
+      "fold": 0,
+      "split": "tune",
+      "vacancies": 2883,
+      "groups": 451,
+      "employers": 540,
+      "tasks": {
+        "net_point": 946,
+        "net_lower": 627,
+        "unknown_point": 544,
+        "unknown_lower": 317,
+        "net_upper": 117,
+        "unknown_upper": 110,
+        "hour_point": 102,
+        "hour_lower": 102,
+        "hour_upper": 10,
+        "gross_point": 6,
+        "gross_upper": 1,
+        "gross_lower": 1
+      },
+      "paired_vacancies": 166
+    },
+    {
+      "fold": 0,
+      "split": "calibration",
+      "vacancies": 2877,
+      "groups": 456,
+      "employers": 451,
+      "tasks": {
+        "net_point": 946,
+        "net_lower": 626,
+        "unknown_point": 530,
+        "unknown_lower": 316,
+        "net_upper": 124,
+        "unknown_upper": 108,
+        "hour_lower": 108,
+        "hour_point": 102,
+        "hour_upper": 10,
+        "gross_point": 5,
+        "gross_upper": 1,
+        "gross_lower": 1
+      },
+      "paired_vacancies": 166
+    },
+    {
+      "fold": 0,
+      "split": "test",
+      "vacancies": 7560,
+      "groups": 2846,
+      "employers": 2853,
+      "tasks": {
+        "net_point": 2486,
+        "net_lower": 1643,
+        "unknown_point": 1387,
+        "unknown_lower": 839,
+        "unknown_upper": 327,
+        "net_upper": 301,
+        "hour_point": 270,
+        "hour_lower": 263,
+        "hour_upper": 25,
+        "gross_point": 13,
+        "gross_lower": 3,
+        "gross_upper": 3
+      },
+      "paired_vacancies": 437
+    },
+    {
+      "fold": 1,
+      "split": "train",
+      "vacancies": 9614,
+      "groups": 4775,
+      "employers": 4730,
+      "tasks": {
+        "net_point": 3081,
+        "net_lower": 2035,
+        "unknown_point": 1707,
+        "unknown_lower": 1033,
+        "unknown_upper": 377,
+        "net_upper": 364,
+        "hour_point": 334,
+        "gross_point": 324,
+        "hour_lower": 322,
+        "hour_upper": 30,
+        "gross_lower": 4,
+        "gross_upper": 3
+      },
+      "paired_vacancies": 541
+    },
+    {
+      "fold": 1,
+      "split": "tune",
+      "vacancies": 2882,
+      "groups": 439,
+      "employers": 503,
+      "tasks": {
+        "net_point": 946,
+        "net_lower": 625,
+        "unknown_point": 541,
+        "unknown_lower": 318,
+        "unknown_upper": 120,
+        "net_upper": 115,
+        "hour_point": 102,
+        "hour_lower": 100,
+        "hour_upper": 10,
+        "gross_point": 3,
+        "gross_upper": 1,
+        "gross_lower": 1
+      },
+      "paired_vacancies": 166
+    },
+    {
+      "fold": 1,
+      "split": "calibration",
+      "vacancies": 2869,
+      "groups": 499,
+      "employers": 494,
+      "tasks": {
+        "net_point": 945,
+        "net_lower": 624,
+        "unknown_point": 526,
+        "unknown_lower": 318,
+        "net_upper": 123,
+        "unknown_upper": 105,
+        "hour_point": 104,
+        "hour_lower": 102,
+        "gross_point": 10,
+        "hour_upper": 10,
+        "gross_lower": 1,
+        "gross_upper": 1
+      },
+      "paired_vacancies": 166
+    },
+    {
+      "fold": 1,
+      "split": "test",
+      "vacancies": 7546,
+      "groups": 2845,
+      "employers": 3040,
+      "tasks": {
+        "net_point": 2486,
+        "net_lower": 1641,
+        "unknown_point": 1386,
+        "unknown_lower": 831,
+        "net_upper": 301,
+        "unknown_upper": 275,
+        "hour_point": 267,
+        "hour_lower": 261,
+        "gross_upper": 58,
+        "hour_upper": 25,
+        "gross_point": 12,
+        "gross_lower": 3
+      },
+      "paired_vacancies": 436
+    },
+    {
+      "fold": 2,
+      "split": "train",
+      "vacancies": 9365,
+      "groups": 4716,
+      "employers": 4873,
+      "tasks": {
+        "net_point": 3080,
+        "net_lower": 2031,
+        "unknown_point": 1718,
+        "unknown_lower": 1035,
+        "unknown_upper": 375,
+        "net_upper": 367,
+        "hour_point": 330,
+        "hour_lower": 323,
+        "gross_upper": 58,
+        "hour_upper": 30,
+        "gross_point": 14,
+        "gross_lower": 4
+      },
+      "paired_vacancies": 540
+    },
+    {
+      "fold": 2,
+      "split": "tune",
+      "vacancies": 2868,
+      "groups": 474,
+      "employers": 491,
+      "tasks": {
+        "net_point": 946,
+        "net_lower": 626,
+        "unknown_point": 526,
+        "unknown_lower": 317,
+        "net_upper": 118,
+        "unknown_upper": 114,
+        "hour_point": 104,
+        "hour_lower": 100,
+        "hour_upper": 10,
+        "gross_point": 6,
+        "gross_lower": 1
+      },
+      "paired_vacancies": 167
+    },
+    {
+      "fold": 2,
+      "split": "calibration",
+      "vacancies": 2873,
+      "groups": 501,
+      "employers": 529,
+      "tasks": {
+        "net_point": 946,
+        "net_lower": 627,
+        "unknown_point": 529,
+        "unknown_lower": 318,
+        "net_upper": 117,
+        "unknown_upper": 113,
+        "hour_point": 103,
+        "hour_lower": 101,
+        "hour_upper": 10,
+        "gross_point": 5,
+        "gross_upper": 3,
+        "gross_lower": 1
+      },
+      "paired_vacancies": 166
+    },
+    {
+      "fold": 2,
+      "split": "test",
+      "vacancies": 7805,
+      "groups": 2867,
+      "employers": 2874,
+      "tasks": {
+        "net_point": 2486,
+        "net_lower": 1641,
+        "unknown_point": 1387,
+        "unknown_lower": 830,
+        "gross_point": 324,
+        "net_upper": 301,
+        "unknown_upper": 275,
+        "hour_point": 270,
+        "hour_lower": 261,
+        "hour_upper": 25,
+        "gross_lower": 3,
+        "gross_upper": 2
+      },
+      "paired_vacancies": 436
+    }
+  ],
+  "cross_track_id_overlap": 0,
+  "overlap_policy": "All tracks inherit the same group role, including overlapping IDs",
+  "input_invariance_probes": 16
+}

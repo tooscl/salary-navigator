@@ -1,0 +1,60 @@
+{
+  "inputs_sha256": {
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/training_labels.csv": "8b1d99a20194eba8585364911024f7001f3e1f856d1ee89b61554ae18030b31d",
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/split_vacancies.csv.gz": "ac47995d2b82f5a9159b2f133ebb909d6945535e918c73ac44279dfb576a629e",
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/rescored_oof.csv.gz": "08b8b058230691dd51e7aeffa86cf675966b09c4445a9375c4d8c13e8383b48a",
+    "work/salary_month_hour_study/cards.parquet": "ed5fdb7af0575f78186683e80b657d6dfe2078f07160624dbddca6fc004a1518",
+    "work/salary_month_hour_study/conditions.parquet": "51a3679aeff319034c09df1f7c4c09cf2de384765263bea24fd870697f400ca3"
+  },
+  "configuration": {
+    "grow_policy": "SymmetricTree",
+    "depth": 4,
+    "learning_rate": 0.075,
+    "l2_leaf_reg": 3.0,
+    "random_strength": 0.5,
+    "rsm": 0.85,
+    "border_count": 64,
+    "one_hot_max_size": 8,
+    "bootstrap_type": "No",
+    "iterations": 150,
+    "loss_function": "MAE",
+    "thread_count": 2,
+    "random_seed": 261204
+  },
+  "branches_power_and_floor": {
+    "cat_mae": [
+      0.0,
+      0
+    ],
+    "cat_inverse_035_floor10k": [
+      0.35,
+      10000
+    ],
+    "cat_inverse_065_floor10k": [
+      0.65,
+      10000
+    ],
+    "cat_inverse_100_floor10k": [
+      1.0,
+      10000
+    ],
+    "cat_inverse_100_exact": [
+      1.0,
+      0
+    ]
+  },
+  "selection": "Minimum MAPE on tune for each fold, ties by fixed candidate order.",
+  "multiplicative_calibration": "Independent fold calibration groups, MAPE-optimal factor clipped to [0.70, 1.15].",
+  "dataset_unit": "RUB/month, one row per vacancy",
+  "reproduce": "python -m utils.benchmark_monthly_ape_point",
+  "implementation_sha256": "6fcf4ee2bf0f170b3c940829fd7daff18b2a6f18e5cc887d3261732864bb2bf7",
+  "wall_seconds": 33.81595620000735,
+  "cpu_seconds": 47.515625,
+  "artifacts_sha256": {
+    "validation.csv": "b6cfb8bf21ffb2ae5415707789591af57fca2686ebb75b75915252b5e18d77ee",
+    "selection_lock.json": "0a44c08932d898841aa6208d08a68602eb538dad19d5fdd893f6a236341635ff",
+    "predictions.csv.gz": "760753e332fd3d520dd8528184d69b230d7fa2e5a04c0b7801b8d3a9214a113b",
+    "metrics.csv": "379e405ddae104baf17742ec717d2e46d41ae656421c51efc6c966db75f7b854",
+    "paired.csv": "d91ddbe3a50964a5bc43aa2237e2375ce702238f0bf3edc6e1b7eee9bf94e9fc"
+  }
+}

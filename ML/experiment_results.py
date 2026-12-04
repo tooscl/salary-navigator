@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 import csv
 from dataclasses import dataclass
+import gzip
 import io
 import json
 from pathlib import Path
@@ -18,6 +19,11 @@ LEAKAGE = "2026-12-02_salary_leakage_automl"
 HOURLY = "2026-12-02_salary_hourly_benchmark"
 RELIABILITY = "2026-12-02_salary_hourly_reliability"
 BASELINE = "2026-12-02_salary_hourly_baseline"
+MONTH_HOUR = "2026-12-03_salary_month_hour_hybrid"
+MONTH_LABEL_REVIEW = "2026-12-04_salary_month_label_review"
+MONTH_DESCRIPTION_REVIEW = "2026-12-04_salary_description_review"
+MONTH_TRAINING_SNAPSHOT = "2026-12-04_salary_month_training_snapshot"
+MONTH_WORKLOAD = "2026-12-04_salary_workload_mape"
 SERIES = {
     START: ("Стартовая регрессия и классификация", "metrics.json"),
     EXPANDED: ("Расширенная выборка v2", "summary.json"),
@@ -27,6 +33,11 @@ SERIES = {
     HOURLY: ("Почасовые сценарии", "experiment.json"),
     RELIABILITY: ("Почасовые ставки на удержанных работодателях", "experiment.json"),
     BASELINE: ("Воспроизведение нового почасового бейзлайна", f"../models/{BASELINE}/manifest.json"),
+    MONTH_HOUR: ("Помесячный, почасовой и гибридный прогноз", "experiment.json"),
+    MONTH_LABEL_REVIEW: ("Ручная сверка малых месячных меток", "experiment.json"),
+    MONTH_DESCRIPTION_REVIEW: ("Сверка 151 месячной метки по описаниям", "experiment.json"),
+    MONTH_TRAINING_SNAPSHOT: ("Повторная оценка месячного обучающего снимка", "experiment.json"),
+    MONTH_WORKLOAD: ("Нагрузка из описаний и сравнение по MAPE", "experiment.json"),
 }
 RESULT_FILES = {
     "metrics": (
@@ -72,7 +83,9 @@ def read_json(path):
 
 
 def read_rows(path):
-    with path.open(encoding="utf-8-sig", newline="") as stream:
+    stream = gzip.open(path, "rt", encoding="utf-8-sig", newline="") if path.suffix == ".gz" else path.open(
+        encoding="utf-8-sig", newline="")
+    with stream:
         if path.suffix == ".jsonl":
             return [json.loads(line) for line in stream if line.strip()]
         return list(csv.DictReader(stream))
@@ -145,6 +158,8 @@ def collect_sources(directory):
         sources.extend(passport_sources(folder))
         for category, files in RESULT_FILES.items():
             for file in files:
+                if name == MONTH_HOUR and file == "paired.csv":
+                    continue  # This is the frozen input cohort rather than a table of scores.
                 path = folder / file
                 if not path.is_file():
                     continue
@@ -156,6 +171,35 @@ def collect_sources(directory):
                     rows = [dict(zip(columns, key), n_vacancies=count) for key, count in sorted(counts.items())]
                     result_type = "audit_summary"
                 sources.append(ResultSource(name, f"{name}/{file}", result_type, rows))
+        if name == MONTH_HOUR:
+            study_files = {
+                "training": ("trials.csv", "pilot_trials.csv", "refit.csv", "archived_hourly_refit_time.csv",
+                             "shift_control_fits.csv", "monthly_control_fits.csv", "direct_monthly_calibration_fits.csv",
+                             "technical_trials.csv.gz"),
+                "metrics": ("range_endpoint_metrics.csv", "monthly_mape_sensitivity.csv"),
+                "coverage": ("task_coverage.csv", "route_coverage.csv", "policy_coverage.csv"),
+                "audit": ("fixed_replay.csv", "technical_runs.csv"),
+            }
+            for category, files in study_files.items():
+                for file in files:
+                    if (path := folder / file).is_file():
+                        sources.append(ResultSource(name, f"{name}/{file}", category, read_rows(path)))
+        if name == MONTH_LABEL_REVIEW and (path := folder / "label_review.csv").is_file():
+            sources.append(ResultSource(name, f"{name}/label_review.csv", "audit", read_rows(path)))
+        if name == MONTH_DESCRIPTION_REVIEW and (path := folder / "audit.csv").is_file():
+            sources.append(ResultSource(name, f"{name}/audit.csv", "audit", read_rows(path)))
+        if name == MONTH_WORKLOAD:
+            path = folder / "trials.csv"
+            if path.is_file():
+                sources.append(ResultSource(name, f"{name}/trials.csv", "training", read_rows(path)))
+            for subdir in ("hybrid_calibration", "point_objective"):
+                for file, category in (("metrics.csv", "metrics"), ("paired.csv", "comparison")):
+                    path = folder / subdir / file
+                    if path.is_file():
+                        sources.append(ResultSource(name, f"{name}/{subdir}/{file}", category, read_rows(path)))
+            path = folder / "point_objective/validation.csv"
+            if path.is_file():
+                sources.append(ResultSource(name, f"{name}/point_objective/validation.csv", "training", read_rows(path)))
     manifest = directory.parent / "models" / BASELINE / "manifest.json"
     if manifest.is_file():
         replay = read_json(manifest)["held_fold_replay"]
@@ -170,6 +214,13 @@ def salary_unit(source, row):
         return ""
     if source.experiment in (HOURLY, RELIABILITY, BASELINE, "2026-11-18_salary_hourly"):
         return "₽/ч"
+    if source.experiment == MONTH_HOUR and (track := row.get("track")):
+        if track in {"monthly", "paired_month", "net_lower", "net_upper"}:
+            return "₽/месяц"
+        if track.startswith("hourly") or track == "paired_hour":
+            return "₽/ч"
+        if track.startswith(("gross_", "unknown_")):
+            return "₽ за опубликованную сумму"
     task = row.get("task", "")
     if "__" in task:
         return PERIOD_LABELS.get(task.rsplit("__", 1)[1], "₽")
@@ -234,6 +285,10 @@ def test_rows(source):
         return [dict(r, sample=file.removesuffix(".csv"), kind="point") for r in source.rows]
     if name == RELIABILITY and file == "experiment_table.csv":
         return [r for r in source.rows if r["scope"] == "identified"]
+    if name in (MONTH_LABEL_REVIEW, MONTH_DESCRIPTION_REVIEW, MONTH_TRAINING_SNAPSHOT) and file == "metrics.csv":
+        return source.rows
+    if name in (MONTH_HOUR, MONTH_WORKLOAD) and file == "metrics.csv":
+        return [r for r in source.rows if r.get("scope") == "all"]
     return source.rows if name == BASELINE else []
 
 

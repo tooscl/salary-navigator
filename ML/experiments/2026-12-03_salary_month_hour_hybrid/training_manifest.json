@@ -1,0 +1,142 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "wall_seconds": 958.3089739999996,
+      "cpu_seconds": 1576.265625,
+      "files": {
+        "selection_lock.json": "406429f9d9cdeb6b39c2003ea20bd285c2b09c4836e9f923081d328ee775f00b",
+        "trials.csv": "1ee5bdb39b3d8702bbfda525d53ba4d3f4ab84df3306d31d9866cc8e56d54238",
+        "invariance.csv": "9860619bb3bf2928d4cb14b1cd6bf3dbdf09498695edf9ba6e278628fe955989",
+        "refit.csv": "1affaa82bd838a6f88386d50beaf6b9dc607b53302b69491766bc578d7b981fc",
+        "predictions.csv.gz": "250c8573de455b927dbf9d6a647ff55f5ed1be3245996cfbfb52be407a1eb758",
+        "frozen_models.pkl": "81b50c8983c62f23d5f1f2648d889f24b8a23d456b8361c01c0d68c867676554"
+      }
+    },
+    {
+      "fold": 1,
+      "wall_seconds": 941.8278728000005,
+      "cpu_seconds": 1631.5,
+      "files": {
+        "selection_lock.json": "6da6fb4829b3c2f7306308a22c30f2c47e758e35fdf86a413095227162390c32",
+        "trials.csv": "742378275a2a4f29c4d5abc7b3313498a4af21c9601e36b52623febb00b66751",
+        "invariance.csv": "658dc9c4a0669e987a58162e4436bb2c48107617aa3ad54a65804e4b8ed9edde",
+        "refit.csv": "6a28642fda255715e1c163a047adf606e1f7175e4d2e515010eaa6e8df0aec4d",
+        "predictions.csv.gz": "bb3023dabadac67a25195861708e0628fb682a22a3be3a7485945d07787015a2",
+        "frozen_models.pkl": "7f2b2ea57bb2a6c3bfabb489b7fd495ec467abf342fc59705fa5c479704392af"
+      }
+    },
+    {
+      "fold": 2,
+      "wall_seconds": 1220.4587954000017,
+      "cpu_seconds": 2205.84375,
+      "files": {
+        "selection_lock.json": "6d646075bcfd2330f8f9d40e04eba9110bcc5b3b7de0f899d3c3f5ce6481f262",
+        "trials.csv": "dd594cfab13cf3747345bbc53e4bbf45484d5ffe99e7f81c21adf87042955cc9",
+        "invariance.csv": "344d3a4216f9c976e2fa8c705e03763f593fd0deaab1c3bb95ff8ff9338f0136",
+        "refit.csv": "8182bf4d989c185c431abc4334a9c104c2793a15a8e8bd006bf0b5388bd1b62e",
+        "predictions.csv.gz": "a40e61b0ef92ffe6903895b958423ff8e8f274a568679308acb6faaec3c7fa33",
+        "frozen_models.pkl": "670232fe6b86ed6b3ad91b86e9cefdbc9d51d2cddedaf77bb44d990f1d46debd"
+      }
+    }
+  ],
+  "configuration": {
+    "seed": 261203,
+    "threads": 3,
+    "workers": 3,
+    "budgets": {
+      "month": [
+        16,
+        36,
+        3
+      ],
+      "paired": [
+        10,
+        22,
+        2
+      ],
+      "hour": [
+        12,
+        24,
+        2
+      ],
+      "endpoint": [
+        5,
+        6,
+        1
+      ],
+      "alt_families": [
+        "autogluon",
+        "lightgbm",
+        "torch",
+        "ngboost"
+      ],
+      "seed_repeats": [
+        261211,
+        261229
+      ]
+    },
+    "month_blocks": [
+      "structured",
+      "conditions",
+      "tfidf_word",
+      "tfidf_char",
+      "tfidf",
+      "tfidf_compact",
+      "rubert",
+      "e5",
+      "rubert_compact",
+      "e5_compact",
+      "tfidf_rubert",
+      "tfidf_e5",
+      "rubert_e5",
+      "hybrid"
+    ],
+    "paired_and_hourly_blocks": [
+      "structured",
+      "conditions",
+      "tfidf",
+      "rubert",
+      "e5",
+      "hybrid"
+    ],
+    "criterion": "validation mean raw-unit pinball",
+    "primary_release": "selected_raw with calibration reported separately",
+    "fixed_176": "sensitivity only",
+    "model_code_sha256": {
+      "utils/benchmark_month_hour_hybrid.py": "19d4f12cd649083c8219df1711315cd4c46bcde5b979c80a17722de803ee92b6",
+      "utils/month_hour_models.py": "5e85bb93fd04ae997ec5d6c8ed158206df829cd4f3fa230e70e55ffb82da1375",
+      "utils/month_hour_features.py": "95e82c226fb8342ad0284a9b041b234832f727f31e0ab78d2a8a9868dea8e556",
+      "utils/month_hour_alternatives.py": "7e990a6001a1e2dc36d4f9b6fe7fa4281720e088f4a00274bafcee942cca1879"
+    },
+    "reused_search": {
+      "directory": "work/salary_month_hour_study/full",
+      "fold_trial_sha256": {
+        "0": "bfeb62c21a07a59dc1d2ddef602ca347462bf60d887139df9297df742b4fb278",
+        "1": "f340601da2dd9051d179190a04e189c248b40fcd0f4ff0accd0dac687b99ed9c",
+        "2": "c15cb516431ba16fa93b994848f5d2811ce006ca70012403fcf459968b0c110c"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.10.20 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:42:35) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy": "2.2.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "catboost": "1.2.10",
+    "optuna": "4.8.0",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "autogluon.tabular": "1.6.3",
+    "torch": "2.5.1+cu121",
+    "transformers": "5.17.0",
+    "pyarrow": "24.0.0",
+    "cloudpickle": "3.1.2",
+    "nbformat": "5.11.1",
+    "nbclient": "0.10.4"
+  },
+  "local_packages": "work\\salary_month_hour_study\\verified",
+  "predictions_sha256": "fc9ad221fde3e60a2503bc8874e657e09727f8f178af818a4cdbbf432f80ee1c"
+}

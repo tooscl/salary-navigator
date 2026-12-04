@@ -1,0 +1,70 @@
+{
+  "seed": 261203,
+  "threads": 3,
+  "workers": 3,
+  "budgets": {
+    "month": [
+      16,
+      36,
+      3
+    ],
+    "paired": [
+      10,
+      22,
+      2
+    ],
+    "hour": [
+      12,
+      24,
+      2
+    ],
+    "endpoint": [
+      5,
+      6,
+      1
+    ],
+    "alt_families": [
+      "autogluon",
+      "lightgbm",
+      "torch",
+      "ngboost"
+    ],
+    "seed_repeats": [
+      261211,
+      261229
+    ]
+  },
+  "month_blocks": [
+    "structured",
+    "conditions",
+    "tfidf_word",
+    "tfidf_char",
+    "tfidf",
+    "tfidf_compact",
+    "rubert",
+    "e5",
+    "rubert_compact",
+    "e5_compact",
+    "tfidf_rubert",
+    "tfidf_e5",
+    "rubert_e5",
+    "hybrid"
+  ],
+  "paired_and_hourly_blocks": [
+    "structured",
+    "conditions",
+    "tfidf",
+    "rubert",
+    "e5",
+    "hybrid"
+  ],
+  "criterion": "validation mean raw-unit pinball",
+  "primary_release": "selected_raw with calibration reported separately",
+  "fixed_176": "sensitivity only",
+  "model_code_sha256": {
+    "utils/benchmark_month_hour_hybrid.py": "9e9a218ca2b169eadc2e8bf341db2b90a89bfc81a900daabaf2a91e06ce5fc9b",
+    "utils/month_hour_models.py": "ae1196ebb1fb9161d2a9f79c55683a784a744824c95764fdafddd56abef6d3d4",
+    "utils/month_hour_features.py": "95e82c226fb8342ad0284a9b041b234832f727f31e0ab78d2a8a9868dea8e556",
+    "utils/month_hour_alternatives.py": "7e990a6001a1e2dc36d4f9b6fe7fa4281720e088f4a00274bafcee942cca1879"
+  }
+}

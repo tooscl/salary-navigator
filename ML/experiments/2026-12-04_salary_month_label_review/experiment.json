@@ -1,0 +1,61 @@
+{
+  "experiment_id": "2026-12-04_salary_month_label_review",
+  "experiment_kind": "monthly_label_review",
+  "parent_experiment": "2026-12-03_salary_month_hour_hybrid",
+  "stage": "rescore_frozen_predictions_on_user_reviewed_labels",
+  "data_snapshot_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "input_sha256": {
+    "ML/experiments/2026-12-03_salary_month_hour_hybrid/protocol.json": "7d92432c448f6c30d1e509a8c9e009d323c3ee56757ea6caa025e91d4e901f91",
+    "ML/experiments/2026-12-03_salary_month_hour_hybrid/monthly.csv": "e2abd05c7f1e2c15f4dcd911e23a43993836445a53fcde458bb13216dd97f909",
+    "ML/experiments/2026-12-03_salary_month_hour_hybrid/split_ids.csv": "d03e8d0c9458af7ed233dc1180106cd62ab43b0a4490b2b6bfe52a9391d53e80",
+    "ML/experiments/2026-12-03_salary_month_hour_hybrid/split_vacancies.csv.gz": "4d84c6df96b419de79bf072a4e7bde30e72f5af08a3f0648a97214fc13062c8c",
+    "ML/experiments/2026-12-03_salary_month_hour_hybrid/training_manifest.json": "325fb364984817448ba6188cc7609b90c77a0f5d0cbe71ce07d543865ecee185",
+    "ML/experiments/2026-12-03_salary_month_hour_hybrid/selection_lock.json": "616ce581c220cf471572f821077d70d2369e19d9067741f4fee58ccb2736da20",
+    "ML/experiments/2026-12-03_salary_month_hour_hybrid/encoder_manifest.json": "c8a825de0ab8088a718fbfe63916fe42d4e1f3d8e5dd601d51595e2e262064b9",
+    "ML/experiments/2026-12-03_salary_month_hour_hybrid/direct_monthly_calibration_oof.csv.gz": "cc90aa81bff74b4b333225f752665d9d0ecd341efe2e14277473f79840dedab1",
+    "ML/experiments/2026-12-03_salary_month_hour_hybrid/predictions_oof.csv.gz": "fc9ad221fde3e60a2503bc8874e657e09727f8f178af818a4cdbbf432f80ee1c",
+    "Analytics/salary_month_assumption_20261203/working_monthly_labels.csv": "ab8fe35823f1bc09af22388ae1a873359afbf10af82ad9327f44ea6dd9eb8925"
+  },
+  "training_labels": "training_labels.csv",
+  "group_split": "split_vacancies.csv.gz",
+  "feature_cache_directory": "work/salary_month_hour_study",
+  "preserved_feature_cache_sha256": {
+    "cards.parquet": "ed5fdb7af0575f78186683e80b657d6dfe2078f07160624dbddca6fc004a1518",
+    "conditions.parquet": "51a3679aeff319034c09df1f7c4c09cf2de384765263bea24fd870697f400ca3",
+    "text.parquet": "ae5d15217bf206725b8ddc6a6723dbd44040bd2213fb531038af2f98adfc34b3"
+  },
+  "review": {
+    "multiply_by_1000": 10,
+    "excluded": 9,
+    "original_support": 7456,
+    "reviewed_support": 7447,
+    "confirmed_periods": 338
+  },
+  "primary": {
+    "candidate": "selected_calibrated",
+    "comparator": "direct_monthly_calibrated",
+    "n_vacancies": 7447,
+    "pinball": 31296.294677050984,
+    "comparator_pinball": 31419.10470816794,
+    "mape": 0.8793444478973804,
+    "comparator_mape": 0.8829113656578346,
+    "pinball_ci95": [
+      -212.36801680905998,
+      -27.16288524300886
+    ]
+  },
+  "bootstrap_repeats": 3000,
+  "wall_seconds": 3.97038519999478,
+  "cpu_seconds": 3.9375,
+  "artifacts_sha256": {
+    "label_review.csv": "bf5fed1d3d9e5dbb9add18e9fee387fb25984860378998556378498927ed3002",
+    "training_labels.csv": "4912b70deb311438b870187bb21fe7997336334a313378f4d4125ce99e7db44b",
+    "split_vacancies.csv.gz": "a440f1a7d9094ea2e03534fdb5d78d3e0bd867194c1d7d656b983f1a303fd793",
+    "rescored_oof.csv.gz": "383d8b0beba3b515c055746c920d5a323f685453473455fa4e93297bb552f162",
+    "metrics.csv": "90ffe217b7c242d02bfe19354f23e6a894623249f75df52c8aa33bed3065a12b",
+    "paired_comparisons.csv": "cce546d7b8e954847b11d5df5cec5df1fc6fc307546a0bd3f6d5be5de804f8fb",
+    "README.md": "ebfce016be09df336295c9cebdac51d2533e09f4be44d21f172a247b1d47cfa3"
+  },
+  "reproduce": "python -m utils.review_monthly_salary_labels",
+  "implementation_sha256": "e301fed6d2147e67b0697f8f43af4df6e74910f35252f7e9788137c160ab93d5"
+}
