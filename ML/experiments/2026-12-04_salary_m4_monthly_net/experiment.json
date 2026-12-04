@@ -1,0 +1,62 @@
+{
+  "experiment_id": "2026-12-04_salary_m4_monthly_net",
+  "status": "executed",
+  "question": "Как M4 из PR №195 работает на 7 300 месячных метках на руки?",
+  "code_basis": "66eeecfecf6ee6766f0c7ea605bb6db7d73357f8",
+  "raw_snapshot": {
+    "revision": "2d9a65561f61f892dc6e5b05ece290d71bb95671",
+    "sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e"
+  },
+  "inputs_sha256": {
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/training_labels.csv": "8b1d99a20194eba8585364911024f7001f3e1f856d1ee89b61554ae18030b31d",
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/split_vacancies.csv.gz": "ac47995d2b82f5a9159b2f133ebb909d6945535e918c73ac44279dfb576a629e",
+    "ML/experiments/2026-12-04_salary_workload_mape/hybrid_calibration/predictions.csv.gz": "54d3d905b44872c0396b59f6d5004de22a5e63f9b440670cec7074b053f07685",
+    "utils/benchmark_m4_on_monthly_net.py": "48656e076596e300d13f886ad163010b3ea5b0ba749f8813bc7b1b65c97c3e4e"
+  },
+  "artifacts_sha256": {
+    "predictions_oof.csv.gz": "20971054838b2168423ca57236efae5fca4a4a0cf40b0b14442d00acede89e4c",
+    "metrics.csv": "9a3dab9ec3134e80bafe782246a3454c14020a63f6f42e5837ce5b5f4c69b6f1",
+    "folds.json": "f3180c1b5f6393214298f5e61250b5188e586013a1df4df08c2174f3a1dd2d5f"
+  },
+  "environment": {
+    "python": "3.10.20",
+    "catboost": "1.2.10",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.7.2"
+  },
+  "model": {
+    "name": "M4_catboost_card_conditions",
+    "parameters": {
+      "loss_function": "MultiQuantile:alpha=0.25,0.5,0.75",
+      "eval_metric": "MultiQuantile:alpha=0.25,0.5,0.75",
+      "iterations": 1500,
+      "learning_rate": 0.05,
+      "depth": 8,
+      "l2_leaf_reg": 5.0,
+      "random_seed": 42,
+      "random_strength": 1.0,
+      "od_type": "Iter",
+      "od_wait": 100,
+      "verbose": 0,
+      "allow_writing_files": false,
+      "thread_count": 2
+    },
+    "features": {
+      "card": 37,
+      "pay_format": 4,
+      "conditions": 103
+    }
+  },
+  "split": {
+    "groups": "группы работодателей",
+    "outer_folds": 3,
+    "early_stopping": "tune",
+    "quantile_calibration": "calibration",
+    "mape_scale_calibration": "calibration",
+    "evaluation": "test"
+  },
+  "target": "Месячная сумма на руки. Модель обучается на логарифме цели.",
+  "comparison": "Архивный гибрид обучался до финальной сверки. Все оценки рассчитаны по одним тестовым ID и меткам.",
+  "conclusion": "После поправки MAPE M4 — 33,69%, архивного гибрида — 35,92%. Pinball — 33 154 и 33 140 ₽/месяц."
+}
