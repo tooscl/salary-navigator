@@ -467,6 +467,7 @@ Gold использует приоритетные вакансии из заф�
 | [Проверка воспроизводимости](2026-12-03_salary_month_hour_hybrid/technical_runs.csv) | verified\_smoke | complete. Projection roundoff audit | — · технический прогон | — | — | 647,5 | 629,8 | [Технические попытки](2026-12-03_salary_month_hour_hybrid/technical_trials.csv.gz) | — |
 | [Проверка воспроизводимости](2026-12-03_salary_month_hour_hybrid/technical_runs.csv) | initial\_training | stopped. ValueError: Salary substitution changed 16 checks in fold 0 | — · технический прогон | — | — | — | — | [Технические попытки](2026-12-03_salary_month_hour_hybrid/technical_trials.csv.gz) | — |
 | [Проверка воспроизводимости](2026-12-03_salary_month_hour_hybrid/technical_runs.csv) | replay\_two\_threads | stopped. ValueError: Replay differs for 0/hourly/selected\_raw: 1.2207031261368684e-05 | — · технический прогон | — | — | — | — | [Технические попытки](2026-12-03_salary_month_hour_hybrid/technical_trials.csv.gz) | — |
+| <a name="run-2026-12-04_salary_m4_monthly_net"></a>[2026-12-04_salary_m4_monthly_net](2026-12-04_salary_m4_monthly_net/experiment.json) | Месяц на руки · гибрид → M4 с поправкой под MAPE | MAPE 35,92% → 33,69%. [Данные](2026-12-04_salary_m4_monthly_net/README.md) | 33 139,87 → 33 154,00 ₽/месяц | — | 7 300/7 300 | — | — | — | [Данные ориентира](2026-12-04_salary_workload_mape/hybrid_calibration/predictions.csv.gz) |
 | <a name="run-2026-12-02_salary_hourly_baseline"></a>[2026-12-02_salary_hourly_baseline](../models/2026-12-02_salary_hourly_baseline/manifest.json) | Точечная оценка, удержанные работодатели | Воспроизведение теста. Сильнейший простой ориентир → ансамбль до калибровки. [Данные](../models/2026-12-02_salary_hourly_baseline/manifest.json) | 53,20 → 48,91 ₽/ч | 0,0832 → 0,0767 · 370 ID | 793/793 | 5,4 / 19,2 · [Повторный замер](../models/2026-12-02_salary_hourly_baseline/refit_timing.json) | 7,8 / 24,0 | [Пакет](../models/2026-12-02_salary_hourly_baseline) | [Данные ориентира](2026-12-02_salary_hourly_reliability/predictions_oof.csv.gz) |
 | <a name="run-2026-12-02_salary_hourly_reliability"></a>[2026-12-02_salary_hourly_reliability](2026-12-02_salary_hourly_reliability/experiment.json) | Точечная оценка, удержанные работодатели | baseline → selected. [Данные](2026-12-02_salary_hourly_reliability/paired_comparison.csv) | 53,20 → 49,23 ₽/ч | 0,0832 → 0,0776 · 370 ID | 793/793 | 9,0 / — · [Замеры](2026-12-02_salary_hourly_reliability/model_trials.csv) | — | — | [Данные ориентира](2026-12-02_salary_hourly_reliability/predictions_oof.csv.gz) |
 | [Почасовые ставки на удержанных работодателях](#run-2026-12-02_salary_hourly_reliability) | Точечная оценка, удержанные работодатели | baseline → selected\_raw. [Данные](2026-12-02_salary_hourly_reliability/paired_comparison.csv) | 53,20 → 48,91 ₽/ч | 0,0832 → 0,0767 · 370 ID | 793/793 | 9,0 / — · [Замеры](2026-12-02_salary_hourly_reliability/model_trials.csv) | — | [Пакет](../models/2026-12-02_salary_hourly_baseline) | [Данные ориентира](2026-12-02_salary_hourly_reliability/predictions_oof.csv.gz) |
@@ -583,7 +584,7 @@ Gold использует приоритетные вакансии из заф�
 
 ## Полный реестр результатов
 
-[Скачать сводную таблицу](results.csv) · 60 820 записей
+[Скачать сводную таблицу](results.csv) · 60 856 записей
 
 В реестре собраны метрики, срезы, парные сравнения, охват, аудит и обучающие прогоны, включая пропущенные и исключённые. Колонки source_file и source_row задают исходный файл и номер записи в реестре этого источника. Аудит разметки первого почасового запуска сгруппирован по статусу, периоду, налогам и форме суммы. Индивидуальные прогнозы и состав выборок доступны в паспортах.
 
@@ -602,6 +603,7 @@ Gold использует приоритетные вакансии из заф�
 | [Сверка 151 месячной метки по описаниям](2026-12-04_salary_description_review/experiment.json) | 161 | [Таблица](#results-2026-12-04_salary_description_review) |
 | [Повторная оценка месячного обучающего снимка](2026-12-04_salary_month_training_snapshot/experiment.json) | 3 | [Таблица](#results-2026-12-04_salary_month_training_snapshot) |
 | [Нагрузка из описаний и сравнение по MAPE](2026-12-04_salary_workload_mape/experiment.json) | 218 | [Таблица](#results-2026-12-04_salary_workload_mape) |
+| [M4 на месячных метках на руки](2026-12-04_salary_m4_monthly_net/experiment.json) | 36 | [Таблица](#results-2026-12-04_salary_m4_monthly_net) |
 | Сопоставимые запуски и архивные исследования | 4480 | [Реестр](results.csv) |
 
 ## Метрики по экспериментам
@@ -1854,6 +1856,14 @@ P10–P90 покрывает 78,3%. Pinball P10 — 218,24, P90 — 765,01 ₽/�
 | — | all | workload\_mape\_scale | — | 7 300 | 3 654 | 30 988,29 | — | 67 416,82 | 46,5% | оценён |
 
 [metrics.csv](2026-12-04_salary_workload_mape/metrics.csv) · [paired_comparisons.csv](2026-12-04_salary_workload_mape/paired_comparisons.csv) · [trials.csv](2026-12-04_salary_workload_mape/trials.csv) · [metrics.csv](2026-12-04_salary_workload_mape/hybrid_calibration/metrics.csv) · [paired.csv](2026-12-04_salary_workload_mape/hybrid_calibration/paired.csv) · [metrics.csv](2026-12-04_salary_workload_mape/point_objective/metrics.csv) · [paired.csv](2026-12-04_salary_workload_mape/point_objective/paired.csv) · [validation.csv](2026-12-04_salary_workload_mape/point_objective/validation.csv)
+
+</details>
+
+<a name="results-2026-12-04_salary_m4_monthly_net"></a>
+<details>
+<summary>M4 на месячных метках на руки</summary>
+
+[metrics.csv](2026-12-04_salary_m4_monthly_net/metrics.csv)
 
 </details>
 

@@ -12,11 +12,11 @@ import math
 
 if __package__:
     from .experiment_gold import Gold, scenario, vacancy
-    from .experiment_results import BASELINE, EXPANDED, HOURLY, LEAKAGE, PERIOD_LABELS, RELIABILITY
+    from .experiment_results import BASELINE, EXPANDED, HOURLY, LEAKAGE, MONTH_M4, PERIOD_LABELS, RELIABILITY
     from .experiment_results import SERIES, SPECIALISTS, START, TEXT, number, read_json, read_rows
 else:
     from experiment_gold import Gold, scenario, vacancy
-    from experiment_results import BASELINE, EXPANDED, HOURLY, LEAKAGE, PERIOD_LABELS, RELIABILITY
+    from experiment_results import BASELINE, EXPANDED, HOURLY, LEAKAGE, MONTH_M4, PERIOD_LABELS, RELIABILITY
     from experiment_results import SERIES, SPECIALISTS, START, TEXT, number, read_json, read_rows
 
 
@@ -392,10 +392,26 @@ def render_time(values, source="", label="Замеры"):
     return f"{value} · [{label}]({source})" if source else value
 
 
+def compare_monthly_m4(directory):
+    path = directory / MONTH_M4 / "metrics.csv"
+    if not path.is_file():
+        return []
+    scores = {row["model"]: row for row in read_rows(path) if row["scope"] == "all_7300"}
+    baseline, candidate = scores["global_mape_scale"], scores["m4_net_mape_scaled"]
+    n = int(candidate["n_vacancies"])
+    if n != 7300 or n != int(baseline["n_vacancies"]):
+        raise ValueError("Expected the paired 7,300-vacancy monthly test")
+    description = f"MAPE {number(baseline['mape_pct'])}% → {number(candidate['mape_pct'])}%"
+    return [Comparison(MONTH_M4, f"{MONTH_M4}/README.md", "Месяц на руки · гибрид → M4 с поправкой под MAPE",
+                       description, float(baseline["pinball_rub"]), float(candidate["pinball_rub"]),
+                       n, n, "₽/месяц", reference="2026-12-04_salary_workload_mape/hybrid_calibration/predictions.csv.gz")]
+
+
 def render_comparisons(directory, sources, text_cell):
     gold = Gold(directory)
     pairs = [*compare_wide(directory, gold), *compare_leakage(directory, gold), *compare_hourly(directory, gold),
-             *compare_reliability(directory, sources, gold), *compare_classification(sources)]
+             *compare_reliability(directory, sources, gold), *compare_classification(sources),
+             *compare_monthly_m4(directory)]
     rank = {name: index for index, name in enumerate(reversed(SERIES))}
     for name, group in groupby(sorted(pairs, key=lambda pair: rank[pair.experiment]), key=lambda pair: pair.experiment):
         title, path = SERIES[name]

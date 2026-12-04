@@ -24,6 +24,7 @@ MONTH_LABEL_REVIEW = "2026-12-04_salary_month_label_review"
 MONTH_DESCRIPTION_REVIEW = "2026-12-04_salary_description_review"
 MONTH_TRAINING_SNAPSHOT = "2026-12-04_salary_month_training_snapshot"
 MONTH_WORKLOAD = "2026-12-04_salary_workload_mape"
+MONTH_M4 = "2026-12-04_salary_m4_monthly_net"
 SERIES = {
     START: ("Стартовая регрессия и классификация", "metrics.json"),
     EXPANDED: ("Расширенная выборка v2", "summary.json"),
@@ -38,6 +39,7 @@ SERIES = {
     MONTH_DESCRIPTION_REVIEW: ("Сверка 151 месячной метки по описаниям", "experiment.json"),
     MONTH_TRAINING_SNAPSHOT: ("Повторная оценка месячного обучающего снимка", "experiment.json"),
     MONTH_WORKLOAD: ("Нагрузка из описаний и сравнение по MAPE", "experiment.json"),
+    MONTH_M4: ("M4 на месячных метках на руки", "experiment.json"),
 }
 RESULT_FILES = {
     "metrics": (
