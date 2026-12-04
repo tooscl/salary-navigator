@@ -1,0 +1,140 @@
+{
+  "status": "frozen_before_model_search",
+  "criterion": "Primary: weighted mean P25/P50/P75 pinball in RUB/month on all 7456 net-point IDs; paired comparisons on identical scenarios and groups",
+  "monthly_labels": "Analytics/salary_month_assumption_20261203/working_monthly_labels.csv",
+  "snapshot_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "input_sha256": {
+    "monthly_labels": "ab8fe35823f1bc09af22388ae1a873359afbf10af82ad9327f44ea6dd9eb8925",
+    "hourly_scenarios": "f9dc63c74098f9baa16e5d93a07ce3bdeefb03aa83a938206a062080c4f226ed"
+  },
+  "source_code_sha256": {
+    "utils/prepare_month_hour_hybrid.py": "edabf46453a2e4edbc6ad9e41a9dcb7976e57fcde5bdc86a10e49ad54131afdd",
+    "utils/prepare_hourly_reliability.py": "282249af8cfe99e56df7aa0bf5a1c1c8d13cf5df8451ec2ccd040c3a2d9597dc",
+    "utils/prepare_hourly_salary_study.py": "36ee6cd3a55dfbc88aefe2c3593a7fbdb5644982bde8f4e8a7fb3af0ef822321",
+    "ML/text_features/salary_leakage.py": "4f55f5c49b88209787c585baddfcbbbf860cfa4b2864ba0eb39b75f8c23e5179",
+    "ML/text_features/conditions.py": "a3f25c21a19b1a26433545d6854e87847a877ceaabec05c277168b3033315d89",
+    "Analytics/salary_month_assumption_20261203/summary.json": "fbfaadcc4b17e8421555975d4a7a4193ecce097e2d86e9be2a487dda2a4fefd4"
+  },
+  "group_split": {
+    "seed": 261203,
+    "outer_folds": 3,
+    "inner_fractions": [
+      0.62,
+      0.19,
+      0.19
+    ],
+    "inner_roles": [
+      "train",
+      "tune",
+      "calibration"
+    ],
+    "balance_uses_salary_values": false,
+    "unnamed_employer_policy": "Include grouped/template-isolated IDs, report identified-employer slice separately"
+  },
+  "fresh_snapshot": {
+    "status": "unavailable",
+    "last_canonical_observation": "2026-11-17T01:00:29.638Z",
+    "data_manifest_git_blob": "fc79ee90139b97a193553fc2dc9f73a9a88828c0",
+    "later_archived_new_ids": 234,
+    "later_archived_with_hours": 7,
+    "later_archived_published_after_snapshot": 0,
+    "remaining_point_employers_after_name_deduplication": 2,
+    "historical_cohort_already_seen_oof": true,
+    "current_manifest_sha256": "798075030d68a6a56423ec115b8906b006ffade369daf8a149b069711b371007",
+    "current_snapshot_matches_study": true
+  },
+  "monthly_tasks": {
+    "gross_lower": {
+      "vacancies": 9,
+      "targets": 9,
+      "confirmed": 9
+    },
+    "gross_point": {
+      "vacancies": 349,
+      "targets": 349,
+      "confirmed": 349
+    },
+    "gross_upper": {
+      "vacancies": 63,
+      "targets": 63,
+      "confirmed": 63
+    },
+    "net_lower": {
+      "vacancies": 4925,
+      "targets": 4924,
+      "confirmed": 372
+    },
+    "net_point": {
+      "vacancies": 7458,
+      "targets": 7456,
+      "confirmed": 338
+    },
+    "net_upper": {
+      "vacancies": 903,
+      "targets": 903,
+      "confirmed": 174
+    },
+    "unknown_lower": {
+      "vacancies": 2500,
+      "targets": 2500,
+      "confirmed": 216
+    },
+    "unknown_point": {
+      "vacancies": 4160,
+      "targets": 4160,
+      "confirmed": 122
+    },
+    "unknown_upper": {
+      "vacancies": 877,
+      "targets": 877,
+      "confirmed": 186
+    }
+  },
+  "paid_hours_policy": {
+    "explicit_paid_month": "One range or fixed paid-hours statement in a clause clean of independent pay cues",
+    "card_monthly_equivalence": "Single daily-hour value or closed range times one consistent exact weekday frequency or literal shift/rest cycle times 52/12. Scheduled load proxy, not observed paid time.",
+    "no_default_hours": true,
+    "rotation": "No extrapolation of rotation active days into monthly paid time without an independent explicit paid-month schedule",
+    "multiple_offers": "Use distinct historically linked shift-label scenarios at total weight one; reject unresolved card alternatives for monthly conversion",
+    "endpoints": "Hours bounds retain one vacancy with one midpoint evaluation and separate endpoint sensitivity"
+  },
+  "pair_support": {
+    "vacancies": 1309,
+    "origin": {
+      "card_cycle_range": 598,
+      "card_cycle_exact": 507,
+      "card_weekly_days_exact": 89,
+      "card_weekly_days_range": 115
+    },
+    "confirmed": 71,
+    "identified_employers": 910,
+    "groups": 920,
+    "native_hour_corroboration": 0
+  },
+  "amount_label_semantics": "A point is exactly quoted or a closed-range midpoint, never an open boundary. Retain all monthly IDs; three previously flagged salary/tax contradictions have no evaluable target.",
+  "workload_support_all_monthly": {
+    "missing_or_ambiguous_daily_hours": 10099,
+    "rotation_period_unlinked": 5072,
+    "card_cycle_range": 1882,
+    "card_cycle_exact": 1395,
+    "missing_or_ambiguous_weekly_days": 1005,
+    "competing_card_cycles": 858,
+    "unresolved_cycle": 468,
+    "card_weekly_days_range": 242,
+    "card_weekly_days_exact": 223
+  },
+  "frozen_artifact_sha256": {
+    "monthly.csv": "e2abd05c7f1e2c15f4dcd911e23a43993836445a53fcde458bb13216dd97f909",
+    "paired.csv": "76a97a6437ea6a7b0406cd9e49594dec1b7ab9c5799c667ad4e9caecf7860381",
+    "hourly.csv": "04ede51a41f0ce8a3811a5c0747e4ae4b3d7cd9b0b75670575e96f2813025eaa",
+    "split_ids.csv": "d03e8d0c9458af7ed233dc1180106cd62ab43b0a4490b2b6bfe52a9391d53e80",
+    "split_vacancies.csv.gz": "4d84c6df96b419de79bf072a4e7bde30e72f5af08a3f0648a97214fc13062c8c",
+    "group_audit.json": "3cf2afe7c361a84cdb6060cb13e6d4f8d9537e3af827853ac4c433f861a72ee3",
+    "probe_pairs.csv": "d7dfc3720042669210a1d62169a236e3fce99a852a877bc3642134cc896c1fcc"
+  },
+  "frozen_input_cache_sha256": {
+    "cards.parquet": "ed5fdb7af0575f78186683e80b657d6dfe2078f07160624dbddca6fc004a1518",
+    "conditions.parquet": "51a3679aeff319034c09df1f7c4c09cf2de384765263bea24fd870697f400ca3",
+    "text.parquet": "ae5d15217bf206725b8ddc6a6723dbd44040bd2213fb531038af2f98adfc34b3"
+  }
+}

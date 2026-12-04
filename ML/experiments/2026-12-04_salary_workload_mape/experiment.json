@@ -1,0 +1,40 @@
+{
+  "experiment_id": "2026-12-04_salary_workload_mape",
+  "parent_experiment": "2026-12-04_salary_month_training_snapshot",
+  "stage": "grouped_workload_ablation",
+  "n_vacancies": 7300,
+  "feature_invariance_test_ids": [
+    "7649873537",
+    "4486214179",
+    "8438857409",
+    "8354289050",
+    "8488844679"
+  ],
+  "train_only_tfidf": true,
+  "wall_seconds": 91.34492239999236,
+  "cpu_seconds": 141.546875,
+  "reproduce": "python -m utils.benchmark_monthly_workload",
+  "input_sha256": {
+    "work/salary_hourly_source_2d9a6556.csv": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+    "work/salary_month_hour_study/cards.parquet": "ed5fdb7af0575f78186683e80b657d6dfe2078f07160624dbddca6fc004a1518",
+    "work/salary_month_hour_study/conditions.parquet": "51a3679aeff319034c09df1f7c4c09cf2de384765263bea24fd870697f400ca3",
+    "work/salary_month_hour_study/text.parquet": "ae5d15217bf206725b8ddc6a6723dbd44040bd2213fb531038af2f98adfc34b3",
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/training_labels.csv": "8b1d99a20194eba8585364911024f7001f3e1f856d1ee89b61554ae18030b31d",
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/split_vacancies.csv.gz": "ac47995d2b82f5a9159b2f133ebb909d6945535e918c73ac44279dfb576a629e",
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/rescored_oof.csv.gz": "08b8b058230691dd51e7aeffa86cf675966b09c4445a9375c4d8c13e8383b48a",
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/experiment.json": "bbdb683f6223602a34cb8a31507312b7fcf44cd7893732658b954042905c5c61"
+  },
+  "implementation_sha256": {
+    "utils/benchmark_monthly_workload.py": "328e541aa49c83e215de9927985b0b23be691af5039de770f4d0f4bca2825473",
+    "ML/text_features/workload.py": "b3f2c29d880c35a6d628fc685ae036d2d4de7382911d9025e108ce0e98e89184"
+  },
+  "artifacts_sha256": {
+    "predictions_oof.csv.gz": "df1116ec0dbcb444e309f92e6ff0382ef86118fc0827326410625583e565e820",
+    "workload_features.csv.gz": "3ddd818c94740ecef09db1c923426adc8ef51893142eb3ec248ef97362174564",
+    "metrics.csv": "ab9f8d81a2990835203480fd57677c2358878cfa52a25dc1b9bde967875c4f2c",
+    "paired_comparisons.csv": "41e62f37da17bab4f623bed8623fc4debea94bd702b09553fecd69883d2f3408",
+    "trials.csv": "aa746ba6487bab62869707dbe99a9914ecfad88b4a7f8687c026db7f3a1aa67d",
+    "cases.csv": "131a12adfb373b7653d91aba796a4602728f4d9673471e00a258cff2416996cc",
+    "selection_lock.json": "46ccbfaeec114fdb4caa95698a170f647930dc7d31365f0609d037f1be1af8f6"
+  }
+}

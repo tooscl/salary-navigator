@@ -1,0 +1,37 @@
+{
+  "historical_recipe": "M5_catboost_no_format",
+  "implementation_sha256": "11ac8a1b2dbaa00a09955608c1069f127b1ab09b7332163b76589c98f90c847e",
+  "historical_parameters": {
+    "loss_function": "MultiQuantile:alpha=0.25,0.5,0.75",
+    "eval_metric": "MultiQuantile:alpha=0.25,0.5,0.75",
+    "iterations": 1500,
+    "learning_rate": 0.05,
+    "depth": 8,
+    "l2_leaf_reg": 5.0,
+    "random_seed": 42,
+    "random_strength": 1.0,
+    "od_type": "Iter",
+    "od_wait": 100,
+    "verbose": 0,
+    "allow_writing_files": false
+  },
+  "feature_block": "frozen cleaned card and conditions",
+  "target": "working net-month point, original log training and Math.exp at inference",
+  "early_stopping": "same held-away tuning groups",
+  "filter_control": "one random draw of equal size per fold",
+  "filter_fixed_parameters": {
+    "target": "raw",
+    "grow_policy": "SymmetricTree",
+    "depth": 4,
+    "learning_rate": 0.075,
+    "l2_leaf_reg": 3.0,
+    "random_strength": 0.5,
+    "rsm": 0.85,
+    "border_count": 64,
+    "one_hot_max_size": 8,
+    "bootstrap_type": "No",
+    "iterations": 150
+  },
+  "filter_seed": 261203,
+  "model_selection": "diagnostics only"
+}

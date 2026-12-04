@@ -1,0 +1,72 @@
+{
+  "reproduce": "python -m utils.recalibrate_monthly_workload",
+  "folds": [
+    {
+      "fold": 0,
+      "n_calibration": 933,
+      "global_factor": 0.817618513679043,
+      "segment_factors": {
+        "short_load": 1.0,
+        "remote_part_time": 0.6
+      },
+      "calibration_groups": {
+        "other": 221,
+        "remote_part_time": 26,
+        "short_load": 9
+      }
+    },
+    {
+      "fold": 1,
+      "n_calibration": 922,
+      "global_factor": 0.8206396206695038,
+      "segment_factors": {
+        "short_load": 1.0,
+        "remote_part_time": 1.0
+      },
+      "calibration_groups": {
+        "other": 206,
+        "remote_part_time": 19,
+        "short_load": 12
+      }
+    },
+    {
+      "fold": 2,
+      "n_calibration": 924,
+      "global_factor": 0.8902674206144651,
+      "segment_factors": {
+        "short_load": 1.0,
+        "remote_part_time": 0.7239020258657339
+      },
+      "calibration_groups": {
+        "other": 222,
+        "remote_part_time": 31,
+        "short_load": 9
+      }
+    }
+  ],
+  "minimum_calibration_groups": 25,
+  "scale_bounds": [
+    0.6,
+    1.15
+  ],
+  "wall_seconds": 13.751264799997443,
+  "cpu_seconds": 14.828125,
+  "input_sha256": {
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/training_labels.csv": "8b1d99a20194eba8585364911024f7001f3e1f856d1ee89b61554ae18030b31d",
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/split_vacancies.csv.gz": "ac47995d2b82f5a9159b2f133ebb909d6945535e918c73ac44279dfb576a629e",
+    "ML/experiments/2026-12-04_salary_month_training_snapshot/rescored_oof.csv.gz": "08b8b058230691dd51e7aeffa86cf675966b09c4445a9375c4d8c13e8383b48a",
+    "ML/experiments/2026-12-03_salary_month_hour_hybrid/monthly.csv": "e2abd05c7f1e2c15f4dcd911e23a43993836445a53fcde458bb13216dd97f909",
+    "work/salary_month_hour_study/verified/fold_0/frozen_models.pkl": "81b50c8983c62f23d5f1f2648d889f24b8a23d456b8361c01c0d68c867676554",
+    "work/salary_month_hour_study/verified/fold_1/frozen_models.pkl": "7f2b2ea57bb2a6c3bfabb489b7fd495ec467abf342fc59705fa5c479704392af",
+    "work/salary_month_hour_study/verified/fold_2/frozen_models.pkl": "670232fe6b86ed6b3ad91b86e9cefdbc9d51d2cddedaf77bb44d990f1d46debd",
+    "work/salary_hourly_source_2d9a6556.csv": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+    "work/salary_month_hour_study/cards.parquet": "ed5fdb7af0575f78186683e80b657d6dfe2078f07160624dbddca6fc004a1518",
+    "work/salary_month_hour_study/conditions.parquet": "51a3679aeff319034c09df1f7c4c09cf2de384765263bea24fd870697f400ca3",
+    "work/salary_month_hour_study/text.parquet": "ae5d15217bf206725b8ddc6a6723dbd44040bd2213fb531038af2f98adfc34b3"
+  },
+  "artifacts_sha256": {
+    "predictions.csv.gz": "54d3d905b44872c0396b59f6d5004de22a5e63f9b440670cec7074b053f07685",
+    "metrics.csv": "3cb2cc121809bce7dff8e244711e991924496723b5208824b418c2f32261219f",
+    "paired.csv": "c298e2d5ea5fcf948a9f2df9814e12c58e7f8c67d27814ab297266c6c0f8b26f"
+  }
+}

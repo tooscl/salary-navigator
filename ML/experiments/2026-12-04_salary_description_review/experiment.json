@@ -1,0 +1,40 @@
+{
+  "experiment_id": "2026-12-04_salary_description_review",
+  "experiment_kind": "description_label_review",
+  "parent_experiment": "2026-12-04_salary_month_label_review",
+  "stage": "rescore_frozen_predictions_after_description_review",
+  "review": {
+    "other_target": 68,
+    "pending": 77,
+    "non_wage": 1,
+    "monthly_scenarios": 1,
+    "monthly_confirmed": 3,
+    "monthly_updated": 1
+  },
+  "monthly_support": 7377,
+  "training_support": 7300,
+  "input_sha256": {
+    "ML/experiments/2026-12-04_salary_month_label_review/experiment.json": "1c9d336ce1c3e5f7015659f58f8c549b1c3cd80eeeb262722de99899c8df8992",
+    "ML/experiments/2026-12-04_salary_month_label_review/training_labels.csv": "4912b70deb311438b870187bb21fe7997336334a313378f4d4125ce99e7db44b",
+    "ML/experiments/2026-12-04_salary_month_label_review/rescored_oof.csv.gz": "383d8b0beba3b515c055746c920d5a323f685453473455fa4e93297bb552f162",
+    "ML/experiments/2026-12-04_salary_month_label_review/split_vacancies.csv.gz": "a440f1a7d9094ea2e03534fdb5d78d3e0bd867194c1d7d656b983f1a303fd793",
+    "work/salary_hourly_source_2d9a6556.csv": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e"
+  },
+  "wall_seconds": 2.3576328000053763,
+  "cpu_seconds": 2.359375,
+  "artifacts_sha256": {
+    "audit.csv": "725e919bae9c19c695f46bea22e956c17cf9a382fb629baa019cc1c91fcef44d",
+    "typed_offers.csv": "49271db914b633b2dcaff16a2b69f49eb4e97a21f86a02be50f4c1052216a8d2",
+    "training_labels.csv": "8b1d99a20194eba8585364911024f7001f3e1f856d1ee89b61554ae18030b31d",
+    "pending_monthly_labels.csv": "98ad46b0159c6dbc6e04a2016a57c02e33ddea71a830dcdecfbf4c902787b9fd",
+    "split_vacancies.csv.gz": "40efe4aaa62d5ea1a09ad8664b05dc61824bcbd463b99d7f512bedd7be4be08d",
+    "rescored_oof.csv.gz": "2a906c12f7333200663b23a8f1b35bcf2f5e95f2444e6bb1a5cb0e329d6be6ea",
+    "metrics.csv": "2eabc0c93cf656ff1df52a0a96d17f49a5c86687a2da6ab6304231e46a843d92",
+    "paired_comparisons.csv": "922b9bb905ebdaa0021a31a4e99905d743768a56f0fa46d3375f39590e8faaf2",
+    "review_decisions.json": "7adb9d52eef917fae9799badada107931d8c65186f88880ec8c74c9bb0b11625",
+    "README.md": "42405a7d063e0810a9a9e418db93094ab872791befc864b5b09a9f50c9503d4d",
+    "manual_review.md": "b8ed955c8404b8e3004b45247943da840e181258fa153b9d19459136ccac2b6a"
+  },
+  "reproduce": "python -m utils.review_monthly_descriptions",
+  "implementation_sha256": "74a1bf6952d0409151acbe2a43c3de72be5172ada8bf2ae85e247bbfd982bc7a"
+}

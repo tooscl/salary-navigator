@@ -9,14 +9,26 @@ Data/first_export_2026-10-21.csv -text -whitespace
 ML/experiments/2026-12-02_salary_hourly_reliability/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 ML/models/2026-12-02_salary_hourly_baseline/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 
+# The monthly studies reference SHA-256 of exact serialized experiment artifacts.
+Analytics/salary_month_assumption_20261203/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+Analytics/salary_period_recovery_20261203/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+ML/07_salary_month_hour_hybrid.ipynb -text whitespace=trailing-space,space-before-tab,cr-at-eol
+ML/experiments/2026-12-03_salary_month_hour_hybrid/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+ML/experiments/2026-12-04_salary_*/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+
 # Preserve the checkout line endings of the source files in the frozen protocol.
 ML/text_features/conditions.py text eol=crlf
 ML/text_features/embeddings.py text eol=crlf
 ML/text_features/redaction.py text eol=crlf
 ML/text_features/salary_leakage.py text eol=lf
+ML/text_features/workload.py text eol=lf
+ML/normalized_salary/run.py text eol=crlf
 utils/audit_hourly_quote_units.py text eol=lf
 utils/benchmark_hourly_reliability.py text eol=lf
 utils/benchmark_hourly_salary.py text eol=lf
 utils/prepare_hourly_reliability.py text eol=lf
 utils/prepare_hourly_salary_study.py text eol=lf
 utils/tune_salary_expanded.py text eol=lf
+utils/*month_hour*.py text eol=lf
+utils/*monthly*.py text eol=lf
+utils/report_salary_m5_comparison.py text eol=lf

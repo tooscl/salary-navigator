@@ -1,0 +1,175 @@
+{
+  "experiment_id": "2026-12-03_salary_month_hour_hybrid",
+  "experiment_kind": "month_hour_hybrid",
+  "protocol": "protocol.json",
+  "primary": {
+    "n_vacancies": 7456,
+    "n_employers": 3723,
+    "n_groups": 3638,
+    "baseline": 34820.6842,
+    "pinball": 31743.23701,
+    "delta": -3077.44719,
+    "ci95": [
+      -5982.973766,
+      -931.572884
+    ]
+  },
+  "satellite_populations": {
+    "gross_lower": {
+      "vacancies": 9,
+      "targets": 9,
+      "confirmed": 9
+    },
+    "gross_point": {
+      "vacancies": 349,
+      "targets": 349,
+      "confirmed": 349
+    },
+    "gross_upper": {
+      "vacancies": 63,
+      "targets": 63,
+      "confirmed": 63
+    },
+    "net_lower": {
+      "vacancies": 4925,
+      "targets": 4924,
+      "confirmed": 372
+    },
+    "net_point": {
+      "vacancies": 7458,
+      "targets": 7456,
+      "confirmed": 338
+    },
+    "net_upper": {
+      "vacancies": 903,
+      "targets": 903,
+      "confirmed": 174
+    },
+    "unknown_lower": {
+      "vacancies": 2500,
+      "targets": 2500,
+      "confirmed": 216
+    },
+    "unknown_point": {
+      "vacancies": 4160,
+      "targets": 4160,
+      "confirmed": 122
+    },
+    "unknown_upper": {
+      "vacancies": 877,
+      "targets": 877,
+      "confirmed": 186
+    }
+  },
+  "pair_support": {
+    "vacancies": 1309,
+    "origin": {
+      "card_cycle_range": 598,
+      "card_cycle_exact": 507,
+      "card_weekly_days_exact": 89,
+      "card_weekly_days_range": 115
+    },
+    "confirmed": 71,
+    "identified_employers": 910,
+    "groups": 920,
+    "native_hour_corroboration": 0
+  },
+  "fresh_snapshot": {
+    "status": "unavailable",
+    "last_canonical_observation": "2026-11-17T01:00:29.638Z",
+    "data_manifest_git_blob": "fc79ee90139b97a193553fc2dc9f73a9a88828c0",
+    "later_archived_new_ids": 234,
+    "later_archived_with_hours": 7,
+    "later_archived_published_after_snapshot": 0,
+    "remaining_point_employers_after_name_deduplication": 2,
+    "historical_cohort_already_seen_oof": true,
+    "current_manifest_sha256": "798075030d68a6a56423ec115b8906b006ffade369daf8a149b069711b371007",
+    "current_snapshot_matches_study": true
+  },
+  "training_manifest": "training_manifest.json",
+  "monthly_research_baseline": "selected_calibrated",
+  "evaluation_code_sha256": {
+    "utils/benchmark_month_hour_hybrid.py": "c1c6a97cf34b8abad3186ed2937cdc16744dfd1f4d57b65f42edc04830d3e93a",
+    "utils/summarize_month_hour_hybrid.py": "fc9315e4959145edc4ef0e27221710beccc4313d29eabd4075761f5babc7d7c8",
+    "utils/validate_month_hour_hybrid.py": "d2c54d43774c9062e3303daa3cff424b38507735a8500894b3922ef6e40e8d44",
+    "utils/finalize_month_hour_hybrid.py": "fe36029f89693aebc9a5cd134ad2952f1d2e22b520d9ddc993512197b051ff2b"
+  },
+  "trial_status": {
+    "complete": 5083,
+    "skipped": 108
+  },
+  "artifacts_sha256": {
+    "ablation_lock.json": "0c89c2978a0959496e27b6abfe3be4553a250f06aab6d53d6f3ad0541426ae8b",
+    "ablation_oof.csv.gz": "5d6a90f3ecac97682fc9ea4e7d0f277aee63e0b5f41d4c39a496fee377f62740",
+    "archived_hourly_oof.csv.gz": "f8d475d764ca17537b83bd483c719d60426210034e7a27731fc951bfdb166b3d",
+    "archived_hourly_refit.json": "b0a7f16498454443e86748093e5cfc6de8f2d5144fd3c03e5e6a4509496ba1fd",
+    "archived_hourly_refit_time.csv": "22a3563d626803957bbb993e59094db5b04e865d2504413baec6a449e763d930",
+    "comparison_requests.csv": "56d0eec7a41f75f24423bdcad7a60b2317009f1a36871ec4dd451d48211dae18",
+    "coverage.csv": "7d46816e4ed44a363cc51ff8a4f30e43dd034c81eac18c4b3090b91b7332fe81",
+    "direct_monthly_calibration_fits.csv": "4f345206eaabd304889934f1c6e82dc4c8333e245625a7183fc3780fb9baaa59",
+    "direct_monthly_calibration_oof.csv.gz": "cc90aa81bff74b4b333225f752665d9d0ecd341efe2e14277473f79840dedab1",
+    "encoder_manifest.json": "c8a825de0ab8088a718fbfe63916fe42d4e1f3d8e5dd601d51595e2e262064b9",
+    "evaluation_audit.json": "ce01a70e2b2ed370fe691a548a75c5e21c859ff1059f1861f777e668d012831a",
+    "fixed_replay.csv": "0ed1646347db3be0ef84279a5bcab0a508df30a980f6f92bc5b4db865dda5239",
+    "group_audit.json": "3cf2afe7c361a84cdb6060cb13e6d4f8d9537e3af827853ac4c433f861a72ee3",
+    "hourly.csv": "04ede51a41f0ce8a3811a5c0747e4ae4b3d7cd9b0b75670575e96f2813025eaa",
+    "invariance.csv": "16fe0d3c32a8276a9b64140225406750d1f6991228c78e836e041bfef3cc45c5",
+    "metrics.csv": "312504d71b75e6a4d3d3ba4efd5ba6453501f64ef8e0c2826789ad4477a1831f",
+    "metrics_gold.csv": "210f5b8527bbf45b083f6067fb64d7cbe16389044f25de5727a2c57b16487c60",
+    "monthly.csv": "e2abd05c7f1e2c15f4dcd911e23a43993836445a53fcde458bb13216dd97f909",
+    "monthly_control_fits.csv": "b5cf107c4e9181fade2537d07cb1393ae5fb6ef7130930c45ddf879cd02172e7",
+    "monthly_control_oof.csv.gz": "27c58ea4d086f81f04cbc56e957c307dc43b2331f31050a5c371646db50eaff4",
+    "monthly_control_protocol.json": "52bb43996e9fecd2a32d7a391e5443426ee3010a35512a02abaac4cf192ce75e",
+    "monthly_mape_sensitivity.csv": "d36d029cb7e272284dfd11358f99c5c2383b430e7129e319740a1477d48915c4",
+    "notebook_execution.json": "283bb8fbec64482039ea5a94843df05e44d3ea0bb1319c913c06872c38ac4e64",
+    "paired.csv": "76a97a6437ea6a7b0406cd9e49594dec1b7ab9c5799c667ad4e9caecf7860381",
+    "paired_comparisons.csv": "bff42187137cd4a22ce2cddd353e97c8aa825fbe3ed7262ee685e8465840bd44",
+    "pilot_timing.json": "1a94584c173ce4763f89a1b0422692ea613ef7d429e44cf219a6223674e25f8a",
+    "pilot_trials.csv": "95f40dac6723fd2fe0bcd78356b1217843f65b7d855edfcbbe0d453d07c54f68",
+    "policy_coverage.csv": "21d1cf86a1f7fd0435385a35780d754e69923ac2732f6142d852501638518aa9",
+    "predictions_oof.csv.gz": "fc9ad221fde3e60a2503bc8874e657e09727f8f178af818a4cdbbf432f80ee1c",
+    "probe_pairs.csv": "d7dfc3720042669210a1d62169a236e3fce99a852a877bc3642134cc896c1fcc",
+    "protocol.json": "7d92432c448f6c30d1e509a8c9e009d323c3ee56757ea6caa025e91d4e901f91",
+    "range_endpoint_metrics.csv": "c7b062ad9cf8418e43d4c7f6832bec03a456a0080c73d438c07a54ef2d841f9a",
+    "range_endpoint_oof.csv.gz": "11832245432e0badecbb3086f89aa27a6e54f342271b22f44d68271c74812f73",
+    "range_hours_sensitivity.csv": "aab350e6ac98bbf8a786b43a7323918e10de9ec5fff822316988fff02b90b26e",
+    "README.md": "7371d773cc29c0f74edddefaf4849c670b5082dc31d73d8d7b0d7305f0bb99b4",
+    "refit.csv": "f7610caaa89f27cd1e4dad16e74024be201b67f68f80795ff811c8cc2f8127e0",
+    "route_coverage.csv": "733f3879b54cabe1f8f1d2ddcbb76b82957887b76d1b9704246df4510b0af3e1",
+    "search_protocol.json": "bc4d67cf85c88195d8cbd244120066244b8aee4fbbca67add9405e0009c6f40d",
+    "search_protocol_original.json": "e8c643ae9613046b5d50fc2725d2d8d9074b428c1634b6176ad6c1d09828a542",
+    "selection_lock.json": "616ce581c220cf471572f821077d70d2369e19d9067741f4fee58ccb2736da20",
+    "shift_control_fits.csv": "d235c866f9cb34be9d2edb5a3c3aa58a46803b3d8fa9cf404562b01973ea43a8",
+    "shift_control_oof.csv.gz": "f09db42f52e51430eb4079ce2ce970abd2f177634dcbfe19b75d822c3460fc4b",
+    "shift_control_protocol.json": "c90cee5cebc6c9a2e892a7c0bedce84e9c16ef76bf4d26ff3e82ea933633c0c5",
+    "split_ids.csv": "d03e8d0c9458af7ed233dc1180106cd62ab43b0a4490b2b6bfe52a9391d53e80",
+    "split_vacancies.csv.gz": "4d84c6df96b419de79bf072a4e7bde30e72f5af08a3f0648a97214fc13062c8c",
+    "task_coverage.csv": "cc4a14055a6205ed0c8651d604397e11a6febb9e7e96c0ab9d4a3bb94b64cb12",
+    "technical_runs.csv": "02e4bd1609fdbb002761708a4884ed9c539cd692d2a5ed9ed7f4295ce637f3de",
+    "technical_trials.csv.gz": "4f77c52b2a8b1f3210266ebb993b73a774a035c84bf5527e6fbf42a24d47d5e2",
+    "training_manifest.json": "325fb364984817448ba6188cc7609b90c77a0f5d0cbe71ce07d543865ecee185",
+    "trials.csv": "28e78690339b79cc34dcf86de79d78f18bcb1fd8c637ce1ef88c7f9d427efa34",
+    "vacancy_eligibility.csv.gz": "71a61afce6b74fd1cd9121ac50ade0eb3994817519350b3fe9112843e4f40b17"
+  },
+  "commands": [
+    "python -m utils.prepare_month_hour_hybrid",
+    "python -m utils.month_hour_features",
+    "python -m utils.benchmark_month_hour_hybrid pilot",
+    "python -m utils.benchmark_month_hour_hybrid run --workers 3 --threads 3",
+    "python -m utils.benchmark_month_hour_hybrid run --workers 3 --threads 3 --reuse-search work/salary_month_hour_study/full --work work/salary_month_hour_study/verified",
+    "python -m utils.validate_month_hour_hybrid archive",
+    "python -m utils.validate_month_hour_hybrid shift_controls",
+    "python -m utils.validate_month_hour_hybrid monthly_controls --threads 1",
+    "python -m utils.validate_month_hour_hybrid direct_monthly_calibration",
+    "python -m utils.validate_month_hour_hybrid components",
+    "python -m utils.validate_month_hour_hybrid hours",
+    "python -m utils.benchmark_month_hour_hybrid replay",
+    "python -m utils.summarize_month_hour_hybrid",
+    "python -m utils.finalize_month_hour_hybrid",
+    "python ML/update_experiment_index.py"
+  ],
+  "notebook": {
+    "path": "ML/07_salary_month_hour_hybrid.ipynb",
+    "sha256": "ef025eb374203e94e5c5b0d4e1d30388f686f996fafe0614faf4054f0384b2b8"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "max_length": 160,
+  "records": 22943,
+  "encoders": {
+    "rubert": {
+      "checkpoint": "cointegrated/rubert-tiny2",
+      "revision": "dad72b8f77c5eef6995dd3e4691b758ba56b90c3",
+      "prefix": "",
+      "pooling": "cls",
+      "matrix_sha256": "d93a10e1a1cbfd2c21e5abb7aa2a33e0c0fbce1e9a14946f0d2af18a9da825dd",
+      "wall_seconds": 11.696640699999989,
+      "cpu_seconds": 19.046875
+    },
+    "e5": {
+      "checkpoint": "intfloat/multilingual-e5-small",
+      "revision": "fd1525a9fd15316a2d503bf26ab031a61d056e98",
+      "prefix": "passage: ",
+      "pooling": "mean",
+      "matrix_sha256": "27d0ce2487eb0eb0f39911c7624cbfe94612a17da8dfa244b114746296a40581",
+      "wall_seconds": 14.461354500002926,
+      "cpu_seconds": 25.46875
+    }
+  }
+}

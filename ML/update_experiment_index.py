@@ -11,9 +11,13 @@ import re
 if __package__:
     from .experiment_comparisons import render_comparisons
     from .experiment_results import SERIES, collect_sources, render_csv, render_sections
+    from .month_hour_journal import comparison_rows as render_month_hour_comparisons
+    from .month_hour_journal import label_review_rows, workload_rows
 else:
     from experiment_comparisons import render_comparisons
     from experiment_results import SERIES, collect_sources, render_csv, render_sections
+    from month_hour_journal import comparison_rows as render_month_hour_comparisons
+    from month_hour_journal import label_review_rows, workload_rows
 
 
 EXPERIMENTS = Path(__file__).resolve().parent / "experiments"
@@ -121,6 +125,9 @@ def render_index(directory, sources=None):
         "Времена идут в порядке ориентир / вариант. «Замеры» ведут к протоколам конфигураций с описанием этапа. CPU заполнен по прямым замерам процессорного времени. В колонке архивного бейзлайна доступны веса либо сохранённые прогнозы и оценки ориентира.", "",
         "| ID и паспорт | Изменение или срез | Комментарий автора | Pinball, парный тест ↓ | Pinball, gold ↓ | Прогнозы на размеченном общем тесте | Время по часам, с | Время CPU, с | Пакеты прогона | Архивный бейзлайн |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |",
+        *workload_rows(directory, text_cell),
+        *label_review_rows(directory, text_cell),
+        *render_month_hour_comparisons(directory, text_cell),
         *render_comparisons(directory, sources, text_cell),
         *rows, "",
     ]

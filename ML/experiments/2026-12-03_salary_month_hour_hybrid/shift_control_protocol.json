@@ -1,0 +1,23 @@
+{
+  "params": {
+    "target": "raw",
+    "grow_policy": "SymmetricTree",
+    "depth": 4,
+    "learning_rate": 0.075,
+    "l2_leaf_reg": 3.0,
+    "random_strength": 0.5,
+    "rsm": 0.85,
+    "border_count": 64,
+    "one_hot_max_size": 8,
+    "bootstrap_type": "No",
+    "iterations": 150
+  },
+  "equal_train_and_test_keys": true,
+  "mode": {
+    "hour_shift_control_direct": "direct",
+    "hour_shift_control_amount": "shift",
+    "hour_shift_control_inverse_hours": "shift_weighted"
+  },
+  "hours": "independent_hours",
+  "scale": "unweighted median training amount"
+}
