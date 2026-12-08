@@ -1867,6 +1867,14 @@ P10–P90 покрывает 78,3%. Pinball P10 — 218,24, P90 — 765,01 ₽/�
 
 </details>
 
+## Подбор аналогов на складской вахте
+
+- [2026-12-03_warehouse_role_analogs](2026-12-03_warehouse_role_analogs/REPORT.md): профессия в заголовке против обязанностей; Вакансий: 91. [Паспорт](2026-12-03_warehouse_role_analogs/experiment.json), [ошибка и охват по трём ролям](2026-12-03_warehouse_role_analogs/role_comparison.csv), [точные и закрытые ставки](2026-12-03_warehouse_role_analogs/closed_rate_metrics.csv).
+
+## Перенос между складскими ролями
+
+- [2026-12-08_packer_transfer](2026-12-08_packer_transfer/README.md): добавление упаковщиков к обучению комплектовщиков. Тест: 37 комплектовщиков. [Паспорт](2026-12-08_packer_transfer/experiment.json), [парные метрики](2026-12-08_packer_transfer/paired_metrics.csv), [число добавленных строк](2026-12-08_packer_transfer/folds.csv).
+
 ## Архивные исследования
 
 - [2026-12-04_salary_m5_final_report](2026-12-04_salary_m5_final_report/experiment.json)

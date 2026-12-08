@@ -93,7 +93,7 @@ def row(record):
 
 def render_index(directory, sources=None):
     sources = collect_sources(directory) if sources is None else sources
-    rows, expanded, historical = [], [], []
+    rows, expanded, historical, analogs, transfers = [], [], [], [], []
     for path in sorted(directory.glob("*/experiment.json"), reverse=True):
         record = json.loads(path.read_text(encoding="utf-8-sig"))
         name = path.parent.name
@@ -101,6 +101,15 @@ def render_index(directory, sources=None):
             if record["experiment_id"] != name or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
                 raise ValueError(f"Invalid experiment ID in {path}")
             rows.append(row(record))
+        elif record.get('experiment_kind') == 'warehouse_analogs':
+            analogs.append(f"- [{name}]({name}/REPORT.md): профессия в заголовке против обязанностей; "
+                           f"Вакансий: {record['n_eligible']}. [Паспорт]({name}/experiment.json), "
+                           f"[ошибка и охват по трём ролям]({name}/role_comparison.csv), "
+                           f"[точные и закрытые ставки]({name}/closed_rate_metrics.csv).")
+        elif record.get('experiment_kind') == 'packer_transfer':
+            transfers.append(f"- [{name}]({name}/README.md): добавление упаковщиков к обучению комплектовщиков. "
+                             f"Тест: {record['picking_n']} комплектовщиков. [Паспорт]({name}/experiment.json), "
+                             f"[парные метрики]({name}/paired_metrics.csv), [число добавленных строк]({name}/folds.csv).")
         elif name in SERIES:
             continue
         elif record.get("experiment_kind") == "expanded_salary":
@@ -136,6 +145,10 @@ def render_index(directory, sources=None):
                       "| Эксперимент | Что проверили | Таблицы |", "| --- | --- | --- |", *expanded, ""])
     if sources:
         lines.extend(render_sections(sources, text_cell))
+    if analogs:
+        lines.extend(['## Подбор аналогов на складской вахте','',*analogs,''])
+    if transfers:
+        lines.extend(['## Перенос между складскими ролями', '', *transfers, ''])
     lines.extend(["## Архивные исследования", "", *historical, ""])
     return "\n".join(lines)
 

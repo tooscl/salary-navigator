@@ -1,0 +1,217 @@
+{
+  "experiment_id": "2026-12-03_warehouse_role_analogs",
+  "experiment_kind": "warehouse_analogs",
+  "status": "executed",
+  "task_url": "https://buildin.ai/a2ee948f-a6f2-4a6a-aa1e-78bab31de55b",
+  "dataset": {
+    "sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+    "path": "Data/dataset/vacancies.csv"
+  },
+  "annotation_sources": {
+    "Analytics/vahta_extraction_20261123/results/vacancies_decisions.csv": "82a5237370b15501d9d22c4726fab19baa88a0432f7b5808a2a9f116ac858677"
+  },
+  "input_sha256": "d61ac531a7bced4d9fae3613bde07790ce174aad781fc2534fecdfc0bf746c66",
+  "parameters": {
+    "min_analogs": 3,
+    "min_employers": 2,
+    "predictor": "median",
+    "fixed_context": [
+      "placement_city",
+      "salary_shape"
+    ],
+    "baseline_grouping": "role_title",
+    "variant_grouping": "role_actual"
+  },
+  "split": "leave_one_source_dependence_group_out",
+  "n_source": 1256,
+  "n_eligible": 91,
+  "n_closed": 48,
+  "n_lower_bounds": 43,
+  "assumptions": [
+    "Профессия в заголовке используется как операционный proxy профессии в карточке. Поле фильтра поиска не выдаётся за профессию карточки.",
+    "Фактическая работа размечена однозначным положительным правилом по описанию, без ручного подтверждения. Смешанные обязанности исключены.",
+    "Взята готовая разметка явных ставок за смену на руки без требования почасовой нормализации. Найденные конфликты, несколько вариантов ставки и сдельные условия исключены. Фактический заработок не подтверждён.",
+    "Закрытая вилка представлена серединой. Ставки «от» сравниваются только с другими нижними границами; их отдельный результат не трактуется как точность фактической зарплаты.",
+    "Город публикации используется как географический proxy, не подтверждённое место работы.",
+    "В аналогах фиксированы город и форма ставки. Часы, объект, льготы и нагрузка не полностью контролируются. Это ограничение интерпретации, а не равенство условий.",
+    "Минимум 3 другие вакансии и 2 другие группы источников одинаков для двух вариантов; показана чувствительность к минимуму 2/5/10.",
+    "Группа зависимости источников является proxy работодателя/дублей, не подтверждённым юридическим ID.",
+    "Каждая группа источников целиком удерживается от подбора аналогов для её вакансий. Возврата к общей медиане при нехватке аналогов нет.",
+    "Реализован отдельный сценарий эмпирических аналогов для Run All. Новая модель CatBoost не обучалась."
+  ],
+  "validation": {
+    "no_self_or_employer_leakage_checks": 182,
+    "same_test_ids": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "code_sha256": "2824da82a5f3290354c530f81169ec6a34d9f5709b2a735b6dc38696fc016028",
+  "code_git_commit": "451c9034b8e2e95dff8f24b2f370d7c14ecbb74d",
+  "uncommitted_changes": true,
+  "metrics": [
+    {
+      "role": "loading",
+      "role_ru": "Погрузка",
+      "n_eligible": 38,
+      "n_common": 7,
+      "n_title": 11,
+      "n_actual": 13,
+      "min_analogs": 3,
+      "min_employers": 2,
+      "mae_title": 1032.1428571429,
+      "mape_title": 19.8080419132,
+      "mae_actual": 1966.0714285714,
+      "mape_actual": 42.8600609483,
+      "mae_delta_actual_minus_title": 933.9285714286,
+      "conclusion": "title_lower_mae"
+    },
+    {
+      "role": "packing",
+      "role_ru": "Упаковка",
+      "n_eligible": 36,
+      "n_common": 10,
+      "n_title": 10,
+      "n_actual": 20,
+      "min_analogs": 3,
+      "min_employers": 2,
+      "mae_title": 1218.0,
+      "mape_title": 21.9630400111,
+      "mae_actual": 728.0,
+      "mape_actual": 11.097011303,
+      "mae_delta_actual_minus_title": -490.0,
+      "conclusion": "actual_lower_mae"
+    },
+    {
+      "role": "picking",
+      "role_ru": "Комплектация",
+      "n_eligible": 17,
+      "n_common": 2,
+      "n_title": 3,
+      "n_actual": 2,
+      "min_analogs": 3,
+      "min_employers": 2,
+      "mae_title": 700.0,
+      "mape_title": 15.1395348837,
+      "mae_actual": 950.0,
+      "mape_actual": 19.976744186,
+      "mae_delta_actual_minus_title": 250.0,
+      "conclusion": "title_lower_mae"
+    }
+  ],
+  "closed_metrics": [
+    {
+      "role": "loading",
+      "role_ru": "Погрузка",
+      "n_eligible": 28,
+      "n_common": 4,
+      "n_title": 4,
+      "n_actual": 9,
+      "min_analogs": 3,
+      "min_employers": 2,
+      "mae_title": 1131.25,
+      "mape_title": 25.289073348,
+      "mae_actual": 1040.625,
+      "mape_actual": 23.8939955485,
+      "mae_delta_actual_minus_title": -90.625,
+      "conclusion": "actual_lower_mae"
+    },
+    {
+      "role": "packing",
+      "role_ru": "Упаковка",
+      "n_eligible": 14,
+      "n_common": 0,
+      "n_title": 0,
+      "n_actual": 0,
+      "min_analogs": 3,
+      "min_employers": 2,
+      "mae_title": null,
+      "mape_title": null,
+      "mae_actual": null,
+      "mape_actual": null,
+      "mae_delta_actual_minus_title": null,
+      "conclusion": "no_common_predictions"
+    },
+    {
+      "role": "picking",
+      "role_ru": "Комплектация",
+      "n_eligible": 6,
+      "n_common": 0,
+      "n_title": 0,
+      "n_actual": 0,
+      "min_analogs": 3,
+      "min_employers": 2,
+      "mae_title": null,
+      "mape_title": null,
+      "mae_actual": null,
+      "mape_actual": null,
+      "mae_delta_actual_minus_title": null,
+      "conclusion": "no_common_predictions"
+    }
+  ],
+  "lower_bound_metrics": [
+    {
+      "role": "loading",
+      "role_ru": "Погрузка",
+      "n_eligible": 10,
+      "n_common": 3,
+      "n_title": 7,
+      "n_actual": 4,
+      "min_analogs": 3,
+      "min_employers": 2,
+      "mae_title": 900.0,
+      "mape_title": 12.5,
+      "mae_actual": 3200.0,
+      "mape_actual": 68.1481481481,
+      "mae_delta_actual_minus_title": 2300.0,
+      "conclusion": "title_lower_mae"
+    },
+    {
+      "role": "packing",
+      "role_ru": "Упаковка",
+      "n_eligible": 22,
+      "n_common": 10,
+      "n_title": 10,
+      "n_actual": 20,
+      "min_analogs": 3,
+      "min_employers": 2,
+      "mae_title": 1218.0,
+      "mape_title": 21.9630400111,
+      "mae_actual": 728.0,
+      "mape_actual": 11.097011303,
+      "mae_delta_actual_minus_title": -490.0,
+      "conclusion": "actual_lower_mae"
+    },
+    {
+      "role": "picking",
+      "role_ru": "Комплектация",
+      "n_eligible": 11,
+      "n_common": 2,
+      "n_title": 3,
+      "n_actual": 2,
+      "min_analogs": 3,
+      "min_employers": 2,
+      "mae_title": 700.0,
+      "mape_title": 15.1395348837,
+      "mae_actual": 950.0,
+      "mape_actual": 19.976744186,
+      "mae_delta_actual_minus_title": 250.0,
+      "conclusion": "title_lower_mae"
+    }
+  ],
+  "execution": {
+    "run_all_completed": true,
+    "executed_code_cells": 5,
+    "execution_counts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "errors": 0,
+    "kernel_python": "/private/tmp/tl-task-audit-20261208-venv/bin/python"
+  }
+}

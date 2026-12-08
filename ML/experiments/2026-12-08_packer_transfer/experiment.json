@@ -1,0 +1,90 @@
+{
+  "experiment_id": "2026-12-08_packer_transfer",
+  "experiment_kind": "packer_transfer",
+  "task_url": "https://buildin.ai/1f836c84-f673-4642-b899-2f5b8640e300",
+  "dataset_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "annotation_commit": "0ffa297b8765a05f9afb137ea7a98f9d4f7cb0cd",
+  "annotation_path": "Analytics/vahta_task_readiness_20261124/inputs/warehouse_selected453.csv",
+  "annotation_sha256": "dd70f3208433757536bb2212e3bbd771b345a2ac88409cb1f7b00c7b967b0dc7",
+  "picking_n": 37,
+  "packing_pool_n": 64,
+  "test_ids_identical": true,
+  "split": "3-fold source-group OOF with nested validation",
+  "change": "add packing rows whose source groups occur in the picking training partition only",
+  "shared_implementation": "ML/salary_gold.py:fit,predict; CHEWBY; CatBoost 250 iterations depth 6; no text",
+  "code_sha256": "b8bdd2cd5ec8b31e742eb823463a4b04f5a432658f7c59ba66d852dafaf211c7",
+  "python": "3.13.15",
+  "pandas": "3.1.2",
+  "checkout_head": "451c9034b8e2e95dff8f24b2f370d7c14ecbb74d",
+  "test_ids_sha256": "9374498e3d12090f4e2e0d676f3d31ee3c849a5f8a5e15f33f252eddf09a045a",
+  "shared_code_sha256": {
+    "ML/salary_gold.py": "da4d6a7ee4202ac0f5d5b996b790435214f25de9420ce211436799e2f93dc1d6",
+    "ML/experiments/expiriemnts.py": "183fcd0f347860aa0f48ee9e5a0354309932c883ba911449cd613581ecbe2260",
+    "utils/delete_salary.py": "9bef6e62c17835677896e268f4c02aa6294c5695596f54122298c6066bf3f477"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train_picking": 18,
+      "validation_picking": 6,
+      "test_picking": 13,
+      "added_packing": 17,
+      "added_groups": 3,
+      "test_groups": 8
+    },
+    {
+      "fold": 1,
+      "train_picking": 22,
+      "validation_picking": 3,
+      "test_picking": 12,
+      "added_packing": 14,
+      "added_groups": 2,
+      "test_groups": 7
+    },
+    {
+      "fold": 2,
+      "train_picking": 20,
+      "validation_picking": 5,
+      "test_picking": 12,
+      "added_packing": 4,
+      "added_groups": 2,
+      "test_groups": 8
+    }
+  ],
+  "metrics": [
+    {
+      "arm": "baseline",
+      "test_n": 37,
+      "test_groups": 23,
+      "mae": 447.8177736118461,
+      "mape_pct": 8.894990347639572,
+      "pinball": 210.0152823405075,
+      "interval_coverage": 0.2702702702702703
+    },
+    {
+      "arm": "with_packing",
+      "test_n": 37,
+      "test_groups": 23,
+      "mae": 440.5724292810499,
+      "mape_pct": 8.561112331760521,
+      "pinball": 208.79569566634098,
+      "interval_coverage": 0.2702702702702703
+    }
+  ],
+  "paired_mae_uncertainty": {
+    "metric": "MAE with_packing minus baseline, RUB/shift",
+    "point": -7.24534433079633,
+    "ci95_low": -52.83146945678865,
+    "ci95_high": 47.4663237606716,
+    "replicates": 2000,
+    "resampling_unit": "held-out source group",
+    "seed": 42
+  },
+  "assumptions": [
+    "Prepared keyword roles and source groups are operational proxies, not independent human labels or legal employer IDs.",
+    "Card-declared shift and explicit net tax are accepted unless the existing annotation found a contradiction.",
+    "Closed ranges use midpoints; lower bounds are excluded from this point-target experiment.",
+    "Placement city and declared conditions are proxies; actual workload is not fully controlled.",
+    "Small held-out groups and historical snapshot limit generalization. No fresh-period test exists here."
+  ]
+}
