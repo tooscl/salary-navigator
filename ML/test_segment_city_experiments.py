@@ -9,6 +9,48 @@ import segment_city_experiments as e
 
 
 class ResearchTests(unittest.TestCase):
+    # Value: protects=metrics use finite forecasts and the declared point with explicit empty coverage;
+    # fails_when=abstentions enter error averages or mean forecasts are scored as medians;
+    # why_new=existing tests inspect forecasts but never score controlled inputs;
+    # seam=none; no_claim=model generalization beyond these numeric fixtures.
+    def test_metrics_finite_point_and_empty(self):
+        rows=pd.DataFrame(dict(y=[100.,200.,300.],p25=[80.,150.,np.nan],
+            p50=[100.,200.,np.nan],p75=[120.,250.,np.nan],point=[110.,180.,np.nan],
+            group=['a','b','c'],city_resolved=['X','X','Y']))
+        result=e.metrics(rows,point='point')
+        self.assertEqual((result['available_n'],result['predicted_n']),(3,2))
+        self.assertAlmostEqual(result['forecast_coverage'],2/3)
+        self.assertEqual((result['source_groups'],result['cities']),(2,1))
+        self.assertEqual(result['mae'],15.)
+        self.assertAlmostEqual(result['mape_pct'],10.)
+        self.assertAlmostEqual(result['relative_pinball'],.0375)
+        self.assertEqual(result['interval_coverage'],1.)
+        self.assertEqual(e.metrics(rows)['mae'],0.)
+        missing=e.metrics(rows.iloc[2:],point='point')
+        self.assertEqual(missing['forecast_coverage'],0.)
+        self.assertNotIn('mae',missing)
+        empty=e.metrics(rows.iloc[:0],point='point')
+        self.assertIsNone(empty['forecast_coverage'])
+        self.assertEqual(empty['predicted_n'],0)
+
+    # Value: protects=paired uncertainty matches IDs and resamples source groups with an explicit low-support result;
+    # fails_when=row order changes pairs or singleton support emits a confidence interval;
+    # why_new=saved-artifact checks do not exercise bootstrap inference;
+    # seam=none; no_claim=uncertainty from retraining models or future periods.
+    def test_bootstrap_pairs_ids_and_handles_low_support(self):
+        a=pd.DataFrame(dict(source=['s']*3,id=['1','2','3'],group=['a','a','b'],
+            y=[100.,200.,100.],p50=[100.,200.,100.],arm=['without']*3))
+        b=a.assign(p50=[110.,220.,110.],arm='with').iloc[::-1]
+        result=e.bootstrap_delta(pd.concat([a,b]),'without','with')
+        self.assertEqual((result['paired_n'],result['source_groups']),(3,2))
+        self.assertAlmostEqual(result['delta'],.1)
+        np.testing.assert_allclose(result['ci95'],[.1,.1])
+        self.assertEqual(result['resamples'],2000)
+        singleton=e.bootstrap_delta(pd.concat([a.iloc[:2],b[b.id.isin(['1','2'])]]),'without','with')
+        self.assertEqual(singleton,{'paired_n':2,'source_groups':1,'ci95':None})
+        absent=e.bootstrap_delta(pd.concat([a,b.assign(p50=np.nan)]),'without','with')
+        self.assertEqual(absent,{'paired_n':0,'source_groups':0,'ci95':None})
+
     # Value: protects=inference name independent of target/raw salary filters;
     # fails_when=salary or raw segments influences name; why_new=new ablation input;
     # seam=none; no_claim=human correctness of profession metadata.

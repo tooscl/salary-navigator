@@ -34,7 +34,7 @@ without_segment   unknown          220          217           0.986364          
 
 ## Проверки и артефакты
 
-Чистый Run All: 3 code-ячейки, 0 ошибок. Четыре теста проверяют независимость имени от зарплаты, неизвестный сегмент, train-only статистики/минимумы, справочник и сохранённые разбиения. Все шесть моделей проверены после сохранения/загрузки. Снимок и исходный код закреплены хешами в [паспорте](experiment.json).
+Чистый Run All: 3 code-ячейки, 0 ошибок. Исходный Run All прошёл с четырьмя тестами. Текущий набор из шести тестов дополнительно проверен отдельно: независимость имени от зарплаты, неизвестный сегмент, train-only статистики/минимумы, справочник, сохранённые разбиения, численные метрики и парный bootstrap. Все шесть моделей проверены после сохранения/загрузки. Снимок и исходный код закреплены хешами в [паспорте](experiment.json).
 
 [Метрики](comparison_metrics.csv) · [Разрезы по контексту](metrics_by_context.csv) · [По сегментам](segment_metrics.csv) · [Парные таблицы сегментов](paired_by_segment.csv) · [Прогнозы](predictions.csv) · [Разбиение](split_ids.csv) · [Фолды](folds.csv) · [Неопределённость](paired_uncertainty.json) · [Run All](run_all_validation.json)
 
@@ -48,4 +48,4 @@ without_segment   unknown          220          217           0.986364          
 
 ## Воспроизведение и текущий статус
 
-`python -m pip install -r ML/requirements-segment-city.txt`; из корня `python ML/build_segment_city_notebooks.py`. Исходный CSV при отсутствии восстанавливается существующим `salary_gold.load_snapshot` из проверенных частей Git. Для проверки: `python ML/test_segment_city_experiments.py -v`. Оба исследования выполнены и локально проверены; независимое ревью и публикация ещё не выполнены. Задачи остаются в работе. [Сверка готовности](acceptance_audit.json).
+`python -m pip install -r ML/requirements-segment-city.txt`; из корня `python ML/build_segment_city_notebooks.py`. Исходный CSV при отсутствии восстанавливается существующим `salary_gold.load_snapshot` из проверенных частей Git. Для проверки: `python ML/test_segment_city_experiments.py -v`. Вычислительные критерии исследования проверены. Итоги публикации и ревью фиксируются в PR; статус задачи — в Buildin. Исследование признака сегмента завершено; гипотеза малых городов остаётся открытой до адресного добора. [Сверка готовности](acceptance_audit.json).
