@@ -93,7 +93,7 @@ def row(record):
 
 def render_index(directory, sources=None):
     sources = collect_sources(directory) if sources is None else sources
-    rows, expanded, historical = [], [], []
+    rows, expanded, historical, segment_city = [], [], [], []
     for path in sorted(directory.glob("*/experiment.json"), reverse=True):
         record = json.loads(path.read_text(encoding="utf-8-sig"))
         name = path.parent.name
@@ -101,6 +101,8 @@ def render_index(directory, sources=None):
             if record["experiment_id"] != name or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
                 raise ValueError(f"Invalid experiment ID in {path}")
             rows.append(row(record))
+        elif record.get('experiment_kind') in {'segment_name_feature','city_pooling'}:
+            segment_city.append(f'- [{name}]({name}/README.md) · [Паспорт]({name}/experiment.json) · [Метрики]({name}/comparison_metrics.csv)')
         elif name in SERIES:
             continue
         elif record.get("experiment_kind") == "expanded_salary":
@@ -136,6 +138,8 @@ def render_index(directory, sources=None):
                       "| Эксперимент | Что проверили | Таблицы |", "| --- | --- | --- |", *expanded, ""])
     if sources:
         lines.extend(render_sections(sources, text_cell))
+    if segment_city:
+        lines.extend(["## Название сегмента и размер города", "", *segment_city, ""])
     lines.extend(["## Архивные исследования", "", *historical, ""])
     return "\n".join(lines)
 

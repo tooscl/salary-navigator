@@ -1,0 +1,160 @@
+{
+  "experiment_kind": "segment_name_feature",
+  "experiment_id": "2026-12-09_segment_name_feature",
+  "dataset_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "code_sha256": "30b6e6f288abb7180b1822a3868fd07528ba4a9af75b09b08e23a75f389b37f9",
+  "protocol": {
+    "task_url": "https://buildin.ai/590790eb-29d5-47c7-aa53-643375870c23",
+    "dataset_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+    "segment": "salary_routing.segment_key: mode | unit | tax | profession_resolved | city_resolved; no salary amount, raw segments excluded",
+    "algorithm": "salary_gold.fit/predict, CatBoost240iterations depth6, no text; base salary_routing.FEATURES; only segment_name added",
+    "split": "existing salary_routing.prepare and run_salary_routing.split_fold; three whole source-group folds and nested validation",
+    "support": "minimum8training points and4source groups per native mode/unit/tax; no implicit forecast for unsupported context",
+    "rare": "training segment fewer30points or10source groups; unknown segment absent from training; mapped to explicit sentinel",
+    "evaluation": "same IDs, overall MAPE and normalized pinball; RUB errors separately by native unit/tax/mode; forecast coverage and P25-P75 interval coverage; per segment and rare/new slices",
+    "assumptions": [
+      "Titles/professions, source groups, placement city and work context retain existing operational proxy meanings.",
+      "Exact values and midpoint closed ranges are conditional advertised labels; bounds are not point targets.",
+      "User confirmed existing ML-pipeline segment definition on2026-12-09."
+    ]
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train_n": 1336,
+      "validation_n": 304,
+      "test_n": 797,
+      "unknown_test_n": 81
+    },
+    {
+      "fold": 1,
+      "train_n": 1355,
+      "validation_n": 245,
+      "test_n": 837,
+      "unknown_test_n": 82
+    },
+    {
+      "fold": 2,
+      "train_n": 1356,
+      "validation_n": 278,
+      "test_n": 803,
+      "unknown_test_n": 57
+    }
+  ],
+  "metrics": [
+    {
+      "arm": "with_segment",
+      "scope": "all",
+      "available_n": 2437,
+      "predicted_n": 2434,
+      "forecast_coverage": 0.9987689782519491,
+      "source_groups": 1035,
+      "cities": 140,
+      "mape_pct": 32.00346805378629,
+      "relative_pinball": 0.1476258003136313,
+      "interval_coverage": 0.4658997534921939
+    },
+    {
+      "arm": "with_segment",
+      "scope": "supported",
+      "available_n": 1293,
+      "predicted_n": 1293,
+      "forecast_coverage": 1.0,
+      "source_groups": 528,
+      "cities": 5,
+      "mape_pct": 22.108168388517836,
+      "relative_pinball": 0.10065053600549176,
+      "interval_coverage": 0.49729311678267596
+    },
+    {
+      "arm": "with_segment",
+      "scope": "rare",
+      "available_n": 924,
+      "predicted_n": 924,
+      "forecast_coverage": 1.0,
+      "source_groups": 532,
+      "cities": 29,
+      "mape_pct": 38.087676507966975,
+      "relative_pinball": 0.17870408965505122,
+      "interval_coverage": 0.44155844155844154
+    },
+    {
+      "arm": "with_segment",
+      "scope": "unknown",
+      "available_n": 220,
+      "predicted_n": 217,
+      "forecast_coverage": 0.9863636363636363,
+      "source_groups": 182,
+      "cities": 135,
+      "mape_pct": 65.05790978433546,
+      "relative_pinball": 0.29519574224428746,
+      "interval_coverage": 0.3824884792626728
+    },
+    {
+      "arm": "without_segment",
+      "scope": "all",
+      "available_n": 2437,
+      "predicted_n": 2434,
+      "forecast_coverage": 0.9987689782519491,
+      "source_groups": 1035,
+      "cities": 140,
+      "mape_pct": 33.266508501461814,
+      "relative_pinball": 0.15102766783856614,
+      "interval_coverage": 0.504519309778143
+    },
+    {
+      "arm": "without_segment",
+      "scope": "supported",
+      "available_n": 1293,
+      "predicted_n": 1293,
+      "forecast_coverage": 1.0,
+      "source_groups": 528,
+      "cities": 5,
+      "mape_pct": 21.887457696867667,
+      "relative_pinball": 0.10016827944391021,
+      "interval_coverage": 0.5506573859242073
+    },
+    {
+      "arm": "without_segment",
+      "scope": "rare",
+      "available_n": 924,
+      "predicted_n": 924,
+      "forecast_coverage": 1.0,
+      "source_groups": 532,
+      "cities": 29,
+      "mape_pct": 40.36449015832958,
+      "relative_pinball": 0.1837337509513279,
+      "interval_coverage": 0.47186147186147187
+    },
+    {
+      "arm": "without_segment",
+      "scope": "unknown",
+      "available_n": 220,
+      "predicted_n": 217,
+      "forecast_coverage": 0.9863636363636363,
+      "source_groups": 182,
+      "cities": 135,
+      "mape_pct": 70.84520730051439,
+      "relative_pinball": 0.31481001068694525,
+      "interval_coverage": 0.3686635944700461
+    }
+  ],
+  "paired_uncertainty": {
+    "paired_n": 2434,
+    "source_groups": 1035,
+    "metric": "relative absolute error, with minus without",
+    "delta": -0.012630404476755163,
+    "ci95": [
+      -0.02899918280721641,
+      -0.00042864550035777844
+    ],
+    "resamples": 2000,
+    "seed": 42
+  },
+  "python": "3.13.15",
+  "source_hashes": {
+    "ML/salary_gold.py": "da4d6a7ee4202ac0f5d5b996b790435214f25de9420ce211436799e2f93dc1d6",
+    "ML/salary_routing.py": "fdf309e547c16d1bb05cac99fc57550aff471655aad8b44ab9cd1626d1dc41ff",
+    "ML/run_salary_routing.py": "2514fe26b025139d105ae8dc6f0e3954ebe67ce0b77f0de3ccfd72a01848ae2f"
+  }
+}

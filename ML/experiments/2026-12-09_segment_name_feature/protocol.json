@@ -1,0 +1,11 @@
+{
+  "task_url":"https://buildin.ai/590790eb-29d5-47c7-aa53-643375870c23",
+  "dataset_sha256":"a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "segment":"salary_routing.segment_key: mode | unit | tax | profession_resolved | city_resolved; no salary amount, raw segments excluded",
+  "algorithm":"salary_gold.fit/predict, CatBoost240iterations depth6, no text; base salary_routing.FEATURES; only segment_name added",
+  "split":"existing salary_routing.prepare and run_salary_routing.split_fold; three whole source-group folds and nested validation",
+  "support":"minimum8training points and4source groups per native mode/unit/tax; no implicit forecast for unsupported context",
+  "rare":"training segment fewer30points or10source groups; unknown segment absent from training; mapped to explicit sentinel",
+  "evaluation":"same IDs, overall MAPE and normalized pinball; RUB errors separately by native unit/tax/mode; forecast coverage and P25-P75 interval coverage; per segment and rare/new slices",
+  "assumptions":["Titles/professions, source groups, placement city and work context retain existing operational proxy meanings.","Exact values and midpoint closed ranges are conditional advertised labels; bounds are not point targets.","User confirmed existing ML-pipeline segment definition on2026-12-09."]
+}
