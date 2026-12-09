@@ -10,35 +10,35 @@
 
 ```text
    role      role_ru  n_eligible  n_common  n_title  n_actual  min_analogs  min_employers  mae_title  mape_title  mae_actual  mape_actual  mae_delta_actual_minus_title            conclusion
-loading     Погрузка          28         4        4         9            3              2    1131.25   25.289073    1040.625    23.893996                       -90.625      actual_lower_mae
-packing     Упаковка          14         0        0         0            3              2        NaN         NaN         NaN          NaN                           NaN no_common_predictions
-picking Комплектация           6         0        0         0            3              2        NaN         NaN         NaN          NaN                           NaN no_common_predictions
+loading     Погрузка          35        12       13        21            3              2     648.25   14.682368  618.041667    14.217342                    -30.208333      actual_lower_mae
+packing     Упаковка          12         0        3         0            3              2        NaN         NaN         NaN          NaN                           NaN no_common_predictions
+picking Комплектация          10         0        0         0            3              2        NaN         NaN         NaN          NaN                           NaN no_common_predictions
 ```
 
 ## Дополнительный срез: нижние границы «от»
 
 ```text
-   role      role_ru  n_eligible  n_common  n_title  n_actual  min_analogs  min_employers  mae_title  mape_title  mae_actual  mape_actual  mae_delta_actual_minus_title       conclusion
-loading     Погрузка          10         3        7         4            3              2      900.0   12.500000      3200.0    68.148148                        2300.0  title_lower_mae
-packing     Упаковка          22        10       10        20            3              2     1218.0   21.963040       728.0    11.097011                        -490.0 actual_lower_mae
-picking Комплектация          11         2        3         2            3              2      700.0   15.139535       950.0    19.976744                         250.0  title_lower_mae
+   role      role_ru  n_eligible  n_common  n_title  n_actual  min_analogs  min_employers   mae_title  mape_title  mae_actual  mape_actual  mae_delta_actual_minus_title            conclusion
+loading     Погрузка          23        17       17        18            3              2 1008.588235   17.037717 1352.705882    30.138808                    344.117647       title_lower_mae
+packing     Упаковка           9         0        6         0            3              2         NaN         NaN         NaN          NaN                           NaN no_common_predictions
+picking Комплектация          20        13       16        13            3              2 1163.692308   21.808511  696.307692    13.338952                   -467.384615      actual_lower_mae
 ```
 
 ## Охват всех форм ставок с раздельным подбором аналогов
 
 | Роль | Вакансий | Прогнозов по профессии | Прогнозов по работе | Общий тест | MAE по профессии, руб. | MAE по работе, руб. |
 |---|---:|---:|---:|---:|---:|---:|
-| Погрузка | 38 | 11 | 13 | 7 | 1032.14 | 1966.07 |
-| Упаковка | 36 | 10 | 20 | 10 | 1218.00 | 728.00 |
-| Комплектация | 17 | 3 | 2 | 2 | 700.00 | 950.00 |
+| Погрузка | 58 | 30 | 39 | 29 | 859.48 | 1048.71 |
+| Упаковка | 21 | 9 | 0 | 0 | nan | nan |
+| Комплектация | 30 | 16 | 13 | 13 | 1163.69 | 696.31 |
 
 ## Результат
 
 ```text
-   role      role_ru  n_eligible  n_common  n_title  n_actual  min_analogs  min_employers   mae_title  mape_title  mae_actual  mape_actual  mae_delta_actual_minus_title       conclusion
-loading     Погрузка          38         7       11        13            3              2 1032.142857   19.808042 1966.071429    42.860061                    933.928571  title_lower_mae
-packing     Упаковка          36        10       10        20            3              2 1218.000000   21.963040  728.000000    11.097011                   -490.000000 actual_lower_mae
-picking Комплектация          17         2        3         2            3              2  700.000000   15.139535  950.000000    19.976744                    250.000000  title_lower_mae
+   role      role_ru  n_eligible  n_common  n_title  n_actual  min_analogs  min_employers   mae_title  mape_title  mae_actual  mape_actual  mae_delta_actual_minus_title            conclusion
+loading     Погрузка          58        29       30        39            3              2  859.482759   16.063090 1048.706897    23.550615                    189.224138       title_lower_mae
+packing     Упаковка          21         0        9         0            3              2         NaN         NaN         NaN          NaN                           NaN no_common_predictions
+picking Комплектация          30        13       16        13            3              2 1163.692308   21.808511  696.307692    13.338952                   -467.384615      actual_lower_mae
 ```
 
 Ошибка сравнивается только на общих ID. MAE в рублях за смену на руки; MAPE в процентах. Строки «от» оценивают заявленную нижнюю границу, а не фактическую оплату. Отдельный основной срез точных/закрытых ставок: closed_rate_metrics.csv.
@@ -46,7 +46,7 @@ picking Комплектация          17         2        3         2       
 ## Допущения
 
 - Профессия в заголовке используется как операционный proxy профессии в карточке. Поле фильтра поиска не выдаётся за профессию карточки.
-- Фактическая работа размечена однозначным положительным правилом по описанию, без ручного подтверждения. Смешанные обязанности исключены.
+- Фактическая работа размечена однозначным положительным правилом по описанию, без ручного подтверждения. Обнаруженные правилами смешанные обязанности исключены; полнота распознавания не подтверждена.
 - Взята готовая разметка явных ставок за смену на руки без требования почасовой нормализации. Найденные конфликты, несколько вариантов ставки и сдельные условия исключены. Фактический заработок не подтверждён.
 - Закрытая вилка представлена серединой. Ставки «от» сравниваются только с другими нижними границами; их отдельный результат не трактуется как точность фактической зарплаты.
 - Город публикации используется как географический proxy, не подтверждённое место работы.

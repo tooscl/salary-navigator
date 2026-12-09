@@ -38,6 +38,7 @@ class AnalogTests(unittest.TestCase):
         self.assertNotIn('loading',duties('Без погрузки, только упаковка'))
         self.assertEqual(title_role('Грузчик-комплектовщик'),'')
         self.assertIn('picking',duties('Сборка книжной продукции по накладной'))
+        self.assertNotIn('loading',duties('Водитель погрузчика на складе'))
 
     def test_saved_results_reconcile(self):
         from warehouse_analog_comparison import OUT
@@ -77,6 +78,18 @@ class AnalogTests(unittest.TestCase):
             ready[9]['salary_after_candidate']='3000 руб за месяц на руки'
             ready[10]['salary_after_candidate']='3000 руб за смену до вычета налогов'
             raw[11]['title']='Без названия';raw[11]['description']='Склад: работа'
+            mixed_phrases=['грузо-погрузочные работы','работа грузчиком по цехам',
+                'погрузо-разгрузочные работы','погрузочно-разгрузочные работы',
+                'разгрузо-погрузочные работы','отбор товара по заданию с помощью ТСД из ячеек',
+                'комплектовка товаров','собирать заказы с помощью ТСД',
+                'разгружать и загружать автомобили','выгрузка полутуш из фур',
+                'комплектовать заказы']
+            for i,phrase in enumerate(mixed_phrases,12):
+                raw.append({**raw[0],'id':str(i),'description':'Склад: упаковка коробок, '+phrase})
+                ready.append({**ready[0],'id':str(i),'source_dependence_group':'g'+str(i)})
+            i=str(len(raw))
+            raw.append({**raw[0],'id':i,'description':'Склад: собирать заказы и упаковывать косметику'})
+            ready.append({**ready[0],'id':i,'source_dependence_group':'g'+i})
             pd.DataFrame(raw).to_csv(source,index=False)
             pd.DataFrame(ready).to_csv(base/'vacancies_decisions.csv',index=False)
             with patch.multiple(experiment,SOURCE=source,BASE=base,EXPECTED_SHA=experiment.sha(source)):
@@ -86,6 +99,9 @@ class AnalogTests(unittest.TestCase):
                 self.assertEqual(audit.loc['2','target_shift_net'],3000)
                 self.assertEqual(audit.loc['2','salary_shape'],'from')
                 self.assertNotIn('9',audit.index);self.assertNotIn('10',audit.index)
+                for i in range(12,13+len(mixed_phrases)):
+                    self.assertFalse(audit.loc[str(i),'eligible'])
+                    self.assertIn('duty_role_missing_or_mixed',audit.loc[str(i),'exclusion_reason'])
                 for key,reason in [('3','warehouse_not_supported'),('4','title_role_missing'),
                     ('5','duty_role_missing'),('6','annotation_conflict'),('7','employer_proxy_missing'),
                     ('8','placement_city_missing'),('11','duty_role_missing')]:
