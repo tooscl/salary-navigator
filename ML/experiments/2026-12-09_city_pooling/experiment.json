@@ -1,0 +1,350 @@
+{
+  "experiment_kind": "city_pooling",
+  "experiment_id": "2026-12-09_city_pooling",
+  "dataset_sha256": "a56e81b2b7f524da57ca93ce4c6fe984dae950d67ec98b9f37429e5fde76983e",
+  "code_sha256": "30b6e6f288abb7180b1822a3868fd07528ba4a9af75b09b08e23a75f389b37f9",
+  "city_reference_sha256": "aefd11fd133881c348e0138b273a300ec6b3909c8f61d8d1d5ffc5e85021ec0d",
+  "protocol": {
+    "task_url": "https://buildin.ai/0437f0d4-64f1-4a26-81ea-246fda4c8beb",
+    "reference": "hflabs/city@ae661bffe572880472249097c9b29c42b09650ea; CC BY-SA4.0; population from Wikipedia per maintainer; historical2021repository, not current official population",
+    "groups": {
+      "small": "population<100000",
+      "large": "population>=1000000",
+      "middle": "100000<=population<1000000",
+      "unknown": "unmatched or ambiguous city names, not assigned to small"
+    },
+    "input": "ordinary work, explicit native shift/net, exact or closed ranges, known city/profession; fixed snapshot and whole source-group folds as first experiment",
+    "submarket": "profession + График + Занятость, declared card fields only; no target-driven splitting",
+    "arms": [
+      "city_profession_submarket empirical quartiles",
+      "city_profession empirical quartiles",
+      "city_all_professions empirical quartiles",
+      "city_all_professions arithmetic mean point plus empirical IQR"
+    ],
+    "support": "same minimum5donors and3training source groups; no silent fallback; means and medians estimated only on train",
+    "evaluation": "same test IDs; pairwise common forecasts, separate coverage and interval coverage; city/group/role counts and source group counts; missing support recorded rather than guessed",
+    "assumptions": [
+      "Population thresholds are operational choices fixed before metrics; historical auxiliary population may misclassify changed or borderline cities.",
+      "Only unambiguous exact normalized city-name matches; ambiguous/noncity localities stay unknown.",
+      "Same stated shift/net does not fully control hours, workplace or workload.",
+      "A city-wide value across professions is an additional arm requested by user, distinct from pooling submarkets within a profession."
+    ]
+  },
+  "n_input": 1873,
+  "metrics": [
+    {
+      "arm": "city_mean",
+      "population_group": "small",
+      "available_n": 34,
+      "predicted_n": 0,
+      "forecast_coverage": 0.0,
+      "source_groups": 0,
+      "cities": 0
+    },
+    {
+      "arm": "city_mean",
+      "population_group": "large",
+      "available_n": 1373,
+      "predicted_n": 1358,
+      "forecast_coverage": 0.989075018208303,
+      "source_groups": 580,
+      "cities": 4,
+      "mae": 3717.7457321259467,
+      "mape_pct": 58.44279743102175,
+      "relative_pinball": 0.16530001893782434,
+      "interval_coverage": 0.4639175257731959
+    },
+    {
+      "arm": "city_mean",
+      "population_group": "middle",
+      "available_n": 416,
+      "predicted_n": 359,
+      "forecast_coverage": 0.8629807692307693,
+      "source_groups": 229,
+      "cities": 4,
+      "mae": 2563.1223063641423,
+      "mape_pct": 51.611341811390375,
+      "relative_pinball": 0.1795724963758443,
+      "interval_coverage": 0.49303621169916434
+    },
+    {
+      "arm": "city_mean",
+      "population_group": "unknown",
+      "available_n": 50,
+      "predicted_n": 8,
+      "forecast_coverage": 0.16,
+      "source_groups": 5,
+      "cities": 1,
+      "mae": 2532.6964285714284,
+      "mape_pct": 33.26150215315609,
+      "relative_pinball": 0.14784062439870063,
+      "interval_coverage": 0.125
+    },
+    {
+      "arm": "city_median",
+      "population_group": "small",
+      "available_n": 34,
+      "predicted_n": 0,
+      "forecast_coverage": 0.0,
+      "source_groups": 0,
+      "cities": 0
+    },
+    {
+      "arm": "city_median",
+      "population_group": "large",
+      "available_n": 1373,
+      "predicted_n": 1358,
+      "forecast_coverage": 0.989075018208303,
+      "source_groups": 580,
+      "cities": 4,
+      "mae": 3184.5953608247423,
+      "mape_pct": 38.42646173811414,
+      "relative_pinball": 0.16530001893782434,
+      "interval_coverage": 0.4639175257731959
+    },
+    {
+      "arm": "city_median",
+      "population_group": "middle",
+      "available_n": 416,
+      "predicted_n": 359,
+      "forecast_coverage": 0.8629807692307693,
+      "source_groups": 229,
+      "cities": 4,
+      "mae": 2378.477019498607,
+      "mape_pct": 42.942656257535624,
+      "relative_pinball": 0.1795724963758443,
+      "interval_coverage": 0.49303621169916434
+    },
+    {
+      "arm": "city_median",
+      "population_group": "unknown",
+      "available_n": 50,
+      "predicted_n": 8,
+      "forecast_coverage": 0.16,
+      "source_groups": 5,
+      "cities": 1,
+      "mae": 2668.75,
+      "mape_pct": 33.511384078048025,
+      "relative_pinball": 0.14784062439870063,
+      "interval_coverage": 0.125
+    },
+    {
+      "arm": "pooled_profession",
+      "population_group": "small",
+      "available_n": 34,
+      "predicted_n": 0,
+      "forecast_coverage": 0.0,
+      "source_groups": 0,
+      "cities": 0
+    },
+    {
+      "arm": "pooled_profession",
+      "population_group": "large",
+      "available_n": 1373,
+      "predicted_n": 1343,
+      "forecast_coverage": 0.9781500364166059,
+      "source_groups": 573,
+      "cities": 4,
+      "mae": 2482.4307520476546,
+      "mape_pct": 23.503552744579682,
+      "relative_pinball": 0.10428342438737992,
+      "interval_coverage": 0.4616530156366344
+    },
+    {
+      "arm": "pooled_profession",
+      "population_group": "middle",
+      "available_n": 416,
+      "predicted_n": 320,
+      "forecast_coverage": 0.7692307692307693,
+      "source_groups": 200,
+      "cities": 4,
+      "mae": 1811.5921875,
+      "mape_pct": 24.924552983026967,
+      "relative_pinball": 0.10989823557979064,
+      "interval_coverage": 0.5125
+    },
+    {
+      "arm": "pooled_profession",
+      "population_group": "unknown",
+      "available_n": 50,
+      "predicted_n": 1,
+      "forecast_coverage": 0.02,
+      "source_groups": 1,
+      "cities": 1,
+      "mae": 250.0,
+      "mape_pct": 2.9585798816568047,
+      "relative_pinball": 0.014817554240631164,
+      "interval_coverage": 1.0
+    },
+    {
+      "arm": "split_submarket",
+      "population_group": "small",
+      "available_n": 34,
+      "predicted_n": 0,
+      "forecast_coverage": 0.0,
+      "source_groups": 0,
+      "cities": 0
+    },
+    {
+      "arm": "split_submarket",
+      "population_group": "large",
+      "available_n": 1373,
+      "predicted_n": 1119,
+      "forecast_coverage": 0.8150036416605972,
+      "source_groups": 454,
+      "cities": 4,
+      "mae": 2173.1349419124217,
+      "mape_pct": 21.630061273413663,
+      "relative_pinball": 0.09781331659937911,
+      "interval_coverage": 0.36550491510277033
+    },
+    {
+      "arm": "split_submarket",
+      "population_group": "middle",
+      "available_n": 416,
+      "predicted_n": 251,
+      "forecast_coverage": 0.6033653846153846,
+      "source_groups": 156,
+      "cities": 3,
+      "mae": 1814.9382470119522,
+      "mape_pct": 23.173026647522654,
+      "relative_pinball": 0.1027618812884636,
+      "interval_coverage": 0.5179282868525896
+    },
+    {
+      "arm": "split_submarket",
+      "population_group": "unknown",
+      "available_n": 50,
+      "predicted_n": 1,
+      "forecast_coverage": 0.02,
+      "source_groups": 1,
+      "cities": 1,
+      "mae": 250.0,
+      "mape_pct": 2.9585798816568047,
+      "relative_pinball": 0.014817554240631164,
+      "interval_coverage": 1.0
+    }
+  ],
+  "paired": [
+    {
+      "population_group": "small",
+      "baseline": "split_submarket",
+      "variant": "pooled_profession",
+      "test_n": 34,
+      "common_n": 0,
+      "common_groups": 0
+    },
+    {
+      "population_group": "small",
+      "baseline": "pooled_profession",
+      "variant": "city_median",
+      "test_n": 34,
+      "common_n": 0,
+      "common_groups": 0
+    },
+    {
+      "population_group": "small",
+      "baseline": "pooled_profession",
+      "variant": "city_mean",
+      "test_n": 34,
+      "common_n": 0,
+      "common_groups": 0
+    },
+    {
+      "population_group": "large",
+      "baseline": "split_submarket",
+      "variant": "pooled_profession",
+      "test_n": 1373,
+      "common_n": 1119,
+      "common_groups": 454,
+      "mae_baseline": 2173.1349419124217,
+      "mae_variant": 2151.9776586237713
+    },
+    {
+      "population_group": "large",
+      "baseline": "pooled_profession",
+      "variant": "city_median",
+      "test_n": 1373,
+      "common_n": 1343,
+      "common_groups": 573,
+      "mae_baseline": 2482.4307520476546,
+      "mae_variant": 3152.8596425912137
+    },
+    {
+      "population_group": "large",
+      "baseline": "pooled_profession",
+      "variant": "city_mean",
+      "test_n": 1373,
+      "common_n": 1343,
+      "common_groups": 573,
+      "mae_baseline": 2482.4307520476546,
+      "mae_variant": 3698.700696603727
+    },
+    {
+      "population_group": "middle",
+      "baseline": "split_submarket",
+      "variant": "pooled_profession",
+      "test_n": 416,
+      "common_n": 251,
+      "common_groups": 156,
+      "mae_baseline": 1814.9382470119522,
+      "mae_variant": 1807.7420318725099
+    },
+    {
+      "population_group": "middle",
+      "baseline": "pooled_profession",
+      "variant": "city_median",
+      "test_n": 416,
+      "common_n": 320,
+      "common_groups": 200,
+      "mae_baseline": 1811.5921875,
+      "mae_variant": 2362.43984375
+    },
+    {
+      "population_group": "middle",
+      "baseline": "pooled_profession",
+      "variant": "city_mean",
+      "test_n": 416,
+      "common_n": 320,
+      "common_groups": 200,
+      "mae_baseline": 1811.5921875,
+      "mae_variant": 2504.789004262212
+    },
+    {
+      "population_group": "unknown",
+      "baseline": "split_submarket",
+      "variant": "pooled_profession",
+      "test_n": 50,
+      "common_n": 1,
+      "common_groups": 1,
+      "mae_baseline": 250.0,
+      "mae_variant": 250.0
+    },
+    {
+      "population_group": "unknown",
+      "baseline": "pooled_profession",
+      "variant": "city_median",
+      "test_n": 50,
+      "common_n": 1,
+      "common_groups": 1,
+      "mae_baseline": 250.0,
+      "mae_variant": 1950.0
+    },
+    {
+      "population_group": "unknown",
+      "baseline": "pooled_profession",
+      "variant": "city_mean",
+      "test_n": 50,
+      "common_n": 1,
+      "common_groups": 1,
+      "mae_baseline": 250.0,
+      "mae_variant": 2233.0
+    }
+  ],
+  "population_group_counts": {
+    "large": 1373,
+    "middle": 416,
+    "unknown": 50,
+    "small": 34
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "task_url":"https://buildin.ai/0437f0d4-64f1-4a26-81ea-246fda4c8beb",
+ "reference":"hflabs/city@ae661bffe572880472249097c9b29c42b09650ea; CC BY-SA4.0; population from Wikipedia per maintainer; historical2021repository, not current official population",
+ "groups":{"small":"population<100000","large":"population>=1000000","middle":"100000<=population<1000000","unknown":"unmatched or ambiguous city names, not assigned to small"},
+ "input":"ordinary work, explicit native shift/net, exact or closed ranges, known city/profession; fixed snapshot and whole source-group folds as first experiment",
+ "submarket":"profession + График + Занятость, declared card fields only; no target-driven splitting",
+ "arms":["city_profession_submarket empirical quartiles","city_profession empirical quartiles","city_all_professions empirical quartiles","city_all_professions arithmetic mean point plus empirical IQR"],
+ "support":"same minimum5donors and3training source groups; no silent fallback; means and medians estimated only on train",
+ "evaluation":"same test IDs; pairwise common forecasts, separate coverage and interval coverage; city/group/role counts and source group counts; missing support recorded rather than guessed",
+ "assumptions":["Population thresholds are operational choices fixed before metrics; historical auxiliary population may misclassify changed or borderline cities.","Only unambiguous exact normalized city-name matches; ambiguous/noncity localities stay unknown.","Same stated shift/net does not fully control hours, workplace or workload.","A city-wide value across professions is an additional arm requested by user, distinct from pooling submarkets within a profession."]
+}

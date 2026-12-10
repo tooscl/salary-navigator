@@ -1867,6 +1867,11 @@ P10–P90 покрывает 78,3%. Pinball P10 — 218,24, P90 — 765,01 ₽/�
 
 </details>
 
+## Название сегмента и размер города
+
+- [2026-12-09_segment_name_feature](2026-12-09_segment_name_feature/README.md) · [Паспорт](2026-12-09_segment_name_feature/experiment.json) · [Метрики](2026-12-09_segment_name_feature/comparison_metrics.csv)
+- [2026-12-09_city_pooling](2026-12-09_city_pooling/README.md) · [Паспорт](2026-12-09_city_pooling/experiment.json) · [Метрики](2026-12-09_city_pooling/comparison_metrics.csv)
+
 ## Архивные исследования
 
 - [2026-12-04_salary_m5_final_report](2026-12-04_salary_m5_final_report/experiment.json)
