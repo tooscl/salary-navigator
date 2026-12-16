@@ -41,7 +41,7 @@ cells = [
     code(
         """
 from pathlib import Path
-import hashlib
+from segment_normality import load_snapshot
 import re
 import warnings
 
@@ -56,15 +56,13 @@ pd.set_option("display.max_columns", 80)
 pd.set_option("display.max_rows", 100)
 plt.style.use("seaborn-v0_8-whitegrid")
 
-DATA_PATH = Path("../Data/dataset/vacancies.csv")
 OUTPUT_DIR = Path("salary_segment_results")
 OUTPUT_DIR.mkdir(exist_ok=True)
 RANDOM_STATE = 42
 
-raw = pd.read_csv(DATA_PATH, low_memory=False)
-dataset_hash = hashlib.sha256(DATA_PATH.read_bytes()).hexdigest()
+raw, dataset_source, dataset_hash = load_snapshot("decision")
 
-print(f"Файл: {DATA_PATH.resolve()}")
+print(f"Снимок: {dataset_source}")
 print(f"Строки × столбцы: {raw.shape}")
 print(f"SHA-256: {dataset_hash}")
 
@@ -87,8 +85,8 @@ print(f"После дедупликации source × id: {len(df):,}")
         """
 SALARY_RE = re.compile(
     r"(?:(от|до)\\s+)?"
-    r"(\\d[\\d\\s\\u00a0]*)"
-    r"(?:\\s*[—–-]\\s*(\\d[\\d\\s\\u00a0]*))?"
+    r"(\\d[\\d\\s\u00a0]*)"
+    r"(?:\\s*[—–-]\\s*(\\d[\\d\\s\u00a0]*))?"
     r"\\s*₽"
     r"(?:\\s+(за смену|в час|за час|в неделю|за неделю|за день|в день|в месяц|за месяц|сдельно))?"
     r"(?:\\s+(на руки|до вычета налогов))?",
@@ -119,8 +117,8 @@ def parse_salary(value):
     if match is None:
         return result
     bound, first, second, unit, tax = match.groups()
-    first = float(re.sub(r"\D", "", first))
-    second = float(re.sub(r"\D", "", second)) if second else np.nan
+    first = float(re.sub(r"\\D", "", first))
+    second = float(re.sub(r"\\D", "", second)) if second else np.nan
     unit_key = unit.casefold() if unit else None
     result["salary_unit"] = UNITS.get(unit_key, "unspecified")
     result["salary_tax"] = {"на руки": "net", "до вычета налогов": "gross"}.get(
@@ -678,6 +676,16 @@ vahta_near = near_candidate_lines(vahta_ranking)
 remote_near = near_candidate_lines(remote_ranking)
 
 summary_text = f'''# Итоги зарплатного исследования
+
+## Карта результатов
+
+- [Паспорта 15 согласованных ячеек](priority_segment_passports.md) — отдельный пул для ML: пять профессий × Москва, Санкт-Петербург, Екатеринбург. Для воспроизведения используйте [инструкцию по историческим снимкам](../GUIDE.md).
+- [Основной зарплатный рейтинг](segment_salary_ranking.csv) и [короткий топ](recommended_segments.csv) — узкие разрезы по периоду и налоговой базе; курьеры в этом рейтинге не входят в согласованный пул 15 ячеек.
+- [Форматы зарплат](salary_format_stats.csv), [покрытие нормализации](normalization_coverage.csv) и [контракт для ML](ml_salary_contract.json) — правила расчётов и ограничения.
+- [Адресный добор](segments_for_additional_collection.csv) — причины и объёмы недостающих наблюдений.
+- [Вахта](vahta_segment_ranking.csv), [удалённая работа](remote_segment_ranking.csv) и [общая таблица когорт](all_cohorts_segment_ranking.csv) — отдельные исследовательские разрезы; дополнительные форматы и сводки лежат рядом.
+
+**Критерий выбора первого эксперимента:** согласованное пересечение объёма, заполненности признаков, понятной профессии и географии, сопоставимой опубликованной зарплаты и профессиональных полей. Первый кандидат — кассир × Санкт-Петербург; альтернатива — продавец × Санкт-Петербург. Для обучения выберите одну единицу оплаты и одну налоговую базу, используйте точную сумму либо середину закрытой вилки, учитывайте работодателя при валидации. Неизвестный период не считается месячным. Основание — [итоговая карточка Buildin](https://buildin.ai/edd3c58d-862e-4307-a71f-9b9182d78baa).
 
 Датасет: {len(df):,} уникальных вакансий, SHA-256 `{dataset_hash}`.
 
