@@ -10,7 +10,6 @@ import pandas as pd
 
 from .conditions import condition_features
 from .redaction import normalize_homoglyphs
-from .salary_tuning import redact_offer_text, source_texts
 
 CLAUSE = re.compile(r"[\n\r;!?•]+|(?<=[.])\s+(?=[А-ЯЁA-Z\d])")
 WORD = re.compile(r"[^\W\d_]+", re.UNICODE)
@@ -89,6 +88,7 @@ def template_key(title, description):
 
 
 def audit_text(offers, source):
+    from .salary_tuning import redact_offer_text, source_texts
     raw = source_texts(offers, source)
     bounds = offers[["salary_lower", "salary_upper", "target_value"]].apply(pd.to_numeric, errors="coerce")
     audit_rows, titles, descriptions = [], [], []
