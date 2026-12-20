@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Навигатор зарплат · M4 + график</title>
+<title>Навигатор зарплат · Квартили и статус</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#142f34;font:16px/1.5 system-ui,sans-serif}
 main{width:min(740px,94%);margin:7vh auto}header{font-weight:700;letter-spacing:.08em;color:#006953}
@@ -16,16 +16,39 @@ details{margin-top:16px}label{display:block;margin-top:8px}small,footer{color:#4
 #values div{flex:1;background:#edf5f2;padding:13px;border-radius:12px;min-width:140px}
 #values div:nth-child(2){background:#b4f1d8}b{display:block;font-size:23px}
 #message{color:#923e1c}h2{margin:0;font-size:21px}
+select,textarea{width:100%;font:inherit;border:1px solid #adc1bf;border-radius:10px;padding:10px}
+h3{margin:24px 0 6px;font-size:17px}
+#market div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#f2f5f8;padding:14px;border-radius:12px;margin:10px 0;font-weight:650}
+#market span{padding:4px 10px;border-radius:16px;background:#d3f5e9;color:#005343}
+#market .below{background:#ffead6;color:#894012}#market .above{background:#e2ebff;color:#203e92}
+#bookmark{display:inline-block;padding:8px 14px;background:#e4f6ed;border:1px dashed;border-radius:10px}
+#options{background:#f5f8f8;padding:14px;border-radius:12px;margin-bottom:16px}
 </style>
 <main>
-<header>НАВИГАТОР ЗАРПЛАТ　/　M4 + ГРАФИК · V4</header>
-<h1>Сколько платят на похожих вакансиях?</h1>
-<p>Прогноз за месяц до вычета налога. Учитываем условия из описания и формат оплаты. Суммы из объявления исключаем.</p>
+<header>НАВИГАТОР ЗАРПЛАТ　/　РЫНОК ТРУДА · V5.1</header>
+<h1>Как предложение выглядит на рынке?</h1>
+<p>Обе оценки показаны в рублях на руки за месяц. Квартили не зависят от суммы предложения.</p>
 <form>
+<div id="options">
+<label>Предложение на руки, ₽ в месяц <small>· для классификатора</small>
+<input type="number" step="any" min="1" id="amount" placeholder="Из карточки или введите свою сумму"></label>
+<small>Оставьте пустым для автоматического разбора. Ставку за смену и сумму до налога нужно пересчитать самостоятельно.</small>
+<details><summary>Место и режим работы для классификатора</summary>
+<label>Фактический город работы<input id="city" placeholder="Если известен"></label>
+<label>Режим работы<select id="mode"><option value="auto">По параметрам вакансии</option><option value="regular">Обычная работа</option><option value="part_time">Подработка</option><option value="rotation">Вахта</option><option value="remote">Удалённая работа</option></select></label>
+</details></div>
 <label>Ссылка на вакансию Авито или её ID
 <input name="query" placeholder="Например, 1012505611" required></label>
-<button>Рассчитать зарплату</button>
-<small>Если Авито ограничит доступ по ссылке, загрузите HTML-файл карточки. По ID ищем в 32 097 сохранённых вакансиях. <a href="#" id="example">Заполнить пример</a></small>
+<button>Получить прогнозы</button>
+<small>Если Авито ограничит доступ по ссылке, импортируйте DOM открытой страницы или загрузите HTML. По ID ищем в 32 097 сохранённых вакансиях. <a href="#" id="example">Заполнить пример</a></small>
+<details id="dom"><summary>Импортировать поля открытой вкладки Авито · DOM</summary>
+<p>Перетащите эту ссылку на панель закладок браузера (Ctrl+Shift+B) один раз.</p>
+<a id="bookmark" draggable="true">В Навигатор зарплат</a>
+<p>Откройте вакансию в этом браузере, раскройте параметры и нажмите закладку. Она копирует видимые поля карточки в буфер обмена без сетевых запросов. Вернитесь сюда и вставьте их ниже. Если браузер скачал файл, загрузите его в следующем разделе.</p>
+<textarea id="paste" rows="2" placeholder="Вставьте поля из закладки · Ctrl+V"></textarea>
+<button type="button" id="readDOM">Рассчитать по DOM</button>
+<small>Если браузер запрещает закладки со скриптами, используйте сохранённый HTML.</small>
+</details>
 <details id="upload"><summary>Загрузить сохранённую страницу Авито</summary>
 <p>Если по ссылке карточка недоступна, откройте её в браузере и нажмите Ctrl+S (на Mac ⌘S). Сохраните веб-страницу полностью и выберите только файл .html до 10 МБ. Он обрабатывается локально.</p>
 <label>Страница вакансии<input type="file" id="file" accept=".htm,.html,text/html"></label>
@@ -47,17 +70,32 @@ details{margin-top:16px}label{display:block;margin-top:8px}small,footer{color:#4
 <p id="message" role="alert"></p>
 <section hidden aria-live="polite">
 <h2></h2><small id="date"></small>
-<div id="values"><div>P25<b></b></div><div>Медиана · P50<b></b></div><div>P75<b></b></div></div>
+<h3>Регрессия · на руки за месяц</h3><div id="values"><div>P25<b></b></div><div>Медиана · P50<b></b></div><div>P75<b></b></div></div>
 Примерно половина предложений по оценке модели лежит между P25 и P75.
 <p id="variants"></p>
-<details><summary>Какие признаки учла модель</summary>
+<details><summary>Как рассчитана сумма на руки</summary>
+<p>Модель оценивает зарплату до налога. Каждый квартиль пересчитан по прогрессивной шкале проекта для 12 одинаковых месячных выплат, без вычетов и других доходов. Это ориентир, особенно при работе по ГПХ или самозанятости.</p>
+<small id="gross"></small></details>
+<h3>Классификация · предложение на руки</h3>
+<small id="basis"></small><div id="market"></div><small id="notes"></small>
+<details><summary>Какие признаки учла регрессия</summary>
 <pre id="inputs" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
 </section>
-<footer>Оценка ориентировочная. Модель обучена на очной работе без вахты. Часть сохранённых вакансий участвовала в обучении.</footer>
+<footer>Оценка ориентировочная. Регрессия обучена на очной работе без вахты. Часть сохранённых вакансий участвовала в обучении.</footer>
 </main>
 <script>
 const $=s=>document.querySelector(s), form=$('form'), details=$('#manual'), result=$('section')
-$('#example').onclick=e=>{e.preventDefault();details.open=false;form.query.value='1012505611'}
+$('#example').onclick=e=>{e.preventDefault();details.open=false;form.query.value='1347807861';$('#amount').value='';$('#mode').value='auto';$('#city').value=''}
+fetch('/dom.js').then(r=>r.text()).then(code=>{
+ $('#bookmark').href='javascript:'+encodeURIComponent('void ('+code+')()')
+ $('#bookmark').onclick=e=>e.preventDefault()
+})
+$('#readDOM').onclick=()=>{
+ const html=$('#paste').value.trim()
+ if(!html.startsWith('<main>')){$('#message').textContent='Вставьте поля из закладки.';return}
+ const query=form.query.value.trim()
+ predict({html,...(query.startsWith('https://')?{query}:{})})
+}
 details.ontoggle=()=>{form.query.parentElement.hidden=details.open;form.query.parentElement.nextElementSibling.hidden=details.open;form.query.disabled=details.open;form.query.required=!details.open
 for(const el of details.querySelectorAll('input'))el.disabled=!details.open}
 $('#readFile').onclick=async()=>{
@@ -76,17 +114,33 @@ form.onsubmit=e=>{
  predict(body)
 }
 async function predict(body){
+ if($('#amount').value)body.monthly_net_rub=Number($('#amount').value)
+ body.mode=$('#mode').value
+ body.city_worksite=$('#city').value.trim()
  result.hidden=true
  $('#message').textContent='Получаем признаки и рассчитываем прогноз…'
  form.querySelectorAll('button').forEach(b=>b.disabled=true)
  try{
  const res=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
  const data=await res.json()
- if(!res.ok){if(String(body.query).startsWith('https://'))$('#upload').open=true;throw Error(data.error)}
+ if(!res.ok){if(String(body.query).startsWith('https://'))$('#dom').open=true;throw Error(data.error)}
  $('h2').textContent=[data.title||data.profession,data.city].filter(Boolean).join(' · ')||'Прогноз'
- $('#date').textContent=data.id?'ID '+data.id+(body.html?' · Из файла':' · Снимок от '+data.observed_at.slice(0,10)):'По введённым условиям'
- document.querySelectorAll('b').forEach((el,i)=>el.textContent=data[['p25','p50','p75'][i]].toLocaleString('ru-RU')+' ₽')
+ $('#date').textContent=data.id?'ID '+data.id+(body.html?' · Импорт страницы':' · Снимок от '+data.observed_at.slice(0,10)):'По введённым условиям'
+ document.querySelectorAll('#values b').forEach((el,i)=>el.textContent=data[['p25','p50','p75'][i]].toLocaleString('ru-RU')+' ₽')
  $('#message').textContent=data.warnings.join(' ')
+ $('#gross').textContent='До налога · P25 / P50 / P75 — '+['p25','p50','p75'].map(k=>data.gross[k].toLocaleString('ru-RU')).join(' / ')+' ₽'
+ const box=$('#market'), first=data.classification[0]
+ box.replaceChildren()
+ $('#basis').textContent=!first?'Укажите сумму на руки за месяц в начале формы и повторите расчёт.':data.offer_source==='manual'?'Введённая сумма · не влияет на квартили':data.offer.assumed_month?'Из карточки · период не указан, предполагаем месяц':'Из карточки · за месяц'
+ for(const c of data.classification){
+   const row=document.createElement('div'), tag=document.createElement('span')
+   tag.textContent=c.market_status
+   tag.className=c.status_code
+   row.append((data.offer.bound?'Граница «'+data.offer.bound+'» · ':'')+c.monthly_net_rub.toLocaleString('ru-RU')+' ₽',tag)
+   box.append(row)
+ }
+ const modes={regular:'Обычная работа',remote:'Удалённая работа',part_time:'Подработка',rotation:'Вахта'}
+ $('#notes').textContent=first?[modes[first.mode],first.city_worksite,...first.warnings].filter(Boolean).join(' · '):''
  const {conditions,...fields}=data.inputs
  const labels={workload_days_low:'Дней в неделю, минимум',workload_days_high:'Дней в неделю, максимум',workload_hours_low:'Часов в день, минимум',workload_hours_high:'Часов в день, максимум',workload_half_day:'Полдня',cond_req_pc:'Упоминание ПК или 1С',cond_sch_night:'Ночные смены',cond_perk_housing:'Проживание',cond_perk_food:'Питание',cond_perk_relocation_help:'Помощь с переездом',cond_pay_bonus:'Премии или доплаты',salary_unit:'Период оплаты',salary_shape:'Форма суммы',salary_tax:'Налоги',profession_resolved:'Профессия',city_resolved:'Город',region:'Регион'}
  $('#inputs').textContent=Object.entries({...fields,...conditions}).map(([k,v])=>(labels[k]||k)+' — '+v).join('\n')

@@ -37,10 +37,10 @@ def download(value):
         conn = HTTPSConnection(target.hostname, timeout=10)
         try:
             conn.request("GET",target.path,headers={"Accept":"text/html","Accept-Language":"ru-RU,ru;q=0.9",
-                                                   "Accept-Encoding":"identity","User-Agent":"SalaryNavigator/4.0"})
+                                                   "Accept-Encoding":"identity","User-Agent":"SalaryNavigator/5.0"})
             response = conn.getresponse()
             if response.status in (403,429,401):
-                raise RuntimeError(BLOCKED)
+                raise RuntimeError(f"HTTP {response.status}. {BLOCKED}")
             if response.status in (404,410):
                 raise LookupError(UNAVAILABLE)
             if response.status in (301,302,303,307,308):
@@ -66,6 +66,10 @@ def download(value):
             raise TimeoutError()
         except ssl.SSLError as exc:
             raise RuntimeError("Не удалось проверить защищённое соединение с Авито.") from exc
+        except TimeoutError as exc:
+            raise RuntimeError("Истекло время ожидания ответа Авито. Используйте импорт DOM.") from exc
+        except (ConnectionResetError, ConnectionAbortedError) as exc:
+            raise RuntimeError("Соединение прервано до загрузки страницы. Причина неизвестна. Используйте импорт DOM.") from exc
         except (OSError,HTTPException) as exc:
             raise RuntimeError("Нет ответа Авито. Проверьте сеть Docker или загрузите HTML.") from exc
         finally:
@@ -199,8 +203,12 @@ def parse(data, expected_url=None):
                 fields[name]=value
     if not fields or not fields.keys() & {"График","Занятость","Опыт работы","Формат работы","Способ оформления"}:
         raise ValueError(INCOMPLETE)
-    return convert_live(dict(state="DETAIL",id=key,source_url=expected_url or f"https://www.avito.ru/vakansii/job_{key}",
+    from .offer import net_offer
+    price = field("item-price-container") or field("item-price")
+    card = convert_live(dict(state="DETAIL",id=key,source_url=expected_url or f"https://www.avito.ru/vakansii/job_{key}",
                              observed_at=datetime.now(timezone.utc).isoformat(),title=title,description=description,
-                             salary_raw=field("item-price-container") or field("item-price"),
+                             salary_raw=price,
                              parameter_audit={"rendered_complete":True},location_raw=[address] if address else [],
                              fields=[dict(name=k,value=v) for k,v in fields.items()]))
+    card["net_offer"] = net_offer(price)
+    return card
