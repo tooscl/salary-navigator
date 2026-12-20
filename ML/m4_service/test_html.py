@@ -50,6 +50,8 @@ class HTMLTests(unittest.TestCase):
         self.assertEqual(card["salary_shape"],"from")
         self.assertEqual(card["salary_tax"],"net")
         other = parse(text.replace("50 000","120 000").encode())
+        self.assertNotEqual(card["net_offer"], other["net_offer"])
         for item in (card,other):
+            item.pop("net_offer")
             item.pop("observed_at")
         self.assertEqual(card,other)

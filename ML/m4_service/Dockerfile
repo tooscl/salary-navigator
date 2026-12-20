@@ -12,6 +12,11 @@ RUN uv pip install --system --no-cache lxml==6.1.3
 COPY utils/title_flags.py utils/vacancy_labels.py utils/build_experiment_datasets.py utils/professions.py utils/
 COPY utils/data/russian_cities.csv utils/data/russian_cities_extra.csv utils/data/
 COPY ML/m4_service/app.py ML/m4_service/index.html ML/m4_service/inputs.py ML/m4_service/avito.py ML/m4_service/card_fields.py ML/m4_service/
+RUN uv pip install --system --no-cache scikit-learn==1.7.2
+COPY finally/market_classifier.py finally/market_rules.py finally/market_reference.py finally/predict_market_status.py finally/
+COPY finally/models/*.cbm finally/models/
+COPY finally/rules_source/kostya_rules.py finally/rules_source/
+COPY ML/m4_service/offer.py ML/m4_service/offers.json.gz ML/m4_service/market_v5.py ML/m4_service/dom.js ML/m4_service/
 USER 10001
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"

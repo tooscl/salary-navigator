@@ -10,12 +10,28 @@ import pandas as pd
 from catboost import CatBoostRegressor, Pool
 
 from ML.normalized_salary.data import BENEFITS, CARD_COLUMNS
+from utils.salary_normalization import TAX_BRACKETS
 from .inputs import features, prepare
+from .market_v5 import classify
+from .offer import offers
 from .avito import live, direct_url, parse, MAX_BYTES
 from ML.text_features.redaction import strict_redact
 
 HERE = Path(__file__).resolve().parent
 BUNDLE = HERE / "bundle"
+
+
+def monthly_take_home(gross):
+    """Inverse of the training normalization, averaged over 12 equal months."""
+    annual = gross * 12
+    lower = 0
+    net = 0
+    for upper, rate in TAX_BRACKETS:
+        net += (min(annual, upper) - lower) * (1 - rate)
+        if annual <= upper:
+            break
+        lower = upper
+    return round(net / 12)
 
 
 def vacancy_id(value):
@@ -54,10 +70,13 @@ class Predictor:
     def predict(self, data):
         if not isinstance(data, dict):
             raise ValueError("Ожидается объект JSON.")
+        description = ""
+        offer = None
         if "query" in data or "html" in data:
             query = str(data.get("query","")).strip()
             if "html" not in data and (query.isdigit() or data.get("snapshot") is True):
                 card = lookup(query)
+                offer = offers().get(card["id"])
             else:
                 if "html" in data:
                     if not isinstance(data["html"],str):
@@ -65,6 +84,8 @@ class Predictor:
                     raw = parse(data["html"].encode("utf-8"),query or None)
                 else:
                     raw = live(query)
+                description = raw.get("description", "")
+                offer = raw.get("net_offer")
                 card = prepare(raw)
                 for key in ("salary_shape","salary_unit","salary_tax"):
                     card[key] = raw[key]
@@ -74,6 +95,7 @@ class Predictor:
             card = {k: str(data.get(k) or "").strip() for k in CARD_COLUMNS + [BENEFITS, "description", "title", "salary_raw"]}
             if not card["city_resolved"] or not card["profession_resolved"]:
                 raise ValueError("Укажите город и профессию.")
+            description = card["description"]
             card = prepare(card)
         if card.get("military") == "True":
             raise ValueError("Категория вне области применения M4.")
@@ -94,13 +116,26 @@ class Predictor:
             warnings.append("В заголовке указаны ежедневные выплаты. В поле «Частота выплат» указано «"+card["Частота выплат"]+"». Использовали поле карточки.")
         X = features(card)
         values = self.estimate(X)
-        scenarios = [dict(hours=None if pd.isna(h) else h, **dict(zip(("p25","p50","p75"), v.tolist())))
-                     for h,v in zip(X.hours_variant, values)]
+        scenarios = []
+        for h, row in zip(X.hours_variant, values):
+            gross = dict(zip(("p25", "p50", "p75"), row.tolist()))
+            net = {key: monthly_take_home(value) for key, value in gross.items()}
+            scenarios.append(dict(hours=None if pd.isna(h) else h, gross=gross, **net))
         if len(scenarios) > 1:
             warnings.append("Несколько вариантов смены. Основной прогноз для первого варианта.")
         if card["salary_unit"] in ("day","shift") and X.hours_variant.isna().any():
             warnings.append("Неизвестна длительность смены.")
-        return dict(model="blend_rules", unit="RUB/month gross", id=card.get("id"), observed_at=card.get("observed_at"),
+        supplied = data.get("monthly_net_rub")
+        if supplied not in (None, ""):
+            offer = dict(amounts=[supplied], bound=None, assumed_month=False)
+        market = []
+        if offer:
+            market_card = card | {"description": description}
+            market = [classify(market_card, amount, data.get("mode"), data.get("city_worksite"))
+                      for amount in offer["amounts"]]
+        return dict(classification=market, offer=offer,
+                    offer_source="manual" if supplied not in (None, "") else ("advert" if offer else None),
+                    model="blend_rules", unit="RUB/month net", id=card.get("id"), observed_at=card.get("observed_at"),
                     title=card.get("display_title"), city=card.get("city_resolved"), profession=card.get("profession_resolved"),
                     warnings=warnings, scenarios=scenarios, **scenarios[0],
                     inputs={k:v for k,v in card.items() if k not in ("id","observed_at","military","display_title","description_read")})
@@ -120,8 +155,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/":
             self.reply(200, (HERE / "index.html").read_bytes(), "text/html")
+        elif self.path == "/dom.js":
+            self.reply(200, (HERE / "dom.js").read_bytes(), "text/javascript")
         elif self.path == "/health":
-            self.reply(200, {"status": "ok", "model":"blend_rules", "reader":"html"})
+            self.reply(200, {"status": "ok", "model":"blend_rules", "reader":"html+dom", "classifier":"market_status"})
         else:
             self.reply(404, {"error": "Нет такого пути"})
 
@@ -151,4 +188,5 @@ if __name__ == "__main__":
     server = ThreadingHTTPServer(("0.0.0.0", 8000), Handler)
     server.predictor = Predictor()
     lookup("1012505611")
+    server.predictor.predict({"query": "1012505611", "monthly_net_rub": 60000})
     server.serve_forever()
